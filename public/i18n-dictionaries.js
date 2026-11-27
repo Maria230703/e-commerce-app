@@ -88,6 +88,8 @@ export const PHRASES = [
   // Carrello e pulsanti
   ['Aggiungi', 'Add', 'Añadir'],
   ['Aggiunto', 'Added', 'Añadido'],
+  ['Aggiungi al carrello', 'Add to cart', 'Añadir al carrito'],
+  ['Aggiunto al carrello', 'Added to cart', 'Añadido al carrito'],
   ['Rimuovi', 'Remove', 'Quitar'],
   ['Il carrello è vuoto.', 'Your cart is empty.', 'El carrito está vacío.'],
   ['Il carrello è vuoto', 'Your cart is empty', 'El carrito está vacío'],

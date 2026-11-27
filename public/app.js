@@ -275,8 +275,8 @@ function renderFrameConfiguratorPage() {
   const addFrameButton = productList.querySelector('.frame-add-button');
   addFrameButton.classList.toggle('is-added', frameInCart);
   addFrameButton.innerHTML = frameInCart
-    ? '<svg class="add-button-check" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="m3 8 3.2 3.2L13 4.5"/></svg><span>Aggiunto</span>'
-    : 'Aggiungi';
+    ? '<svg class="add-button-check" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="m3 8 3.2 3.2L13 4.5"/></svg><span>Aggiunto al carrello</span>'
+    : 'Aggiungi al carrello';
   addFrameButton.setAttribute('aria-label', frameInCart
     ? 'Rimuovi cornice su misura dal carrello'
     : 'Aggiungi cornice su misura al carrello');
@@ -885,4 +885,4 @@ couponCodeEl.addEventListener('click', async () => {
 initTheme();
 
 // §REQ:LNG-7ZCWHN, §REQ:LNG-6A3P6V, §REQ:LNG-9NBEVB, §REQ:LNG-6AEYMD — selettore e traduzione automatica di tutto il sito
-initLanguage({ isLandingPage });
+initLanguage();

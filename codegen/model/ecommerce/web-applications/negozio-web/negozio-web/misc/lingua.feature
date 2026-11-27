@@ -13,7 +13,7 @@ Feature: Lingua del sito
 
   @id(LNG-7T2YSF) @functional @c4-component @wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)
   Scenario: Il pulsante sta a destra nella barra superiore
-    Given sono sulla pagina Scopri
+    Given sono su una pagina del sito
     When guardo la barra superiore
     Then il pulsante della lingua sta a destra nella barra superiore, accanto al pulsante giorno/notte
     And l'area che si può toccare è alta e larga almeno 44 pixel
@@ -69,10 +69,11 @@ Feature: Lingua del sito
     And la descrizione dell'articolo è nella lingua scelta
 
   @id(LNG-9NBEVB) @functional @c4-component @wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)
-  Scenario: Il pulsante della lingua compare solo nella landing page
-    Given sono su una pagina diversa da Scopri, per esempio Carrello
-    When guardo l'intestazione
-    Then non vedo il pulsante della lingua
+  Scenario: Il pulsante della lingua compare in ogni pagina, accanto a quello giorno/notte
+    Given sono su una pagina qualsiasi del sito, per esempio Carrello, Preferiti o la scheda di un articolo
+    When guardo la barra superiore
+    Then vedo il pulsante della lingua a fianco del pulsante giorno/notte
+    And mostra la sigla della lingua scelta (ITA, ENG o ESP) come nella pagina iniziale
 
   @id(LNG-6AEYMD) @functional @c4-component @wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)
   Scenario: La lingua scelta resta dopo aver ricaricato la pagina e cambiato pagina

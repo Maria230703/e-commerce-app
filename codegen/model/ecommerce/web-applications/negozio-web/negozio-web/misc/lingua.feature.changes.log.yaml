@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: lingua.feature
-  updatedAt: '2026-11-25T21:35:48.084Z'
+  updatedAt: '2026-11-27T19:25:22.886Z'
 changes:
   - changedAt: '2026-11-25T20:35:28.253Z'
     author: AI:anthropic/claude-sonnet-5-5
@@ -283,3 +283,59 @@ changes:
     before: '  @id(LNG-6AEYMD) @functional @c4-component'
     after: '  @id(LNG-6AEYMD) @functional @c4-component @wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)'
     author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:24.986Z'
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: Il pulsante della lingua compare solo nella landing page'
+    after: '  Scenario: Il pulsante della lingua compare in ogni pagina, accanto a quello giorno/notte'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:24.986Z'
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 2
+    before: '    Given sono su una pagina diversa da Scopri, per esempio Carrello'
+    after: '    Given sono su una pagina qualsiasi del sito, per esempio Carrello, Preferiti o la scheda di un articolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:24.986Z'
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 3
+    before: '    When guardo l''intestazione'
+    after: '    When guardo la barra superiore'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:24.986Z'
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 4
+    before: '    Then non vedo il pulsante della lingua'
+    after: '    Then vedo il pulsante della lingua a fianco del pulsante giorno/notte'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:24.986Z'
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And mostra la sigla della lingua scelta (ITA, ENG o ESP) come nella pagina iniziale'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:24:25.888Z'
+    ref: LNG-7T2YSF
+    constructType: Scenario
+    offset: 2
+    before: '    Given sono sulla pagina Scopri'
+    after: '    Given sono su una pagina del sito'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:25:21.855Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: LNG-9NBEVB
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3
+  - changedAt: '2026-11-27T19:25:22.886Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: LNG-7T2YSF
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3

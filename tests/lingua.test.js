@@ -277,12 +277,14 @@ test('LNG-5R75GQ: i nomi dei prodotti restano uguali e le descrizioni si traduco
 });
 
 /** §REQ:LNG-9NBEVB */
-test('LNG-9NBEVB: il pulsante della lingua compare solo nella landing page', () => {
-  assert.match(indexHtml, /<div id="language-switcher" class="language-switcher" hidden>/, 'nascosto finché la pagina non è la landing');
-  assert.match(languageJs, /switcher\.hidden = !isLandingPage/);
-  assert.match(appJs, /initLanguage\(\{ isLandingPage \}\)/);
-  assert.match(appJs, /const isLandingPage = window\.location\.pathname === '\/' \|\| window\.location\.pathname === '\/scopri'/);
-  assert.match(css, /\[hidden\] \{\s*display: none !important;/);
+test('LNG-9NBEVB: il pulsante della lingua compare in ogni pagina, accanto a quello giorno/notte', () => {
+  assert.match(indexHtml, /<div id="language-switcher" class="language-switcher">/, 'mai nascosto: la barra superiore è la stessa in ogni pagina');
+  assert.doesNotMatch(languageJs, /isLandingPage|switcher\.hidden/, 'nessun legame con la pagina iniziale');
+  assert.match(appJs, /initLanguage\(\);/);
+  const bar = indexHtml.slice(indexHtml.indexOf('<div id="announcement-bar"'), indexHtml.indexOf('<header class="site-header"'));
+  const actions = bar.slice(bar.indexOf('class="announcement-actions"'));
+  assert.ok(actions.indexOf('id="language-button"') > 0 && actions.indexOf('id="language-button"') < actions.indexOf('id="theme-button"'), 'lingua accanto a giorno/notte');
+  assert.match(languageJs, /button\.textContent = getLanguageLabel\(language\)/, 'la sigla segue la lingua scelta in ogni pagina');
 });
 
 /** §REQ:LNG-6AEYMD */

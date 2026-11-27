@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: lingua.feature
-  generatedAt: '2026-11-25T21:35:48.080Z'
+  generatedAt: '2026-11-27T19:24:25.795Z'
   copilotSessionId: 92953154547c7ec6fa5459213ecf8fdd
 feature:
   id: 982e05ee-3ead-4508-800b-54ec05e27779
@@ -52,21 +52,21 @@ feature:
         - wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)
       metadata:
         createdAt: '2026-11-25T20:29:33.427Z'
-        updatedAt: '2026-11-25T20:55:12.058Z'
-        aiGeneratedAt: '2026-11-25T21:29:51.447Z'
-        aiStartedAt: '2026-11-25T20:56:05.314Z'
-        aiEndedAt: '2026-11-25T21:29:51.447Z'
+        updatedAt: '2026-11-27T19:24:25.818Z'
+        aiGeneratedAt: '2026-11-27T19:25:22.886Z'
+        aiStartedAt: '2026-11-27T19:24:29.103Z'
+        aiEndedAt: '2026-11-27T19:25:22.886Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono sulla pagina Scopri
+          text: sono su una pagina del sito
         - keyword: When
           text: guardo la barra superiore
         - keyword: Then
@@ -288,7 +288,7 @@ feature:
         - keyword: And
           text: la descrizione dell'articolo è nella lingua scelta
     - id: LNG-9NBEVB
-      title: Il pulsante della lingua compare solo nella landing page
+      title: Il pulsante della lingua compare in ogni pagina, accanto a quello giorno/notte
       type: scenario
       tags:
         - functional
@@ -296,25 +296,27 @@ feature:
         - wiki(entity-b48a0591-79d6-d2bc-e92e-bacbd2a1fb57)
       metadata:
         createdAt: '2026-11-25T20:29:33.427Z'
-        updatedAt: '2026-11-25T20:29:33.427Z'
-        aiGeneratedAt: '2026-11-25T21:29:51.447Z'
-        aiStartedAt: '2026-11-25T20:56:05.314Z'
-        aiEndedAt: '2026-11-25T21:29:51.447Z'
+        updatedAt: '2026-11-27T19:24:24.966Z'
+        aiGeneratedAt: '2026-11-27T19:25:21.855Z'
+        aiStartedAt: '2026-11-27T19:24:28.512Z'
+        aiEndedAt: '2026-11-27T19:25:21.855Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono su una pagina diversa da Scopri, per esempio Carrello
+          text: sono su una pagina qualsiasi del sito, per esempio Carrello, Preferiti o la scheda di un articolo
         - keyword: When
-          text: guardo l'intestazione
+          text: guardo la barra superiore
         - keyword: Then
-          text: non vedo il pulsante della lingua
+          text: vedo il pulsante della lingua a fianco del pulsante giorno/notte
+        - keyword: And
+          text: mostra la sigla della lingua scelta (ITA, ENG o ESP) come nella pagina iniziale
     - id: LNG-6AEYMD
       title: La lingua scelta resta dopo aver ricaricato la pagina e cambiato pagina
       type: scenario

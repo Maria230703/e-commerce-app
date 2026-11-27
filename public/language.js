@@ -181,7 +181,7 @@ function createTranslator(doc, getLanguage) {
  * §REQ:LNG-7ZCWHN, §REQ:LNG-7T2YSF, §REQ:LNG-674RJD, §REQ:LNG-9ERFZM, §REQ:LNG-7WEBWK, §REQ:LNG-3Q3RDZ,
  * §REQ:LNG-6A3P6V, §REQ:LNG-9NBEVB, §REQ:LNG-6AEYMD
  */
-export function initLanguage({ doc = document, storage = window.localStorage, isLandingPage }) {
+export function initLanguage({ doc = document, storage = window.localStorage } = {}) {
   let language = readLanguage(storage);
   const originalTitle = doc.title;
   const switcher = doc.querySelector('#language-switcher');
@@ -193,7 +193,6 @@ export function initLanguage({ doc = document, storage = window.localStorage, is
     if (!switcher) {
       return;
     }
-    switcher.hidden = !isLandingPage;
     button.textContent = getLanguageLabel(language);
     menu.innerHTML = renderLanguageMenuMarkup(language);
     translator.translateTree(menu);
