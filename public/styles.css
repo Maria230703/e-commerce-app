@@ -603,17 +603,15 @@ button.add-button.is-added:hover {
 
 .product-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr);
   grid-template-areas:
-    "back"
-    "gallery"
-    "price"
-    "information"
-    "actions";
+    "back back back"
+    ". gallery ."
+    ". price ."
+    ". information ."
+    ". actions .";
   align-items: start;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 4px;
+  padding: 8px 0;
 }
 
 .product-detail > .back-button {

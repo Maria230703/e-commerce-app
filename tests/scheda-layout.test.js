@@ -35,9 +35,8 @@ test('SCHD-010: il nome dell\'articolo non è ripetuto dentro la scheda: resta s
 /** §REQ:SCHD-PRDT-9HUQ3S — immagine grande e miniature al centro */
 test('SCHD-9HUQ3S: l\'immagine grande e le miniature stanno al centro, in una sola colonna', () => {
   const detail = rule('.product-detail');
-  assert.match(detail, /grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(detail, /margin: 0 auto/);
-  assert.match(detail, /grid-template-areas:\s*"back"\s*"gallery"\s*"price"\s*"information"\s*"actions"/);
+  assert.match(detail, /grid-template-columns: minmax\(0, 1fr\) minmax\(0, 640px\) minmax\(0, 1fr\)/, 'colonna centrale larga al massimo 640px, con ai lati spazio uguale');
+  assert.match(detail, /grid-template-areas:\s*"back back back"\s*"\. gallery \."\s*"\. price \."\s*"\. information \."\s*"\. actions \."/);
   assert.match(rule('.product-gallery'), /justify-self: center/);
   assert.match(rule('.product-gallery-main'), /position: relative/);
   assert.match(rule('.product-gallery-image'), /margin: 0 auto/);
@@ -56,7 +55,7 @@ test('SCHD-8SKTU5: le informazioni stanno sotto le miniature, nell\'ordine descr
     assert.deepEqual(labels, expected, product.name);
   }
   assert.match(rule('.product-detail-information'), /grid-area: information/);
-  assert.match(rule('.product-detail'), /"gallery"\s*"price"\s*"information"/, 'una sola colonna: le informazioni nella riga sotto la galleria');
+  assert.match(rule('.product-detail'), /"\. gallery \."\s*"\. price \."\s*"\. information \."/, 'una sola colonna: le informazioni nella riga sotto la galleria');
 });
 
 /** §REQ:SCHD-PRDT-5WKGS6 — Aggiungi/Aggiunto e cuoricino sotto le informazioni */
@@ -74,4 +73,18 @@ test('SCHD-5WKGS6: il pulsante Aggiungi/Aggiunto e il cuoricino stanno insieme, 
   }
   assert.match(rule('.product-detail-actions'), /grid-area: actions/);
   assert.match(rule('.product-detail-actions'), /display: flex/);
+});
+
+/** §REQ:SCHD-PRDT-8HWQJN — Indietro subito sotto il nome dell'articolo, allineato a sinistra con il nome */
+test('SCHD-8HWQJN: il pulsante Indietro sta subito sotto il nome dell\'articolo e a sinistra con il nome', () => {
+  const indexHtml = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.ok(indexHtml.indexOf('id="page-title"') < indexHtml.indexOf('id="product-list"'), 'il nome (titolo della pagina) viene prima della scheda');
+  for (const product of PRODUCTS) {
+    const markup = details(product);
+    assert.match(markup, /<section class="product-detail" aria-labelledby="page-title">\s*<button class="back-button" type="button">Indietro<\/button>\s*<section class="product-gallery"/, `${product.name}: Indietro è il primo elemento, prima delle immagini`);
+  }
+  assert.match(rule('.product-detail > .back-button'), /grid-area: back/);
+  assert.match(rule('.product-detail > .back-button'), /justify-self: start/);
+  assert.doesNotMatch(rule('.product-detail'), /max-width: 640px/, 'la scheda occupa tutta la larghezza: solo la colonna centrale è stretta');
+  assert.match(rule('.product-detail'), /padding: 8px 0/, 'nessun rientro a sinistra: il pulsante sta sul bordo del nome');
 });
