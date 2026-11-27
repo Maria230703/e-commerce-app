@@ -70,7 +70,7 @@ test('i punti della scena aprono le schede dei quattro articoli associati', () =
       const product = PRODUCTS.find((item) => item.id === id);
       const detailMarkup = renderProductDetailMarkup(product);
 
-      assert.ok(detailMarkup.includes(`<h2 id="product-detail-title">${name}</h2>`));
+      assert.doesNotMatch(detailMarkup, /<h2/, `${name}: nome non ripetuto nella scheda`);
       assert.ok(detailMarkup.includes(formatCurrency(product.price)));
       return name;
     }),
@@ -120,7 +120,7 @@ test('la scheda contiene nome, prezzo e descrizione del prodotto', () => {
   const markup = renderProductDetailMarkup(product);
 
   assert.match(markup, /<button class="back-button" type="button">Indietro<\/button>/);
-  assert.match(markup, /<h2 id="product-detail-title">Vaso Duna<\/h2>/);
+  assert.doesNotMatch(markup, /<h2/, 'il nome sta nel titolo della pagina, non ripetuto nella scheda');
   assert.ok(markup.includes(`<p class="price">${formatCurrency(product.price)}</p>`));
   assert.match(markup, /<p class="product-detail-information-row"><strong>Descrizione:<\/strong> Ceramica smaltata a mano con finitura opaca\.<\/p>/);
   assert.match(markup, /<p class="product-detail-information-row"><strong>Materiali:<\/strong> ceramica smaltata<\/p>/);
@@ -236,7 +236,7 @@ test('la scheda di Lampada Lume mostra nome, prezzo di 89 euro e descrizione', (
   const product = PRODUCTS.find(({ name }) => name === 'Lampada Lume');
   const markup = renderProductDetailMarkup(product);
 
-  assert.match(markup, /<h2 id="product-detail-title">Lampada Lume<\/h2>/);
+  assert.doesNotMatch(markup, /<h2/, 'il nome sta nel titolo della pagina, non ripetuto nella scheda');
   assert.ok(markup.includes(`<p class="price">${formatCurrency(89)}</p>`));
   assert.match(markup, /<p class="product-detail-information-row"><strong>Descrizione:<\/strong> Paralume in lino e base in metallo\. Luce calda e diffusa\.<\/p>/);
   assert.match(markup, /<p class="product-detail-information-row"><strong>Materiali:<\/strong> lino, metallo, porta lampadina in acciaio inox<\/p>/);

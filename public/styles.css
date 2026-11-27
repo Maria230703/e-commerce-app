@@ -603,16 +603,16 @@ button.add-button.is-added:hover {
 
 .product-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "back back"
-    "gallery title"
-    "gallery price"
-    "gallery information"
-    "gallery add";
+    "back"
+    "gallery"
+    "price"
+    "information"
+    "actions";
   align-items: start;
-  column-gap: 28px;
-  max-width: 820px;
+  max-width: 640px;
+  margin: 0 auto;
   padding: 8px 4px;
 }
 
@@ -623,6 +623,8 @@ button.add-button.is-added:hover {
 
 .product-gallery {
   grid-area: gallery;
+  justify-self: center;
+  width: 100%;
   margin-top: 24px;
 }
 
@@ -634,6 +636,7 @@ button.add-button.is-added:hover {
   display: block;
   width: 100%;
   height: clamp(260px, 42vw, 420px);
+  margin: 0 auto;
   border-radius: 12px;
   background: transparent;
   object-fit: contain;
@@ -670,10 +673,6 @@ button.add-button.is-added:hover {
   transform: translateY(-50%);
 }
 
-.product-gallery-arrow:focus-visible,
-.product-gallery-thumbnail:focus-visible {
-}
-
 .product-gallery-thumbnails {
   display: flex;
   justify-content: center;
@@ -706,12 +705,6 @@ button.add-button.is-added:hover {
   object-fit: cover;
 }
 
-.product-detail h2 {
-  grid-area: title;
-  margin: 28px 0 12px;
-  font-size: 1.7rem;
-}
-
 .product-detail .price {
   margin: 0 0 16px;
 }
@@ -720,7 +713,7 @@ button.add-button.is-added:hover {
   grid-area: price;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  margin-top: 20px;
 }
 
 .product-detail-price-row .price {
@@ -737,8 +730,12 @@ button.add-button.is-added:hover {
   font-size: 1.05rem;
 }
 
-.product-detail-add-button {
-  grid-area: add;
+.product-detail-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .product-detail-information-row {
@@ -1258,19 +1255,7 @@ select:focus-visible {
 
 @media (max-width: 640px) {
   .product-detail {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "back"
-      "gallery"
-      "title"
-      "price"
-      "information"
-      "add";
     row-gap: 0;
-  }
-
-  .product-detail h2 {
-    margin-top: 28px;
   }
 
   .product-gallery {

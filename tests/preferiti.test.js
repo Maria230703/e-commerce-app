@@ -99,7 +99,7 @@ test('PRFR-050: toccare un articolo nei Preferiti apre la sua scheda', () => {
   assert.match(html, /aria-label="Apri la scheda di Vaso Duna"/);
   assert.match(appJs, /state\.selectedProductId = Number\(button\.dataset\.productId\);\s*state\.selectedProductSource = 'favorites'/);
   assert.match(appJs, /isFavoritesPage &&\s*state\.selectedProductId !== null[\s\S]*renderProductDetail\(product\)/);
-  assert.match(renderProductDetailMarkup(vaso), /<h2 id="product-detail-title">Vaso Duna<\/h2>/);
+  assert.doesNotMatch(renderProductDetailMarkup(vaso), /<h2/, 'la scheda si apre con il nome già nel titolo della pagina');
 });
 
 /** §REQ:PRFR-BSO-060 */

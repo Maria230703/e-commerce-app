@@ -24,7 +24,7 @@ test('SCHD-010: aprendo un articolo la scheda mostra nome, prezzo e descrizione'
     const opened = transitionCatalogView({ category: 'all', selectedProductId: null }, { type: 'open-product', productId: product.id });
     assert.equal(opened.selectedProductId, product.id, name);
     const html = renderProductDetailMarkup(product);
-    assert.match(html, new RegExp(`<h2 id="product-detail-title">${name}</h2>`), name);
+    assert.doesNotMatch(html, /<h2/, `${name}: il nome non è ripetuto in un titolo dentro la scheda`);
     assert.equal(product.price, price, name);
     assert.ok(html.includes(formatCurrency(price)), `prezzo di ${name}`);
     assert.equal(infoRow(html, 'Descrizione'), description, name);

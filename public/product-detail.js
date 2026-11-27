@@ -80,16 +80,18 @@ function renderProductGallery(product, activeImageIndex) {
   `;
 }
 
-/** §REQ:SCHD-PRDT-MQI-010, §REQ:SCHD-PRDT-MQI-040 */
+/**
+ * §REQ:SCHD-PRDT-MQI-010, §REQ:SCHD-PRDT-MQI-040, §REQ:SCHD-PRDT-9HUQ3S, §REQ:SCHD-PRDT-8SKTU5, §REQ:SCHD-PRDT-5WKGS6
+ * Il nome dell'articolo sta solo nel titolo della pagina (in alto a sinistra): la scheda non lo ripete.
+ * Dall'alto: immagine grande e miniature al centro, prezzo, informazioni, poi Aggiungi/Aggiunto e il cuoricino.
+ */
 export function renderProductDetailMarkup(product, isFavorite = false, isAddedToCart = false, activeImageIndex = 0) {
   return `
-    <section class="product-detail" aria-labelledby="product-detail-title">
+    <section class="product-detail" aria-labelledby="page-title">
       <button class="back-button" type="button">Indietro</button>
       ${renderProductGallery(product, activeImageIndex)}
-      <h2 id="product-detail-title">${product.name}</h2>
       <div class="product-detail-price-row">
         <p class="price">${formatCurrency(product.price)}</p>
-        ${renderFavoriteButtonMarkup(product, isFavorite)}
       </div>
       <div class="product-detail-information" aria-label="Informazioni prodotto">
         <p class="product-detail-information-row"><strong>Descrizione:</strong> ${product.description}</p>
@@ -98,15 +100,18 @@ export function renderProductDetailMarkup(product, isFavorite = false, isAddedTo
         ${PRODUCT_COLORS[product.id] ? `<p class="product-detail-information-row"><strong>Colore:</strong> ${PRODUCT_COLORS[product.id]}</p>` : ''}
         <p class="product-detail-information-row"><strong>Provenienza:</strong> Made in Italy</p>
       </div>
-      <button
-        class="add-button product-detail-add-button${isAddedToCart ? ' is-added' : ''}"
-        type="button"
-        data-product-id="${product.id}"
-        aria-label="${isAddedToCart ? `Rimuovi ${product.name} dal carrello` : `Aggiungi ${product.name} al carrello`}"
-        aria-pressed="${isAddedToCart}"
-      >${isAddedToCart
-        ? '<svg class="add-button-check" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="m3 8 3.2 3.2L13 4.5"/></svg><span>Aggiunto</span>'
-        : 'Aggiungi'}</button>
+      <div class="product-detail-actions">
+        <button
+          class="add-button product-detail-add-button${isAddedToCart ? ' is-added' : ''}"
+          type="button"
+          data-product-id="${product.id}"
+          aria-label="${isAddedToCart ? `Rimuovi ${product.name} dal carrello` : `Aggiungi ${product.name} al carrello`}"
+          aria-pressed="${isAddedToCart}"
+        >${isAddedToCart
+          ? '<svg class="add-button-check" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="m3 8 3.2 3.2L13 4.5"/></svg><span>Aggiunto</span>'
+          : 'Aggiungi'}</button>
+        ${renderFavoriteButtonMarkup(product, isFavorite)}
+      </div>
     </section>
   `;
 }

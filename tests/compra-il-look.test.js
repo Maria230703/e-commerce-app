@@ -55,7 +55,7 @@ test('ogni punto della scena apre la scheda con nome e prezzo corretti', () => {
     assert.equal(product.name, name);
     assert.equal(product.price, price);
     const detail = renderProductDetailMarkup(product);
-    assert.ok(detail.includes(`<h2 id="product-detail-title">${name}</h2>`));
+    assert.doesNotMatch(detail, /<h2/, 'il nome sta nel titolo della pagina, non ripetuto nella scheda');
     assert.ok(detail.includes(formatCurrency(price)));
   }
   assert.match(appJs, /\.look-hotspot[\s\S]{0,200}openProduct\(Number\(button\.dataset\.productId\)\)/);
