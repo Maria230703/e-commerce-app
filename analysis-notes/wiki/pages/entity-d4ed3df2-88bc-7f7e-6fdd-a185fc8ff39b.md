@@ -4,8 +4,8 @@ kind: entity
 title: ConfiguratoreCornice
 summary: The C4 component ConfiguratoreCornice.
 createdAt: '2026-11-25T12:17:33.495Z'
-updatedAt: '2026-11-25T21:41:53.539Z'
-revision: 2
+updatedAt: '2026-11-30T23:20:12.283Z'
+revision: 5
 sources: []
 requirements:
   - PRSN-CRNC-TMM-010
@@ -19,10 +19,10 @@ links: []
 citedBy: []
 ---
 
-ConfiguratoreCornice is a C4 component of the model (c4 d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b @ed298652c9aa).
+ConfiguratoreCornice is a C4 component of the model (c4 d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b @37f56cdbf6b7).
 
 Requirements anchored to it:
-- (req PRSN-CRNC-TMM-010 @2026-11-24T18:43:21.145Z)
+- (req PRSN-CRNC-TMM-010 @2026-11-27T19:45:46.666Z)
 - (req PRSN-CRNC-TMM-020 @2026-11-25T21:40:52.794Z)
 - (req PRSN-CRNC-TMM-030 @2026-11-24T18:43:21.145Z)
 - (req PRSN-CRNC-TMM-040 @2026-11-24T18:43:21.145Z)

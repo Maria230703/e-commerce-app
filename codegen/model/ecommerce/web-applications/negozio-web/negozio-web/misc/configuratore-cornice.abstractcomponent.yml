@@ -2,9 +2,11 @@ type: abstract-component
 name: ConfiguratoreCornice
 title: Configuratore cornice
 description: >-
-  Scelta delle opzioni cornice e prezzo. Moduli: frame-configurator.js,
-  frame-logic.js (FRAME_OPTIONS, calculateFramePriceCents,
-  describeFrameSelection).
+  Scelta delle opzioni cornice e prezzo, con anteprima a immagini reali (profili
+  e passe-partout WebP in public/images/configuratore/, border-image a nove
+  settori). Moduli: frame-configurator.js, frame-logic.js (FRAME_OPTIONS,
+  calculateFramePriceCents, describeFrameSelection), frame-assets.js (percorsi e
+  slice), frame-preview.js (impilatura e ripiego).
 id: d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b
 annotations:
   - namespace: c4modeler
@@ -17,6 +19,10 @@ children:
   - id: 260c2155-3920-ea91-ccbd-607dd9f557bd
     type: abstract-component
   - id: 378820da-3fb9-d435-aa09-2f4652fe292e
+    type: abstract-component
+  - id: 10ebb99e-3a4b-68e1-194a-9f633087e9da
+    type: abstract-component
+  - id: 887e075f-e107-3286-acbd-0c6b59aaa67a
     type: abstract-component
 interactions:
   - targetId: dc487e23-0a3f-05ad-a17e-92db88a7daab

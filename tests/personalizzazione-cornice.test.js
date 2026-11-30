@@ -23,16 +23,17 @@ function price(selection) {
 }
 
 /** §REQ:PRSN-CRNC-TMM-010 — dalla pagina Scopri il collegamento porta al configuratore con anteprima e "Indietro". */
-test('PRSN-CRNC-TMM-010: il collegamento di Scopri apre il configuratore con anteprima e Indietro', () => {
+test('PRSN-CRNC-TMM-010: il collegamento di Scopri apre il configuratore con anteprima e ritorno al catalogo', () => {
   const link = indexHtml.match(/<a[^>]*id="frame-configurator-link"[^>]*>([^<]*)<\/a>/);
   assert.ok(link, 'collegamento al configuratore assente in Scopri');
   assert.equal(link[1], 'Crea la tua cornice');
   assert.match(link[0], /href="\/configuratore-cornice"/);
 
   const markup = renderFrameConfiguratorMarkup(INITIAL_FRAME_SELECTION);
-  assert.match(markup, /<h2 id="frame-configurator-title">Crea la tua cornice<\/h2>/);
+  assert.doesNotMatch(markup, /<h[1-6][^>]*>Crea la tua cornice</, 'il titolo è solo quello della pagina (h1), non ripetuto');
+  assert.match(markup, /<section class="frame-configurator" aria-labelledby="page-title">/);
   assert.match(markup, /class="frame-preview"/);
-  assert.match(markup, /<a class="back-button frame-back-link" href="\/scopri">Indietro<\/a>/);
+  assert.doesNotMatch(markup, /frame-back-link|Indietro|Torna a/, 'il ritorno è l\'unico pulsante sopra il titolo (page-back), non dentro la pagina');
 });
 
 /** §REQ:PRSN-CRNC-TMM-020 — con 6 articoli il collegamento compare una sola volta, sotto il titolo "Scopri". */

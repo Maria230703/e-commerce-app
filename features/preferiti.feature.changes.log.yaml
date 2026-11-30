@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti.feature
-  updatedAt: '2026-11-25T12:38:17.375Z'
+  updatedAt: '2026-11-27T21:11:19.593Z'
 changes:
   - changedAt: '2026-11-24T18:43:17.675Z'
     ref: feature:preferiti
@@ -122,3 +122,31 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:43:50.648Z'
+    ref: PRFR-BSO-060
+    constructType: Scenario
+    offset: 3
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna ai preferiti"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T20:02:24.781Z'
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And ogni articolo ha il pulsante "Aggiungi", lo stesso delle card del catalogo, che diventa "Aggiunto" quando l''articolo è nel carrello'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T20:02:24.781Z'
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: '    And aggiungendo da qui compare la conferma "Aggiunto al carrello" e resto nella pagina Preferiti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:19.593Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2

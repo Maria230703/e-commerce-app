@@ -1,0 +1,117 @@
+version: 1
+document:
+  sourceFeature: preferiti-e-carrello.feature
+  updatedAt: '2026-11-27T21:11:17.570Z'
+changes:
+  - changedAt: '2026-11-27T21:08:54.875Z'
+    ref: PRFR-E-CRRL-365ZZ2
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-365ZZ2) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-365ZZ2) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:54.898Z'
+    ref: PRFR-E-CRRL-2YUAWD
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-2YUAWD) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-2YUAWD) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:54.922Z'
+    ref: PRFR-E-CRRL-78PN9H
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-78PN9H) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-78PN9H) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:54.945Z'
+    ref: PRFR-E-CRRL-5VKDD4
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-5VKDD4) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-5VKDD4) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:54.984Z'
+    ref: PRFR-E-CRRL-9CN2TP
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-9CN2TP) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-9CN2TP) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:55.005Z'
+    ref: PRFR-E-CRRL-2WMCS3
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-2WMCS3) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-2WMCS3) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:55.026Z'
+    ref: PRFR-E-CRRL-4JQ6CN
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-4JQ6CN) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-4JQ6CN) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:08:55.048Z'
+    ref: PRFR-E-CRRL-62BSED
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-62BSED) @functional @c4-component'
+    after: '  @id(PRFR-E-CRRL-62BSED) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-365ZZ2
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-2YUAWD
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-78PN9H
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-5VKDD4
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-9CN2TP
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-2WMCS3
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-4JQ6CN
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:11:17.570Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-62BSED
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1

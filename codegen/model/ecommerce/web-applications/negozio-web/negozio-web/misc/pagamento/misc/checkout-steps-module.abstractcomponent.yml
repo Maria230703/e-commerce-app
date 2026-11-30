@@ -1,0 +1,15 @@
+type: abstract-component
+name: CheckoutStepsModule
+title: checkout-steps.js
+description: >-
+  Indicatore "Carrello → Dati e pagamento → Conferma": passo corrente in
+  grassetto con aria-current="step"; i passi completati sono collegamenti solo
+  se si può tornare senza perdere i dati inseriti.
+id: 491afceb-09f4-a444-1cfb-cb99b8a5a542
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      bd43ab9c-56da-6742-9ed3-b1f2db1b2019:
+        x: 170.5
+        'y': -140

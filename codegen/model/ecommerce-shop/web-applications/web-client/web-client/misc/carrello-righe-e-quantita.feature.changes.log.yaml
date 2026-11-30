@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: carrello-righe-e-quantita.feature
-  updatedAt: '2026-11-25T21:29:54.628Z'
+  updatedAt: '2026-11-27T20:00:00.523Z'
 changes:
   - changedAt: '2026-11-23T19:31:46.915Z'
     author: AI:anthropic/claude-sonnet-5-5
@@ -229,3 +229,45 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:43:59.878Z'
+    ref: CRRL-RGH-E-QNTT-KWT-030
+    constructType: Scenario
+    offset: 6
+    before: '    And vedo il pulsante "Indietro"'
+    after: '    And vedo il pulsante "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:54.397Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CRRL-RGH-E-QNTT-KWT-030
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:58:36.093Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi carrello"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:58:36.093Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:58:36.093Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T20:00:00.523Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3

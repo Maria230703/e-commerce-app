@@ -26,7 +26,7 @@ Feature: Carrello
     When tocco il pulsante Carrello
     Then si apre la pagina del carrello
     And posso vedere il riepilogo e il totale
-    And vedo il pulsante "Indietro"
+    And vedo il pulsante "← Torna al catalogo"
 
   @id(CRRL-RGH-E-QNTT-KWT-040) @functional @c4-container @wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
   Scenario: Aggiungere un articolo dalla scheda
@@ -121,6 +121,9 @@ Feature: Carrello
     Given sono sulla pagina Scopri e il carrello è vuoto
     When tocco "Aggiungi" su "Lampada Lume"
     Then il pulsante di "Lampada Lume" diventa panna e mostra "Aggiunto"
+    And per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi carrello"
+    And il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo
+    And la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione
     And il pulsante resta nella stessa posizione
     And gli altri articoli mantengono il pulsante "Aggiungi"
 
@@ -136,3 +139,11 @@ Feature: Carrello
     Given "Lampada Lume" è nel carrello
     When tolgo "Lampada Lume" dal carrello
     Then il pulsante di "Lampada Lume" torna "Aggiungi"
+
+  @id(CRRL-7NPEW3) @functional @c4-container @wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
+  Scenario: Il pulsante della cornice dice "Aggiungi al carrello" e poi "Aggiunto al carrello"
+    Given sto configurando una cornice nella pagina "Crea la tua cornice"
+    When guardo il pulsante sotto l'anteprima
+    Then il pulsante mostra "Aggiungi al carrello"
+    And dopo averlo toccato mostra "Aggiunto al carrello"
+    And il testo per intero si legge dentro il pulsante, anche tradotto in inglese e spagnolo

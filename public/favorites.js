@@ -1,4 +1,5 @@
 import { formatCurrency } from '../catalog-logic.js';
+import { renderAddToCartButton } from './cart-ui.js';
 
 export const FAVORITES_STORAGE_KEY = 'e-commerce-favorites';
 export const EMPTY_FAVORITES_MESSAGE =
@@ -58,25 +59,39 @@ export function renderFavoriteButtonMarkup(product, isFavorite) {
 }
 
 /** Elenco dei preferiti con immagine, nome e prezzo; messaggio se vuoto. §REQ:PRFR-BSO-040, §REQ:PRFR-BSO-050, §REQ:PRFR-BSO-070 */
-export function renderFavoritesMarkup(products, productImages = {}) {
+/**
+ * Elenco dei preferiti. §REQ:PRFR-BSO-040, §REQ:PRFR-E-CRRL-365ZZ2 — ogni articolo ha il pulsante Aggiungi/Aggiunto
+ * delle card del catalogo, accanto (non dentro) al pulsante che apre la scheda.
+ */
+export function renderFavoritesMarkup(products, productImages = {}, isInCart = () => false) {
   if (!products.length) {
     return `<p class="empty-favorites">${EMPTY_FAVORITES_MESSAGE}</p>`;
   }
 
   return products.map((product) => `
-    <button
-      class="favorite-item"
-      type="button"
-      data-product-id="${product.id}"
-      aria-label="Apri la scheda di ${product.name}"
-    >
-      ${productImages[product.id]?.[0]
-        ? `<img class="favorite-item-image" src="${encodeURI(productImages[product.id][0])}" alt="">`
-        : ''}
-      <span class="favorite-item-details">
-        <span class="favorite-item-name">${product.name}</span>
-        <span class="price">${formatCurrency(product.price)}</span>
-      </span>
-    </button>
+    <div class="favorite-row">
+      <button
+        class="favorite-item"
+        type="button"
+        data-product-id="${product.id}"
+        aria-label="Apri la scheda di ${product.name}"
+      >
+        ${productImages[product.id]?.[0]
+          ? `<img class="favorite-item-image" src="${encodeURI(productImages[product.id][0])}" alt="">`
+          : ''}
+        <span class="favorite-item-details">
+          <span class="favorite-item-name">${product.name}</span>
+          <span class="price">${formatCurrency(product.price)}</span>
+        </span>
+      </button>
+      ${renderAddToCartButton(product, isInCart(product.id))}
+    </div>
   `).join('');
+}
+
+/** §REQ:PRFR-E-CRRL-2YUAWD, §REQ:PRFR-E-CRRL-78PN9H — "Aggiungi tutti al carrello" compare solo se manca qualcosa */
+export function renderFavoritesToolbarMarkup(missingCount) {
+  return missingCount > 0
+    ? '<button id="add-all-button" class="add-all-button" type="button">Aggiungi tutti al carrello</button>'
+    : '';
 }

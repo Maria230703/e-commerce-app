@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>prev</title>
+<style>body{margin:0}iframe{width:1280px;height:1000px;border:0}#log{display:none}</style></head><body>
+<iframe id="f"></iframe><pre id="log"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+localStorage.setItem('e-commerce-theme', q.get('theme') || 'light');
+localStorage.setItem('e-commerce-language', q.get('lang') || 'ita');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const f = document.getElementById('f');
+async function makePhoto() {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 600;
+  const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 900, 600);
+  gr.addColorStop(0, '#2b8cbe'); gr.addColorStop(0.5, '#f6c453'); gr.addColorStop(1, '#d1495b');
+  g.fillStyle = gr; g.fillRect(0, 0, 900, 600);
+  return new Promise((r) => c.toBlob((b) => r(new File([b], 'mare.png', { type: 'image/png' })), 'image/png'));
+}
+async function main() {
+  f.src = '/configuratore-cornice';
+  await new Promise((r) => (f.onload = r)); await sleep(500);
+  const d = () => f.contentDocument;
+  const click = (g, v) => d().querySelector(`[data-frame-option="${g}"][data-frame-value="${v}"]`).click();
+  click('measure', q.get('measure')); click('profile', q.get('profile')); click('mat', q.get('mat'));
+  if (q.get('photo') === '1') { const dt = new DataTransfer(); dt.items.add(await makePhoto()); const i = d().querySelector('.frame-photo-input'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); await sleep(300); }
+  await sleep(500); for (const im of d().querySelectorAll('.frame-preview img')) { try { await im.decode(); } catch (e) {} } await sleep(1500);
+  document.getElementById('log').textContent = 'ok'; document.title = 'done';
+}
+main();
+</script></body></html>

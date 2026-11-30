@@ -1,0 +1,14 @@
+type: abstract-component
+name: SearchNavigationModule
+title: search-logic.js
+description: >-
+  Indirizzo del catalogo con la ricerca (/scopri?q=...) e lettura della ricerca
+  all'apertura: usato dalle pagine interne quando si preme Invio nella testata.
+id: ce14caef-6128-3cd8-1478-7b8482e11e20
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      b73eb991-9966-db35-cc3d-4d91af013e6e:
+        x: 511.5
+        'y': 140

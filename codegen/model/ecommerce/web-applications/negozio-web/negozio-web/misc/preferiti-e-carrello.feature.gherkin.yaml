@@ -1,0 +1,263 @@
+version: 1
+document:
+  sourceFeature: preferiti-e-carrello.feature
+  generatedAt: '2026-11-27T21:08:55.038Z'
+  copilotSessionId: a7bca4957e89e9357a2537d4966da690
+feature:
+  id: cc9be5a2-adef-4b27-a80b-020a369e7c70
+  createdAt: '2026-11-27T21:08:50.891Z'
+  updatedAt: '2026-11-27T21:08:50.894Z'
+  title: Preferiti e carrello collegati
+  description:
+    - As a cliente del negozio
+    - I want passare gli articoli dai preferiti al carrello e dal carrello ai preferiti
+    - So that non perdere ciò che mi interessa e comprare più in fretta
+  tags:
+    - c4-id:7d40d91f-0bed-f5f3-4479-83b4d838c2ee
+  scenarios:
+    - id: PRFR-E-CRRL-365ZZ2
+      title: Aggiungere al carrello un articolo dei preferiti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: '"Vaso Duna" è tra i preferiti e non è nel carrello'
+        - keyword: When
+          text: nella pagina Preferiti tocco "Aggiungi" su "Vaso Duna"
+        - keyword: Then
+          text: il pulsante diventa "Aggiunto", come nelle card del catalogo
+        - keyword: And
+          text: compare per 3 secondi "Aggiunto al carrello" con il collegamento "Vedi carrello"
+        - keyword: And
+          text: '"Vaso Duna" resta tra i preferiti'
+        - keyword: And
+          text: se l'articolo è già nel carrello il pulsante mostra già "Aggiunto"
+    - id: PRFR-E-CRRL-2YUAWD
+      title: Aggiungere tutti i preferiti al carrello
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: ho tra i preferiti "Vaso Duna", "Lampada Lume" e "Cornice Atelier" e nel carrello c'è "Vaso Duna"
+        - keyword: When
+          text: sopra l'elenco tocco "Aggiungi tutti al carrello"
+        - keyword: Then
+          text: vengono aggiunti solo gli articoli mancanti, "Lampada Lume" e "Cornice Atelier"
+        - keyword: And
+          text: compare per 3 secondi "2 articoli aggiunti al carrello" con il collegamento "Vedi carrello"
+        - keyword: And
+          text: i tre articoli restano tra i preferiti
+    - id: PRFR-E-CRRL-78PN9H
+      title: Aggiungi tutti non compare se sono già tutti nel carrello
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: tutti gli articoli dei preferiti sono già nel carrello
+        - keyword: When
+          text: apro la pagina Preferiti
+        - keyword: Then
+          text: il pulsante "Aggiungi tutti al carrello" non compare
+    - id: PRFR-E-CRRL-5VKDD4
+      title: Salvare nei preferiti una riga del carrello
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: nel carrello c'è 2 volte "Vaso Duna" e non è tra i preferiti
+        - keyword: When
+          text: nella riga tocco "Salva nei preferiti"
+        - keyword: Then
+          text: la riga sparisce dal carrello e "Vaso Duna" è tra i preferiti
+        - keyword: And
+          text: compare per 5 secondi "Spostato nei preferiti" con il pulsante "Annulla"
+        - keyword: And
+          text: i conteggi nella testata si aggiornano subito
+    - id: PRFR-E-CRRL-9CN2TP
+      title: Annullare lo spostamento nei preferiti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: ho appena spostato nei preferiti la riga "Vaso Duna" che aveva quantità 2
+        - keyword: When
+          text: entro 5 secondi tocco "Annulla"
+        - keyword: Then
+          text: la riga "Vaso Duna" torna nel carrello con quantità 2
+        - keyword: And
+          text: '"Vaso Duna" non è più tra i preferiti aggiunti da quell''azione'
+    - id: PRFR-E-CRRL-2WMCS3
+      title: Articolo già nei preferiti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: nel carrello c'è "Vaso Duna" ed è già tra i preferiti
+        - keyword: When
+          text: guardo la riga
+        - keyword: Then
+          text: il pulsante dice "Già nei preferiti" ed è disattivato
+        - keyword: And
+          text: '"Rimuovi" resta com''è'
+    - id: PRFR-E-CRRL-4JQ6CN
+      title: Le cornici personalizzate non si salvano nei preferiti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: nel carrello c'è una cornice personalizzata
+        - keyword: When
+          text: guardo la sua riga
+        - keyword: Then
+          text: non c'è il pulsante "Salva nei preferiti"
+    - id: PRFR-E-CRRL-62BSED
+      title: Cuore e Salva nei preferiti condividono lo stato e sono annunciati
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
+      metadata:
+        createdAt: '2026-11-27T21:08:50.891Z'
+        updatedAt: '2026-11-27T21:08:50.891Z'
+        aiGeneratedAt: '2026-11-27T21:11:17.570Z'
+        aiStartedAt: '2026-11-27T21:09:13.532Z'
+        aiEndedAt: '2026-11-27T21:11:17.570Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sono su una pagina qualsiasi
+        - keyword: When
+          text: tocco il cuore di un articolo oppure "Salva nei preferiti"
+        - keyword: Then
+          text: i preferiti si aggiornano allo stesso modo e il conteggio nella testata cambia subito
+        - keyword: And
+          text: i messaggi sono annunciati agli screen reader
+        - keyword: And
+          text: i pulsanti hanno etichette complete, per esempio "Aggiungi Vaso Duna al carrello"

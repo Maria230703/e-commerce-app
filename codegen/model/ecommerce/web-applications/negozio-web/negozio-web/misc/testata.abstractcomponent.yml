@@ -2,20 +2,30 @@ type: abstract-component
 name: Testata
 title: Testata
 description: >-
-  Barra superiore (messaggio del coupon al centro, lingua e tema a destra) e
-  testata fissa (logo E Shop, ricerca, Preferiti, Carrello); palette panna e
-  font unico. Moduli: index.html (markup), coupon-logic.js e app.js (copia del
-  codice).
+  Barra superiore (messaggio del coupon al centro, lingua e tema a destra,
+  scorre via) e testata fissa uguale in ogni pagina: logo E Shop verso la home,
+  ricerca al centro, Preferiti e Carrello sul bordo destro. Avviso in fondo alla
+  pagina iniziale sullo scopo formativo del sito. Palette panna e font unico.
+  Moduli: index.html (markup di testata e avviso), search-logic.js,
+  page-back.js, cart-notice.js, coupon-logic.js e app.js.
 id: b73eb991-9966-db35-cc3d-4d91af013e6e
 annotations:
   - namespace: c4modeler
     name: position
     value:
       c01292a7-a13a-2c8a-5335-9de968150c57:
-        x: 632
+        x: 1143.5
         'y': 1630.5
 children:
   - id: fee81539-bd14-c940-4bb2-b926826f07b8
     type: abstract-component
   - id: b4787449-3cf8-65aa-72fb-eb340131a3a8
+    type: abstract-component
+  - id: ce14caef-6128-3cd8-1478-7b8482e11e20
+    type: abstract-component
+  - id: 73e3d25f-be5d-0a18-a2f4-ef8004a94022
+    type: abstract-component
+  - id: 3b75748b-328c-6fb6-9776-085388d5d9d1
+    type: abstract-component
+  - id: e4fdc4b2-ebed-0a07-68b2-b91dbff7f739
     type: abstract-component

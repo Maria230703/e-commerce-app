@@ -18,6 +18,7 @@ Feature: Stampa della propria foto
     Given che sto configurando una cornice 13x18 con profilo "Classico" e passe-partout "Bianco"
     When carico il file "<file>"
     Then l'anteprima mostra la mia foto dentro la cornice
+    And la foto riempie l'apertura senza deformarsi e si estende leggermente sotto il bordo interno del passe-partout, senza lasciare fessure
     And il segnaposto "La tua foto" non è più visibile
     And vedo il nome del file "<file>"
     Examples:

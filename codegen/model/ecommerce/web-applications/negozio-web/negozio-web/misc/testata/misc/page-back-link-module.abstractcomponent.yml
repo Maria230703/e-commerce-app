@@ -1,0 +1,15 @@
+type: abstract-component
+name: PageBackLinkModule
+title: page-back.js
+description: >-
+  Unico pulsante di ritorno di ogni pagina, sopra il titolo: sceglie testo e
+  destinazione (catalogo, preferiti, carrello) dalla pagina, dalla scheda aperta
+  e dallo stato del pagamento.
+id: 73e3d25f-be5d-0a18-a2f4-ef8004a94022
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      b73eb991-9966-db35-cc3d-4d91af013e6e:
+        x: 170.5
+        'y': 140

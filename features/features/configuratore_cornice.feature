@@ -10,7 +10,8 @@ Feature: Personalizzazione della cornice
     Given sono sulla pagina Scopri
     When tocco "Crea la tua cornice"
     Then vedo la pagina "Crea la tua cornice" con l'anteprima
-    And vedo il pulsante "Indietro"
+    And il titolo "Crea la tua cornice" compare una sola volta
+    And vedo il pulsante "← Torna al catalogo"
 
   @id(PRSN-CRNC-TMM-020) @functional @c4-container @wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
   Scenario: Il collegamento alla cornice appare una volta sotto Scopri

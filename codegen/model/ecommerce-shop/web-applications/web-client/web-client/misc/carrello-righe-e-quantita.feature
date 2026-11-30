@@ -25,7 +25,7 @@ Feature: Carrello: righe, quantità e persistenza
     When tocco il pulsante Carrello
     Then si apre la pagina del carrello
     And posso vedere il riepilogo e il totale
-    And vedo il pulsante "Indietro"
+    And vedo il pulsante "← Torna al catalogo"
 
   @id(CRRL-RGH-E-QNTT-KWT-040) @functional @c4-component @wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
   Scenario: Aggiungere un articolo dalla scheda
@@ -72,6 +72,9 @@ Feature: Carrello: righe, quantità e persistenza
     Given che sono sulla pagina Scopri e il carrello è vuoto
     When tocco "Aggiungi" su "Lampada Lume"
     Then il pulsante di "Lampada Lume" diventa panna e mostra "Aggiunto"
+    And per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi carrello"
+    And il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo
+    And la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione
     And il pulsante resta nella stessa posizione
     And gli altri articoli mantengono il pulsante "Aggiungi"
 

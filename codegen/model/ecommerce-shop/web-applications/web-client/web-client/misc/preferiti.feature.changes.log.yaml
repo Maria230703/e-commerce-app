@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti.feature
-  updatedAt: '2026-11-25T12:17:36.222Z'
+  updatedAt: '2026-11-27T21:11:18.568Z'
 changes:
   - changedAt: '2026-11-23T19:55:24.194Z'
     author: AI:anthropic/claude-sonnet-5-5
@@ -115,3 +115,52 @@ changes:
     before: '  @id(PRFR-BSO-080) @functional @c4-component'
     after: '  @id(PRFR-BSO-080) @functional @c4-component @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)'
     author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:51.448Z'
+    ref: PRFR-BSO-060
+    constructType: Scenario
+    offset: 2
+    before: '    Given che ho aperto la scheda di "Vaso Duna" dalla pagina Preferiti'
+    after: '    Given ho aperto la scheda di "Vaso Duna" dalla pagina Preferiti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:51.448Z'
+    ref: PRFR-BSO-060
+    constructType: Scenario
+    offset: 3
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna ai preferiti"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:52.126Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-BSO-060
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T20:02:16.914Z'
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 2
+    before: '    Given che ho tra i preferiti "Vaso Duna" e "Cornice Atelier"'
+    after: '    Given ho tra i preferiti "Vaso Duna" e "Cornice Atelier"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T20:02:16.914Z'
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And ogni articolo ha il pulsante "Aggiungi", lo stesso delle card del catalogo, che diventa "Aggiunto" quando l''articolo è nel carrello'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T20:02:16.914Z'
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: '    And aggiungendo da qui compare la conferma "Aggiunto al carrello" e resto nella pagina Preferiti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:18.568Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-BSO-040
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2

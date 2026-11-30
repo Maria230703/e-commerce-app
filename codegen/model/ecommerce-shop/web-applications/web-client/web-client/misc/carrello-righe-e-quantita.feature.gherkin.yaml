@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: carrello-righe-e-quantita.feature
-  generatedAt: '2026-11-25T21:27:29.905Z'
+  generatedAt: '2026-11-27T19:58:36.044Z'
   copilotSessionId: d402f1cc4dcf45d65353908caa5cd11d
   nextRequirementSeq: 130
 feature:
@@ -85,15 +85,15 @@ feature:
         - wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
       metadata:
         createdAt: '2026-11-23T17:21:54.053Z'
-        updatedAt: '2026-11-23T17:21:54.053Z'
-        aiGeneratedAt: '2026-11-23T19:31:46.915Z'
-        aiStartedAt: '2026-11-23T19:27:55.070Z'
-        aiEndedAt: '2026-11-23T19:31:46.915Z'
+        updatedAt: '2026-11-27T19:43:59.851Z'
+        aiGeneratedAt: '2026-11-27T19:46:54.397Z'
+        aiStartedAt: '2026-11-27T19:44:17.675Z'
+        aiEndedAt: '2026-11-27T19:46:54.397Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -107,7 +107,7 @@ feature:
         - keyword: And
           text: posso vedere il riepilogo e il totale
         - keyword: And
-          text: vedo il pulsante "Indietro"
+          text: vedo il pulsante "← Torna al catalogo"
     - id: CRRL-RGH-E-QNTT-KWT-040
       title: Aggiungere un articolo dalla scheda
       type: scenario
@@ -293,15 +293,15 @@ feature:
         - wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
       metadata:
         createdAt: '2026-11-23T17:21:54.053Z'
-        updatedAt: '2026-11-25T21:27:29.912Z'
-        aiGeneratedAt: '2026-11-25T21:29:54.628Z'
-        aiStartedAt: '2026-11-25T21:27:39.649Z'
-        aiEndedAt: '2026-11-25T21:29:54.628Z'
+        updatedAt: '2026-11-27T19:58:36.054Z'
+        aiGeneratedAt: '2026-11-27T20:00:00.523Z'
+        aiStartedAt: '2026-11-27T19:58:43.330Z'
+        aiEndedAt: '2026-11-27T20:00:00.523Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -312,6 +312,14 @@ feature:
           text: tocco "Aggiungi" su "Lampada Lume"
         - keyword: Then
           text: il pulsante di "Lampada Lume" diventa panna e mostra "Aggiunto"
+        - keyword: And
+          text: >-
+            per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi
+            carrello"
+        - keyword: And
+          text: il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo
+        - keyword: And
+          text: la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione
         - keyword: And
           text: il pulsante resta nella stessa posizione
         - keyword: And

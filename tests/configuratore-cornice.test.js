@@ -42,7 +42,7 @@ test('il configuratore apre con le scelte iniziali e il prezzo corretto', () => 
   assertOptionPressed(markup, 'bianco', 'true');
   assertOptionPressed(markup, '10x15', 'false');
   assert.doesNotMatch(markup, /Finitura|data-frame-option="finish"/);
-  assert.match(markup, /<a class="back-button frame-back-link" href="\/scopri">Indietro<\/a>/);
+  assert.doesNotMatch(markup, /frame-back-link|Indietro|Torna a/, 'il ritorno è l\'unico pulsante sopra il titolo (page-back), non dentro la pagina');
   assert.match(markup, /30,90 €/);
 });
 

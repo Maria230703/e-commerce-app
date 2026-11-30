@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: configuratore_cornice.feature
-  generatedAt: '2026-11-25T21:40:52.788Z'
+  generatedAt: '2026-11-27T19:45:46.657Z'
   copilotSessionId: e4bcb2951f0d227578e853d68fb767f4
 feature:
   id: e8a12100-8331-4369-bdc9-5f134304ec0b
@@ -24,15 +24,15 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-24T18:43:21.145Z'
-        updatedAt: '2026-11-24T18:43:21.145Z'
-        aiGeneratedAt: '2026-11-25T12:30:15.732Z'
-        aiStartedAt: '2026-11-25T12:29:45.144Z'
-        aiEndedAt: '2026-11-25T12:30:15.732Z'
+        updatedAt: '2026-11-27T19:45:46.666Z'
+        aiGeneratedAt: '2026-11-27T19:46:55.445Z'
+        aiStartedAt: '2026-11-27T19:44:18.405Z'
+        aiEndedAt: '2026-11-27T19:46:55.445Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
@@ -43,7 +43,9 @@ feature:
         - keyword: Then
           text: vedo la pagina "Crea la tua cornice" con l'anteprima
         - keyword: And
-          text: vedo il pulsante "Indietro"
+          text: il titolo "Crea la tua cornice" compare una sola volta
+        - keyword: And
+          text: vedo il pulsante "← Torna al catalogo"
     - id: PRSN-CRNC-TMM-020
       title: Il collegamento alla cornice appare una volta sotto Scopri
       type: scenario

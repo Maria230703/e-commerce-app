@@ -10,6 +10,7 @@ Feature: Scheda prodotto
     Given sono sulla pagina Scopri
     When tocco l'articolo "<articolo>"
     Then vedo la scheda con nome "<articolo>", prezzo <prezzo> euro e descrizione "<descrizione>"
+    And il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda
     Examples:
     | articolo        | prezzo | descrizione                                                     |
     | Lampada Lume    | 89     | Paralume in lino e base in metallo. Luce calda e diffusa.       |
@@ -22,14 +23,14 @@ Feature: Scheda prodotto
   @id(SCHD-PRDT-MQI-020) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
   Scenario: Tornare al catalogo
     Given sto guardando la scheda di "Lampada Lume"
-    When torno indietro
+    When tocco "← Torna al catalogo"
     Then mi ritrovo sulla pagina Scopri
 
   @id(SCHD-PRDT-MQI-030) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
   Scenario: Tornare al catalogo mantenendo il filtro
     Given ho scelto la categoria "Cornici"
     And sto guardando la scheda di "Cornice Atelier"
-    When torno indietro
+    When tocco "← Torna al catalogo"
     Then vedo la pagina Scopri con la categoria "Cornici" selezionata e 1 articolo
 
   @id(SCHD-PRDT-MQI-040) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
@@ -58,3 +59,38 @@ Feature: Scheda prodotto
     | Vaso Duna        | Materiali   | ceramica smaltata                                                 |
     | Vaso Duna        | Colore      | bianco latte e arancione                                          |
     | Vaso Duna        | Provenienza | Made in Italy                                                     |
+
+  @id(SCHD-PRDT-9HUQ3S) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+  Scenario: Su schermi larghi la scheda ha due colonne: galleria a sinistra, dettagli a destra
+    Given sono sulla scheda di "Lampada Lume" con una finestra larga almeno 900 pixel
+    When guardo la scheda
+    Then la galleria (immagine grande, frecce e miniature) occupa circa il 55% della larghezza, a sinistra
+    And a destra vedo il titolo, il prezzo in evidenza, "Aggiungi" e il cuoricino, poi le informazioni
+    And con una finestra più stretta la scheda ha una sola colonna, con immagine grande e miniature al centro
+
+  @id(SCHD-PRDT-8SKTU5) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+  Scenario: Le informazioni stanno in fondo, sotto Aggiungi
+    Given sono sulla scheda di "Vaso Duna"
+    When guardo la scheda
+    Then vedo le informazioni dell'articolo (descrizione, materiali, dimensioni, colore dove c'è, provenienza) sotto "Aggiungi" e il cuoricino
+    And sono in fondo alla colonna di destra, o in fondo alla scheda su schermi stretti
+
+  @id(SCHD-PRDT-5WKGS6) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+  Scenario: Prezzo in evidenza, poi Aggiungi e il cuoricino, subito sotto il titolo
+    Given sono sulla scheda di "Lampada Lume"
+    When guardo la scheda
+    Then vedo il prezzo ben in evidenza subito sotto il titolo
+    And subito sotto il prezzo vedo il pulsante "Aggiungi" (o "Aggiunto") e il cuoricino, prima delle informazioni
+
+  @id(SCHD-PRDT-8HWQJN) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+  Scenario: Il pulsante di ritorno sta sopra il titolo e dice dove porta
+    Given sono sulla scheda di "Vaso Duna"
+    When guardo la scheda
+    Then vedo il pulsante "← Torna al catalogo" sopra le due colonne, nella stessa posizione delle altre pagine
+    And è l'unico pulsante di ritorno della pagina, in stile secondario
+
+  @id(SCHD-PRDT-47NAJ7) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+  Scenario: Titolo, prezzo e Aggiungi si vedono senza scorrere
+    Given la finestra del browser misura 1440 per 900 pixel
+    When apro la scheda di un articolo
+    Then vedo titolo, prezzo e "Aggiungi" senza dover scorrere la pagina

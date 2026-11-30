@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: scheda-prodotto.feature
-  generatedAt: '2026-11-25T12:17:36.339Z'
+  generatedAt: '2026-11-27T19:55:31.831Z'
   copilotSessionId: f6226223f59a4ba59d6ebc5b1a866ba1
   nextRequirementSeq: 50
 feature:
@@ -25,15 +25,15 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-23T17:20:51.074Z'
-        updatedAt: '2026-11-23T17:20:51.125Z'
-        aiGeneratedAt: '2026-11-23T19:57:08.568Z'
-        aiStartedAt: '2026-11-23T19:56:25.365Z'
-        aiEndedAt: '2026-11-23T19:57:08.568Z'
+        updatedAt: '2026-11-27T19:55:31.836Z'
+        aiGeneratedAt: '2026-11-27T19:58:00.057Z'
+        aiStartedAt: '2026-11-27T19:55:46.531Z'
+        aiEndedAt: '2026-11-27T19:58:00.057Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -44,22 +44,24 @@ feature:
           text: tocco l'articolo "<articolo>"
         - keyword: Then
           text: vedo la scheda con nome "<articolo>", prezzo <prezzo> euro e descrizione "<descrizione>"
+        - keyword: And
+          text: il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda
         - keyword: __raw__
           text: 'Examples:'
         - keyword: __raw__
-          text: '| articolo | prezzo | descrizione |'
+          text: '| articolo        | prezzo | descrizione                                                     |'
         - keyword: __raw__
-          text: '| Lampada Lume | 89 | Paralume in lino e base in metallo. Luce calda e diffusa. |'
+          text: '| Lampada Lume    | 89     | Paralume in lino e base in metallo. Luce calda e diffusa.       |'
         - keyword: __raw__
-          text: '| Specchio Orbita | 119 | Specchio tondo con bordo sottile in metallo. |'
+          text: '| Specchio Orbita | 119    | Specchio tondo con bordo sottile in metallo.                    |'
         - keyword: __raw__
-          text: '| Portavaso Trama | 45 | Intreccio in rattan naturale con fondo impermeabile. |'
+          text: '| Portavaso Trama | 45     | Intreccio in rattan naturale con fondo impermeabile.            |'
         - keyword: __raw__
-          text: '| Vaso Duna | 34 | Ceramica smaltata a mano con finitura opaca. |'
+          text: '| Vaso Duna       | 34     | Ceramica smaltata a mano con finitura opaca.                    |'
         - keyword: __raw__
-          text: '| Candela Vaniglia | 22 | Cera vegetale in vasetto di vetro riutilizzabile. |'
+          text: '| Candela Vaniglia| 22     | Cera vegetale in vasetto di vetro riutilizzabile.               |'
         - keyword: __raw__
-          text: '| Cornice Atelier | 29 | Profilo in plastica con vetro antiriflesso. |'
+          text: '| Cornice Atelier | 29     | Profilo in plastica con vetro antiriflesso.                        |'
     - id: SCHD-PRDT-MQI-020
       title: Tornare al catalogo
       type: scenario
@@ -69,23 +71,23 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-23T17:20:51.074Z'
-        updatedAt: '2026-11-23T17:20:51.074Z'
-        aiGeneratedAt: '2026-11-23T19:57:10.444Z'
-        aiStartedAt: '2026-11-23T19:56:26.111Z'
-        aiEndedAt: '2026-11-23T19:57:10.444Z'
+        updatedAt: '2026-11-27T19:43:48.686Z'
+        aiGeneratedAt: '2026-11-27T19:46:49.851Z'
+        aiStartedAt: '2026-11-27T19:44:14.617Z'
+        aiEndedAt: '2026-11-27T19:46:49.851Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: che sto guardando la scheda di "Lampada Lume"
+          text: sto guardando la scheda di "Lampada Lume"
         - keyword: When
-          text: torno indietro
+          text: tocco "← Torna al catalogo"
         - keyword: Then
           text: mi ritrovo sulla pagina Scopri
     - id: SCHD-PRDT-MQI-030
@@ -97,25 +99,25 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-23T17:20:51.074Z'
-        updatedAt: '2026-11-23T17:20:51.074Z'
-        aiGeneratedAt: '2026-11-23T19:57:11.271Z'
-        aiStartedAt: '2026-11-23T19:56:26.676Z'
-        aiEndedAt: '2026-11-23T19:57:11.271Z'
+        updatedAt: '2026-11-27T19:43:49.738Z'
+        aiGeneratedAt: '2026-11-27T19:46:49.851Z'
+        aiStartedAt: '2026-11-27T19:44:14.617Z'
+        aiEndedAt: '2026-11-27T19:46:49.851Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: che ho scelto la categoria "Cornici"
+          text: ho scelto la categoria "Cornici"
         - keyword: And
           text: sto guardando la scheda di "Cornice Atelier"
         - keyword: When
-          text: torno indietro
+          text: tocco "← Torna al catalogo"
         - keyword: Then
           text: vedo la pagina Scopri con la categoria "Cornici" selezionata e 1 articolo
     - id: SCHD-PRDT-MQI-040

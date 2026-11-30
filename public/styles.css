@@ -252,6 +252,7 @@ h1 {
 
 .look-hotspot {
   position: absolute;
+  z-index: 1;
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -264,9 +265,6 @@ h1 {
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
-}
-
-.look-hotspot:focus-visible {
 }
 
 .look-hotspot-frame {
@@ -287,6 +285,37 @@ h1 {
 .look-hotspot-plant {
   left: 27%;
   top: 68%;
+}
+
+/* §REQ:CMPR-IL-LOOK-88BU4W — il nome del punto: pillola panna con ombra leggera, comparsa in 150 ms */
+.look-pill {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cream-border);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  animation: look-pill-in 150ms ease-out;
+}
+
+@keyframes look-pill-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look-pill {
+    animation: none;
+  }
 }
 
 .look-scene-hint {
@@ -614,18 +643,19 @@ button.add-button.is-added:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr);
   grid-template-areas:
-    "back back back"
     ". gallery ."
+    ". title ."
     ". price ."
-    ". information ."
-    ". actions .";
+    ". actions ."
+    ". information .";
   align-items: start;
   padding: 8px 0;
 }
 
-.product-detail > .back-button {
-  grid-area: back;
-  justify-self: start;
+.page-back {
+  width: max-content;
+  gap: 6px;
+  margin: 0 0 14px;
 }
 
 .product-gallery {
@@ -714,13 +744,20 @@ button.add-button.is-added:hover {
 
 .product-detail .price {
   margin: 0 0 16px;
+  font-size: 1.9rem;
+}
+
+.product-detail-title {
+  grid-area: title;
+  margin: 20px 0 6px;
 }
 
 .product-detail-price-row {
   grid-area: price;
   display: flex;
-  align-items: center;
-  margin-top: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 4px;
 }
 
 .product-detail-price-row .price {
@@ -731,7 +768,7 @@ button.add-button.is-added:hover {
   grid-area: information;
   display: grid;
   gap: 8px;
-  margin: 16px 0;
+  margin: 20px 0 16px;
   color: var(--muted);
   line-height: 1.6;
   font-size: 1.05rem;
@@ -758,10 +795,17 @@ button.add-button.is-added:hover {
   gap: 18px;
 }
 
+.favorite-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .favorite-item {
   display: flex;
   align-items: center;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   gap: 16px;
   padding: 14px 16px;
   border: 1px solid var(--border);
@@ -776,9 +820,6 @@ button.add-button.is-added:hover {
 .favorite-item:hover {
   border-color: var(--button-border);
   background: var(--panel-alt);
-}
-
-.favorite-item:focus-visible {
 }
 
 .favorite-item-image {
@@ -918,6 +959,7 @@ button.add-button.is-added:hover {
 }
 
 .frame-photo {
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 100%;
@@ -1090,6 +1132,52 @@ select:focus-visible {
 }
 
 .cart-quantity-button,
+.cart-save-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--button-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--button-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-save-button:hover:not(:disabled) {
+  background: var(--cream-hover);
+  color: var(--ink);
+}
+
+.cart-save-button:disabled {
+  border-style: dashed;
+  color: var(--muted);
+  cursor: default;
+}
+
+.add-all-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--button-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--button-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-all-button:hover {
+  background: var(--cream-hover);
+  color: var(--ink);
+}
+
+.move-notice {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+}
+
 .cart-remove-button {
   min-width: 44px;
   min-height: 44px;
@@ -1565,6 +1653,74 @@ select:focus-visible {
   background: var(--cream-hover);
 }
 
+/* §REQ:PSS-ACQS-985JD4 — passi dell'acquisto: il passo corrente è in grassetto, non solo di un altro colore */
+.checkout-steps {
+  margin: 0 0 18px;
+}
+
+.checkout-steps-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-step-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+a.checkout-step-label {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.checkout-step.is-current .checkout-step-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.checkout-step-separator {
+  color: var(--muted);
+}
+
+.cart-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.cart-notice-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .count-badge {
   display: inline-grid;
   place-items: center;
@@ -1600,4 +1756,248 @@ select:focus-visible {
   .announcement-actions {
     justify-content: center;
   }
+}
+
+/* §REQ:SCHD-PRDT-9HUQ3S, §REQ:SCHD-PRDT-47NAJ7 — da 900 pixel la scheda ha due colonne: galleria a sinistra (circa 55%),
+   a destra titolo, prezzo in evidenza, Aggiungi e cuoricino, poi le informazioni */
+@media (min-width: 900px) {
+  .product-detail {
+    grid-template-columns: 55% minmax(0, 1fr);
+    grid-template-areas:
+      "gallery title"
+      "gallery price"
+      "gallery actions"
+      "gallery information";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 40px;
+  }
+
+  .product-gallery {
+    margin-top: 0;
+  }
+
+  .product-detail-title {
+    margin-top: 0;
+  }
+}
+
+/* §REQ:TSTT-4AK6BP, §REQ:RESI-E-RCSS-4N49KU — piè di pagina: il collegamento ai resi in ogni pagina, la frase solo nella pagina iniziale */
+.site-footer {
+  display: block;
+  width: calc(100% - 48px);
+  max-width: 1232px;
+  margin: 8px auto 0;
+  padding: 12px 0 32px;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.site-footer-text {
+  display: none;
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+
+body.landing-page .site-footer-text {
+  display: block;
+}
+
+/* §REQ:RESI-E-RCSS-4AZRKU, §REQ:RESI-E-RCSS-98NW3A, §REQ:RESI-E-RCSS-8BKJZ7, §REQ:RESI-E-RCSS-8WN4V9 — resi e recesso */
+.returns-info {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.returns-section h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.returns-section p {
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.returns-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--button-border);
+  border-radius: 12px;
+  color: var(--button-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.returns-cta:hover {
+  background: var(--cream-hover);
+  color: var(--ink);
+}
+
+.returns-notice {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.returns-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0 0;
+}
+
+.returns-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.product-detail-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.frame-return-note,
+.cart-item-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* §REQ:RESI-E-RCSS-2EQ783, §REQ:RESI-E-RCSS-72DMB3, §REQ:RESI-E-RCSS-55KASH — modulo "Richiedi un reso" */
+.return-form-root { display: grid; gap: 16px; max-width: 720px; }
+.return-panel, .return-form { display: grid; gap: 14px; }
+.return-step-title { margin: 0; font-size: 1.25rem; }
+.return-order-status { margin: 0; padding: 10px 14px; border: 1px solid var(--cream-border); border-radius: 12px; background: var(--cream); color: var(--ink); font-weight: 700; }
+.return-items, .return-reason { display: grid; gap: 10px; margin: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; }
+.return-items legend, .return-reason legend { padding: 0 4px; font-weight: 700; }
+.return-lines { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.return-line { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.return-line.is-disabled { background: var(--cream); border-color: var(--cream-border); color: var(--ink); }
+.return-line.is-disabled .return-line-purchased, .return-line.is-disabled .return-line-reason { color: var(--ink); }
+.return-line.is-disabled .return-line-pick, .return-line.is-disabled .return-line-price { color: var(--ink); }
+.return-line-purchased { grid-column: 1 / -1; }
+.return-line label[for^="return-qty"] { grid-column: 1; }
+.return-line input[type="number"] { grid-column: 2; width: 96px; }
+.return-line-pick, .return-reason-option { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+.return-line-pick input, .return-reason-option input { width: 24px; height: 24px; flex: none; }
+.return-line-purchased, .return-line-reason { color: var(--muted); }
+.return-line-reason { grid-column: 1 / -1; font-weight: 700; }
+.return-line input[type="number"], .return-form input[type="text"], .return-form input[type="email"], .return-form textarea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; }
+.return-form textarea { resize: vertical; }
+.return-form input[aria-invalid="true"], .return-form textarea[aria-invalid="true"] { border-color: #b42318; border-width: 2px; }
+.return-summary-list { margin: 0; padding-left: 20px; }
+.return-panel p { margin: 0; }
+.return-refund { font-size: 1.1rem; }
+.return-panel .back-button { justify-self: start; min-height: 44px; }
+
+/* §REQ:PRSN-CRNC-TMM-050, §REQ:PRSN-CRNC-TMM-060, §REQ:STMP-DLL-PRPR-FOTO-JUL-020 — anteprima con le immagini reali:
+   foto, passe-partout, cornice dal basso in alto; se un'immagine non si carica resta il disegno (data-preview="drawing") */
+.frame-preview[data-preview="images"] {
+  position: relative;
+  container-type: size;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 4px 8px rgba(42, 38, 32, 0.3));
+}
+
+.frame-preview[data-preview="images"] .frame-mat {
+  display: contents;
+}
+
+.frame-preview[data-preview="images"] .frame-photo {
+  position: absolute;
+  inset: var(--photo-inset);
+  width: auto;
+  height: auto;
+}
+
+.frame-preview[data-preview="drawing"] .frame-layers {
+  display: none;
+}
+
+.frame-layers {
+  display: contents;
+}
+
+.frame-layer {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.frame-layer-mat {
+  inset: var(--layer-inset);
+  z-index: 2;
+}
+
+.frame-layer-frame {
+  inset: 0;
+  z-index: 3;
+}
+
+.frame-layer-mat[data-fit="nine-slice"],
+.frame-layer-frame[data-fit="nine-slice"] {
+  border: solid transparent;
+  border-width: var(--layer-width);
+  border-image-source: var(--layer-src);
+  border-image-slice: var(--layer-slice);
+  border-image-width: var(--layer-width);
+  border-image-repeat: stretch;
+}
+
+.frame-layer-frame[data-fit="whole"] {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.frame-probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-preview-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
 }

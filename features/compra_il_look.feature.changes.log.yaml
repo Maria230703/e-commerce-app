@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: compra_il_look.feature
-  updatedAt: '2026-11-25T21:29:55.666Z'
+  updatedAt: '2026-11-27T21:14:35.728Z'
 changes:
   - changedAt: '2026-11-24T18:43:22.794Z'
     ref: feature:compra-il-look
@@ -150,3 +150,430 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T21:11:57.185Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario Outline: Aprire un articolo dalla scena'
+    after: '  Scenario Outline: Aprire un articolo dalla scena in due passaggi'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:57.185Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 3
+    before: '    When tocco il punto di "<articolo>" sulla scena'
+    after: '    When tocco, clicco o premo Invio o Spazio sul punto di "<articolo>" sulla scena'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:57.185Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then accanto al punto compare il nome "<articolo>" in un pulsante a pillola con la freccia "›" e il punto passa da "+" a "×"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:57.185Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And la scheda non si è ancora aperta, e il solo passaggio del mouse non apre nulla'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:57.185Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    When tocco il pulsante con il nome'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-7TS5TT) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Chiudere il nome con un secondo tocco sullo stesso punto'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sulla scena è aperto il nome di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When tocco di nuovo il punto di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then il nome si chiude e il punto torna a "+"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-39SA6H) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Aprire un altro punto chiude il nome precedente'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sulla scena è aperto il nome di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When tocco il punto di "Vaso Duna"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then si apre il nome di "Vaso Duna" e quello di "Lampada Lume" si chiude'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And c''è un solo nome aperto alla volta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-3HDWAJ) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Toccare fuori dai punti chiude il nome'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sulla scena è aperto il nome di "Cornice Atelier"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When tocco fuori dai punti e dal nome'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then il nome si chiude'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-43CDAP) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Esc chiude il nome e il focus torna sul punto'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sulla scena è aperto il nome di "Portavaso Trama"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When premo Esc'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then il nome si chiude'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il focus torna sul punto di "Portavaso Trama"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-88BU4W) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Il nome compare dal lato con più spazio, senza coprire altro'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sulla scena è aperto il nome di un articolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo dove compare'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then compare sul lato del punto con più spazio'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And non esce dall''immagine e non copre gli altri punti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And ha una leggera ombra per leggersi su parti chiare e scure, compare in 150 millisecondi e senza animazione se è attiva la preferenza "riduci movimento"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(CMPR-IL-LOOK-9PKF8V) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Il punto è un pulsante accessibile e il nome si raggiunge con Tab'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono sulla scena'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo i punti con uno screen reader o con la tastiera'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then ogni punto è un pulsante con etichetta che include il nome, per esempio "Mostra Lampada Lume", e dichiara se è aperto'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And con Tab, dopo il punto aperto, si raggiunge il pulsante con il nome'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And lo stato aperto si riconosce dal simbolo "×", non solo dal colore'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And i nomi vengono dai dati degli articoli e sono tradotti come il resto del sito'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:05.902Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.508Z'
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-7TS5TT) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-7TS5TT) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.532Z'
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-39SA6H) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-39SA6H) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.556Z'
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-3HDWAJ) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-3HDWAJ) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.598Z'
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-43CDAP) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-43CDAP) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.625Z'
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-88BU4W) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-88BU4W) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:12:14.653Z'
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CMPR-IL-LOOK-9PKF8V) @functional @c4-container'
+    after: '  @id(CMPR-IL-LOOK-9PKF8V) @functional @c4-container @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:14:34.603Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-7TS5TT
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-39SA6H
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-3HDWAJ
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-43CDAP
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-88BU4W
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T21:14:35.728Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-9PKF8V
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1

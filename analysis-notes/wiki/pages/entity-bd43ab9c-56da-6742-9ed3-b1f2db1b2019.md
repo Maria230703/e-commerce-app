@@ -4,8 +4,8 @@ kind: entity
 title: Pagamento
 summary: The C4 component Pagamento.
 createdAt: '2026-11-25T12:17:33.495Z'
-updatedAt: '2026-11-25T12:17:33.495Z'
-revision: 1
+updatedAt: '2026-11-27T20:00:33.203Z'
+revision: 2
 sources: []
 requirements:
   - PGMN-DATI-DI-SPDZ-ICN-010
@@ -24,6 +24,8 @@ requirements:
   - PGMN-EST-ORDN-PEC-050
   - PGMN-EST-ORDN-PEC-060
   - PGMN-EST-ORDN-PEC-070
+  - PSS-ACQS-985JD4
+  - PSS-ACQS-9GX4Y7
 links: []
 citedBy: []
 ---
@@ -47,6 +49,8 @@ Requirements anchored to it:
 - (req PGMN-EST-ORDN-PEC-050 @2026-11-24T18:43:20.544Z)
 - (req PGMN-EST-ORDN-PEC-060 @2026-11-24T18:43:20.544Z)
 - (req PGMN-EST-ORDN-PEC-070 @2026-11-24T18:43:20.544Z)
+- (req PSS-ACQS-985JD4 @2026-11-27T20:00:27.601Z)
+- (req PSS-ACQS-9GX4Y7 @2026-11-27T20:00:27.601Z)
 
 <!-- references:start -->
 ## References
@@ -68,4 +72,6 @@ Requirements anchored to it:
 - §REQ:PGMN-EST-ORDN-PEC-050
 - §REQ:PGMN-EST-ORDN-PEC-060
 - §REQ:PGMN-EST-ORDN-PEC-070
+- §REQ:PSS-ACQS-985JD4
+- §REQ:PSS-ACQS-9GX4Y7
 <!-- references:end -->

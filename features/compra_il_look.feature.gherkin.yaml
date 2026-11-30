@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: compra_il_look.feature
-  generatedAt: '2026-11-25T21:27:31.356Z'
+  generatedAt: '2026-11-27T21:12:14.641Z'
   copilotSessionId: f14eaeff7d7d7ec0ba1d58bb63f014d7
 feature:
   id: 9872e750-b6b3-4a90-85d0-4a0302bd4094
@@ -76,7 +76,7 @@ feature:
         - keyword: And
           text: la ricerca sta nella testata fissa in alto, non più sotto il titolo
     - id: CMPR-IL-LOOK-JMT-030
-      title: Aprire un articolo dalla scena
+      title: Aprire un articolo dalla scena in due passaggi
       type: scenarioOutline
       tags:
         - functional
@@ -84,22 +84,30 @@ feature:
         - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
       metadata:
         createdAt: '2026-11-24T18:43:22.776Z'
-        updatedAt: '2026-11-24T18:43:22.776Z'
-        aiGeneratedAt: '2026-11-25T12:23:29.573Z'
-        aiStartedAt: '2026-11-25T12:23:16.046Z'
-        aiEndedAt: '2026-11-25T12:23:29.573Z'
+        updatedAt: '2026-11-27T21:11:57.170Z'
+        aiGeneratedAt: '2026-11-27T21:14:34.603Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:34.603Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
         - keyword: Given
           text: sono sulla pagina Scopri
         - keyword: When
-          text: tocco il punto di "<articolo>" sulla scena
+          text: tocco, clicco o premo Invio o Spazio sul punto di "<articolo>" sulla scena
+        - keyword: Then
+          text: >-
+            accanto al punto compare il nome "<articolo>" in un pulsante a pillola con la freccia "›" e il punto passa
+            da "+" a "×"
+        - keyword: And
+          text: la scheda non si è ancora aperta, e il solo passaggio del mouse non apre nulla
+        - keyword: When
+          text: tocco il pulsante con il nome
         - keyword: Then
           text: vedo la scheda con nome "<articolo>" e prezzo <prezzo> euro
         - keyword: __raw__
@@ -168,3 +176,189 @@ feature:
           text: apro la pagina Scopri
         - keyword: Then
           text: sotto la scena vedo ancora 6 articoli
+    - id: CMPR-IL-LOOK-7TS5TT
+      title: Chiudere il nome con un secondo tocco sullo stesso punto
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sulla scena è aperto il nome di "Lampada Lume"
+        - keyword: When
+          text: tocco di nuovo il punto di "Lampada Lume"
+        - keyword: Then
+          text: il nome si chiude e il punto torna a "+"
+    - id: CMPR-IL-LOOK-39SA6H
+      title: Aprire un altro punto chiude il nome precedente
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sulla scena è aperto il nome di "Lampada Lume"
+        - keyword: When
+          text: tocco il punto di "Vaso Duna"
+        - keyword: Then
+          text: si apre il nome di "Vaso Duna" e quello di "Lampada Lume" si chiude
+        - keyword: And
+          text: c'è un solo nome aperto alla volta
+    - id: CMPR-IL-LOOK-3HDWAJ
+      title: Toccare fuori dai punti chiude il nome
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sulla scena è aperto il nome di "Cornice Atelier"
+        - keyword: When
+          text: tocco fuori dai punti e dal nome
+        - keyword: Then
+          text: il nome si chiude
+    - id: CMPR-IL-LOOK-43CDAP
+      title: Esc chiude il nome e il focus torna sul punto
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sulla scena è aperto il nome di "Portavaso Trama"
+        - keyword: When
+          text: premo Esc
+        - keyword: Then
+          text: il nome si chiude
+        - keyword: And
+          text: il focus torna sul punto di "Portavaso Trama"
+    - id: CMPR-IL-LOOK-88BU4W
+      title: Il nome compare dal lato con più spazio, senza coprire altro
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sulla scena è aperto il nome di un articolo
+        - keyword: When
+          text: guardo dove compare
+        - keyword: Then
+          text: compare sul lato del punto con più spazio
+        - keyword: And
+          text: non esce dall'immagine e non copre gli altri punti
+        - keyword: And
+          text: >-
+            ha una leggera ombra per leggersi su parti chiare e scure, compare in 150 millisecondi e senza animazione se
+            è attiva la preferenza "riduci movimento"
+    - id: CMPR-IL-LOOK-9PKF8V
+      title: Il punto è un pulsante accessibile e il nome si raggiunge con Tab
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
+      metadata:
+        createdAt: '2026-11-27T21:12:05.831Z'
+        updatedAt: '2026-11-27T21:12:05.831Z'
+        aiGeneratedAt: '2026-11-27T21:14:35.728Z'
+        aiStartedAt: '2026-11-27T21:12:12.749Z'
+        aiEndedAt: '2026-11-27T21:14:35.728Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: sono sulla scena
+        - keyword: When
+          text: guardo i punti con uno screen reader o con la tastiera
+        - keyword: Then
+          text: >-
+            ogni punto è un pulsante con etichetta che include il nome, per esempio "Mostra Lampada Lume", e dichiara se
+            è aperto
+        - keyword: And
+          text: con Tab, dopo il punto aperto, si raggiunge il pulsante con il nome
+        - keyword: And
+          text: lo stato aperto si riconosce dal simbolo "×", non solo dal colore
+        - keyword: And
+          text: i nomi vengono dai dati degli articoli e sono tradotti come il resto del sito

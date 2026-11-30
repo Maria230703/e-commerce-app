@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: scheda-prodotto.feature
-  updatedAt: '2026-11-25T12:17:36.369Z'
+  updatedAt: '2026-11-27T19:58:00.057Z'
 changes:
   - changedAt: '2026-11-23T17:20:51.227Z'
     ref: SCHD-PRDT-MQI-010
@@ -73,3 +73,122 @@ changes:
     before: '  @id(SCHD-PRDT-MQI-040) @functional @c4-component'
     after: '  @id(SCHD-PRDT-MQI-040) @functional @c4-component @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
     author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il nome compare una sola volta, in alto a sinistra nel titolo della pagina, e non è ripetuto dentro la scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 7
+    before: '    | articolo | prezzo | descrizione |'
+    after: '    | articolo        | prezzo | descrizione                                                     |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 8
+    before: '    | Lampada Lume | 89 | Paralume in lino e base in metallo. Luce calda e diffusa. |'
+    after: '    | Lampada Lume    | 89     | Paralume in lino e base in metallo. Luce calda e diffusa.       |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 9
+    before: '    | Specchio Orbita | 119 | Specchio tondo con bordo sottile in metallo. |'
+    after: '    | Specchio Orbita | 119    | Specchio tondo con bordo sottile in metallo.                    |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 10
+    before: '    | Portavaso Trama | 45 | Intreccio in rattan naturale con fondo impermeabile. |'
+    after: '    | Portavaso Trama | 45     | Intreccio in rattan naturale con fondo impermeabile.            |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 11
+    before: '    | Vaso Duna | 34 | Ceramica smaltata a mano con finitura opaca. |'
+    after: '    | Vaso Duna       | 34     | Ceramica smaltata a mano con finitura opaca.                    |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 12
+    before: '    | Candela Vaniglia | 22 | Cera vegetale in vasetto di vetro riutilizzabile. |'
+    after: '    | Candela Vaniglia| 22     | Cera vegetale in vasetto di vetro riutilizzabile.               |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:42.867Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 13
+    before: '    | Cornice Atelier | 29 | Profilo in plastica con vetro antiriflesso. |'
+    after: '    | Cornice Atelier | 29     | Profilo in plastica con vetro antiriflesso.                        |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:08:04.019Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:43:48.700Z'
+    ref: SCHD-PRDT-MQI-020
+    constructType: Scenario
+    offset: 2
+    before: '    Given che sto guardando la scheda di "Lampada Lume"'
+    after: '    Given sto guardando la scheda di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:48.700Z'
+    ref: SCHD-PRDT-MQI-020
+    constructType: Scenario
+    offset: 3
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:49.748Z'
+    ref: SCHD-PRDT-MQI-030
+    constructType: Scenario
+    offset: 2
+    before: '    Given che ho scelto la categoria "Cornici"'
+    after: '    Given ho scelto la categoria "Cornici"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:49.748Z'
+    ref: SCHD-PRDT-MQI-030
+    constructType: Scenario
+    offset: 4
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:49.851Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:46:49.851Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-030
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:55:31.855Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 5
+    before: '    And il nome compare una sola volta, in alto a sinistra nel titolo della pagina, e non è ripetuto dentro la scheda'
+    after: '    And il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:58:00.057Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3

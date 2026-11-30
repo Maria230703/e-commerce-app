@@ -1,0 +1,16 @@
+type: abstract-component
+name: SceneDotsLogic
+title: look-scene-logic.js
+description: >-
+  Stato dei punti della scena (un solo nome aperto alla volta; chiusura con
+  secondo tocco, altro punto, tocco fuori o Esc con ritorno del focus) e scelta
+  del lato in cui mostrare il nome senza uscire dall'immagine né coprire altri
+  punti.
+id: b971ed81-a01b-0a36-1128-2f0a5cfb8d73
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      98f295c7-ba88-5b12-290b-815a8c0ac139:
+        x: -170.5
+        'y': 0

@@ -9,7 +9,8 @@ import { PAYMENT_METHODS, validateShippingAddress } from './public/payment-logic
 import { calculateDiscountedCartTotals, validateCouponCode } from './public/coupon-logic.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const ORDERS_FILE = path.join(__dirname, 'orders.json');
+// Il file è sempre quello di sempre; la variabile ORDERS_FILE serve solo a provare il server senza toccare gli ordini veri.
+export const ORDERS_FILE = process.env.ORDERS_FILE ? path.resolve(process.env.ORDERS_FILE) : path.join(__dirname, 'orders.json');
 
 let orderQueue = Promise.resolve();
 
@@ -53,7 +54,7 @@ function parseItems(items) {
   });
 }
 
-async function readOrders(filePath) {
+export async function readOrders(filePath) {
   try {
     const content = await fs.readFile(filePath, 'utf8');
     const orders = JSON.parse(content);
@@ -116,6 +117,17 @@ async function createOrderAndSave(input, filePath) {
   orders.push(order);
   await fs.writeFile(filePath, `${JSON.stringify(orders, null, 2)}\n`, { mode: 0o600 });
   return order;
+}
+
+export async function writeOrders(filePath, orders) {
+  await fs.writeFile(filePath, `${JSON.stringify(orders, null, 2)}\n`, { mode: 0o600 });
+}
+
+/** Un'operazione sul file degli ordini alla volta: ordini nuovi e resi non si sovrascrivono a vicenda. */
+export function withOrdersLock(task) {
+  const run = orderQueue.then(task);
+  orderQueue = run.catch(() => {});
+  return run;
 }
 
 // §REQ:PGMN-EST-ORDN-PEC-010, §REQ:PGMN-EST-ORDN-PEC-040, §REQ:PGMN-EST-ORDN-PEC-050, §REQ:PGMN-EST-ORDN-PEC-060

@@ -72,3 +72,5 @@ children:
     type: abstract-component
   - id: b73eb991-9966-db35-cc3d-4d91af013e6e
     type: abstract-component
+  - id: 3cefbedd-3090-8275-b84d-9096dd792b31
+    type: abstract-component

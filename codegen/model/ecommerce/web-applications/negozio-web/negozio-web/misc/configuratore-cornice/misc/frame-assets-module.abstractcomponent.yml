@@ -1,0 +1,16 @@
+type: abstract-component
+name: FrameAssetsModule
+title: frame-assets.js
+description: >-
+  Dati delle immagini reali dell'anteprima: per ogni profilo e passe-partout il
+  percorso WebP, le dimensioni in pixel e i quattro spessori (alto, destra,
+  basso, sinistra) da usare come slice del border-image;
+  FRAME_PREVIEW_DISCLAIMER.
+id: 10ebb99e-3a4b-68e1-194a-9f633087e9da
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b:
+        x: -170.5
+        'y': -140

@@ -20,6 +20,8 @@ children:
     type: abstract-component
   - id: 711deac7-8dff-ef20-3a46-a99ff93534f9
     type: abstract-component
+  - id: 491afceb-09f4-a444-1cfb-cb99b8a5a542
+    type: abstract-component
 interactions:
   - targetId: 32be3296-6b21-5964-8815-ef0bf817c0ab
     type: abstract-component

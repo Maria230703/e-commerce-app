@@ -2,8 +2,10 @@ type: abstract-component
 name: Ordini
 title: Ordini
 description: >-
-  Validazione e persistenza degli ordini in orders.json (orders.js: createOrder,
-  OrderInputError).
+  Ordini: creazione (orders.js), salvataggio nel file degli ordini e resi
+  simulati (returns.js): ricerca dell'ordine con numero ed email, richiesta di
+  reso con tutte le verifiche (termine di 14 giorni, idoneità, quantità residua,
+  pagamento), codice RES-AAAAMMGG-NNN, rimborso stimato e stato dell'ordine.
 id: 50faddec-e1ab-6f69-4ca9-df027e199ed9
 annotations:
   - namespace: c4modeler
@@ -14,4 +16,6 @@ annotations:
         'y': 345.5
 children:
   - id: e78e691b-e717-30e7-23a1-7f8ea98491e7
+    type: abstract-component
+  - id: 26e99940-46ab-3aa3-bb98-797b0d3d8e72
     type: abstract-component

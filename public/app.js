@@ -10,7 +10,7 @@ import {
 } from '/catalog-logic.js';
 import { PRODUCT_GALLERY_IMAGES, renderProductDetailMarkup, stepGalleryIndex } from '/product-detail.js';
 import { renderAddToCartButton } from '/cart-ui.js';
-import { renderLookScene } from '/look-scene.js';
+import { initLookScene, renderLookScene } from '/look-scene.js';
 import {
   describeFrameSelection,
   INITIAL_FRAME_SELECTION,
@@ -41,8 +41,23 @@ import {
   readFavoriteIds,
   renderFavoriteButtonMarkup,
   renderFavoritesMarkup,
+  renderFavoritesToolbarMarkup,
   toggleFavoriteId
 } from '/favorites.js?v=20261026-favorites-list-images-1';
+import { getCheckoutSteps, hasEnteredCheckoutData, renderCheckoutStepsMarkup } from '/checkout-steps.js';
+import {
+  addAllFavoritesToCart,
+  formatAddedCountMessage,
+  getFavoritesMissingFromCart,
+  moveCartItemToFavorites,
+  undoMoveToFavorites
+} from '/cart-favorites-logic.js';
+import { createCartNotice } from '/cart-notice.js';
+import { RETURN_PREFILL_KEY } from '/returns-logic.js';
+import { renderReturnsInfoMarkup } from '/returns-ui.js';
+import { initReturnForm } from '/return-form.js';
+import { getPageBack } from '/page-back.js';
+import { buildCatalogSearchUrl, readSearchQuery } from '/search-logic.js';
 import { initLanguage } from '/language.js';
 import { initTheme } from '/theme.js';
 
@@ -63,6 +78,7 @@ const state = {
   shippingAddress: {},
   paymentErrors: {},
   paymentStage: 'form',
+  returnStep: 'lookup',
   orderSubmitting: false,
   couponCode: window.localStorage.getItem('e-commerce-coupon') ?? '',
   couponInput: '',
@@ -73,6 +89,8 @@ const isFavoritesPage = window.location.pathname === '/preferiti';
 const isFrameConfiguratorPage = window.location.pathname === '/configuratore-cornice';
 const isCartPage = window.location.pathname === '/carrello';
 const isPaymentPage = window.location.pathname === '/pagamento';
+const isReturnsInfoPage = window.location.pathname === '/resi';
+const isReturnFormPage = window.location.pathname === '/reso';
 const isLandingPage = window.location.pathname === '/' || window.location.pathname === '/scopri';
 document.body.classList.toggle('landing-page', isLandingPage);
 const pageTitle = document.querySelector('#page-title');
@@ -83,15 +101,9 @@ const cartPanel = document.querySelector('.cart-panel');
 const categoryFilters = document.querySelector('#category-filters');
 const categoryControls = document.querySelector('#category-controls');
 const frameConfiguratorLink = document.querySelector('#frame-configurator-link');
-const toolbarEl = document.querySelector('.toolbar');
-const headerSearch = document.querySelector('#header-search');
-// §REQ:TSTT-5BGBBG — la ricerca sta nella testata e si nasconde dove prima si nascondeva la barra degli strumenti
-const toolbar = {
-  set hidden(value) {
-    toolbarEl.hidden = value;
-    headerSearch.hidden = value;
-  }
-};
+const toolbar = document.querySelector('.toolbar');
+const pageBackEl = document.querySelector('#page-back');
+const pageBackTextEl = document.querySelector('#page-back-text');
 const searchInput = document.querySelector('#search-input');
 const sortSelect = document.querySelector('#sort-select');
 const cartItems = document.querySelector('#cart-items');
@@ -153,15 +165,35 @@ function renderFavoritesPage() {
   cartPanel.hidden = true;
   layout.classList.add('cart-panel-hidden');
   productList.classList.remove('product-detail-list');
+  const favoriteProducts = state.products.filter((product) => state.favoriteIds.includes(product.id));
   productList.innerHTML = `
     <div class="favorites-page">
-      ${renderFavoritesMarkup(
-        state.products.filter((product) => state.favoriteIds.includes(product.id)),
-        PRODUCT_GALLERY_IMAGES
-      )}
-      <a class="back-button favorites-back-link" href="/scopri">Torna a Scopri</a>
+      ${renderFavoritesToolbarMarkup(getFavoritesMissingFromCart({ cart: state.cart, favoriteProducts }).length)}
+      ${renderFavoritesMarkup(favoriteProducts, PRODUCT_GALLERY_IMAGES, (id) => isItemInCart(state.cart, id))}
     </div>
   `;
+
+  // §REQ:PRFR-E-CRRL-365ZZ2 — stesso pulsante, stessa funzione e stesso stato delle card del catalogo
+  productList.querySelectorAll('.favorite-row .add-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const product = state.products.find((item) => item.id === Number(button.dataset.productId));
+      if (!product) {
+        return;
+      }
+      toggleProductInCart(product);
+      renderFavoritesPage();
+    });
+  });
+
+  // §REQ:PRFR-E-CRRL-2YUAWD — aggiunge solo gli articoli mancanti, senza togliere nulla dai preferiti
+  productList.querySelector('#add-all-button')?.addEventListener('click', () => {
+    const { cart, addedCount } = addAllFavoritesToCart({ cart: state.cart, favoriteProducts });
+    state.cart = cart;
+    persistCart();
+    renderCart();
+    cartNotice.show(formatAddedCountMessage(addedCount));
+    renderFavoritesPage();
+  });
 
   productList.querySelectorAll('.favorite-item').forEach((button) => {
     button.addEventListener('click', () => {
@@ -174,10 +206,15 @@ function renderFavoritesPage() {
 }
 
 // §REQ:PRFR-BSO-010, §REQ:PRFR-BSO-020, §REQ:PRFR-BSO-030, §REQ:PRFR-BSO-080
-function toggleFavorite(productId) {
-  state.favoriteIds = toggleFavoriteId(state.favoriteIds, productId);
+// §REQ:PRFR-E-CRRL-62BSED — cuore del catalogo e della scheda, "Salva nei preferiti" e il suo "Annulla" passano tutti da qui
+function applyFavoriteIds(nextIds) {
+  state.favoriteIds = nextIds;
   window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favoriteIds));
   renderFavoriteCount();
+}
+
+function toggleFavorite(productId) {
+  applyFavoriteIds(toggleFavoriteId(state.favoriteIds, productId));
   renderProducts();
 }
 
@@ -289,12 +326,60 @@ function renderFrameConfiguratorPage() {
       state.cart = state.cart.filter((item) => item.id !== id);
     } else {
       state.cart.push(createFrameCartItem(selection, state.framePhoto));
+      cartNotice.show();
     }
     persistCart();
     renderCart();
     renderFrameConfiguratorPage();
   });
 }
+
+// §REQ:RESI-E-RCSS-4AZRKU — pagina "Resi e recesso"
+function renderReturnsInfoPage() {
+  pageTitle.textContent = 'Resi e recesso';
+  frameConfiguratorLink.hidden = true;
+  lookSceneContainer.hidden = true;
+  toolbar.hidden = true;
+  categoryControls.hidden = true;
+  cartPanel.hidden = true;
+  layout.classList.add('payment-layout');
+  productList.classList.add('payment-page-container');
+  productList.innerHTML = renderReturnsInfoMarkup();
+}
+
+// §REQ:RESI-E-RCSS-2EQ783 — pagina "Richiedi un reso": il modulo a passi sta sotto l'unico titolo
+let returnForm = null;
+
+function renderReturnFormPage() {
+  pageTitle.textContent = 'Richiedi un reso';
+  frameConfiguratorLink.hidden = true;
+  lookSceneContainer.hidden = true;
+  toolbar.hidden = true;
+  categoryControls.hidden = true;
+  cartPanel.hidden = true;
+  layout.classList.add('payment-layout');
+  productList.classList.add('payment-page-container');
+  productList.removeAttribute('aria-live');
+  if (returnForm) {
+    return;
+  }
+  productList.innerHTML = '<div id="return-form-root" class="return-form-root"></div>';
+  returnForm = initReturnForm({
+    container: productList.querySelector('#return-form-root'),
+    onStepChange: (step) => {
+      state.returnStep = step;
+      syncPageBack();
+    }
+  });
+}
+
+// §REQ:RESI-E-RCSS-98NW3A — dalla conferma d'ordine, "Richiedi un reso" porta il numero d'ordine nel modulo senza metterlo nell'indirizzo
+productList.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-return-order]');
+  if (link) {
+    window.sessionStorage.setItem(RETURN_PREFILL_KEY, link.dataset.returnOrder);
+  }
+});
 
 function renderCartPage() {
   pageTitle.textContent = 'Il tuo carrello';
@@ -305,12 +390,14 @@ function renderCartPage() {
   cartPanel.hidden = true;
   layout.classList.add('payment-layout');
   productList.classList.add('payment-page-container');
-  productList.innerHTML = renderCartPageMarkup(state.cart, state.couponCode);
+  productList.innerHTML = renderCartPageMarkup(state.cart, state.couponCode, state.favoriteIds);
 
   productList.querySelectorAll('[data-cart-action]').forEach((button) => {
     button.addEventListener('click', () => {
       const productId = parseCartItemId(button.dataset.productId);
-      if (button.dataset.cartAction === 'remove') {
+      if (button.dataset.cartAction === 'save') {
+        saveCartRowToFavorites(productId);
+      } else if (button.dataset.cartAction === 'remove') {
         state.cart = state.cart.filter(({ id }) => id !== productId);
         persistCart();
         renderCart();
@@ -401,7 +488,56 @@ async function createOrder(paymentMethod) {
   }
 }
 
+// §REQ:TSTT-9WNNH7 — un solo pulsante di ritorno, sopra il titolo, con la destinazione nel testo
+let currentPageBack = null;
+
+function syncPageBack() {
+  pageTitle.hidden = false;
+  const page = isFavoritesPage ? 'favorites' : isFrameConfiguratorPage ? 'frame' : isCartPage ? 'cart' : isPaymentPage ? 'payment' : isReturnsInfoPage ? 'returns' : isReturnFormPage ? 'return-form' : 'catalog';
+  currentPageBack = getPageBack({
+    page,
+    hasSelectedProduct: state.selectedProductId !== null,
+    productSource: state.selectedProductSource,
+    paymentStage: state.paymentStage,
+    returnStep: state.returnStep
+  });
+  pageBackEl.hidden = !currentPageBack;
+  if (currentPageBack) {
+    pageBackTextEl.textContent = currentPageBack.label;
+    pageBackEl.setAttribute('href', currentPageBack.href);
+  }
+}
+
+pageBackEl.addEventListener('click', (event) => {
+  if (currentPageBack?.action !== 'close-product') {
+    return;
+  }
+  event.preventDefault();
+  if (state.selectedProductSource === 'favorites') { // §REQ:PRFR-BSO-060
+    state.selectedProductId = null;
+    state.selectedProductSource = 'catalog';
+    renderProducts();
+    return;
+  }
+
+  Object.assign(state, transitionCatalogView(state, { type: 'back-to-catalog' })); // §REQ:SCHD-PRDT-MQI-020, §REQ:SCHD-PRDT-MQI-030
+  renderProducts();
+});
+
+// §REQ:PSS-ACQS-9GX4Y7 — "Carrello" è un collegamento solo finché non c'è nulla da perdere: si aggiorna mentre si scrive
+function refreshCheckoutSteps() {
+  const nav = productList.querySelector('#checkout-steps');
+  if (!nav) {
+    return;
+  }
+  nav.outerHTML = renderCheckoutStepsMarkup(getCheckoutSteps({
+    current: state.paymentStage === 'confirmation' ? 'confirmation' : 'payment',
+    hasEnteredData: hasEnteredCheckoutData(state)
+  }));
+}
+
 function renderPaymentPage() {
+  syncPageBack();
   pageTitle.textContent = 'Pagamento';
   frameConfiguratorLink.hidden = true;
   lookSceneContainer.hidden = true;
@@ -418,7 +554,8 @@ function renderPaymentPage() {
     address: state.shippingAddress,
     couponCode: state.couponCode,
     couponInput: state.couponInput,
-    couponError: state.couponMessage
+    couponError: state.couponMessage,
+    hasEnteredData: hasEnteredCheckoutData(state)
   });
 
   if (state.paymentStage === 'confirmation' || !state.cart.length) {
@@ -432,6 +569,7 @@ function renderPaymentPage() {
     couponForm.addEventListener('input', () => {
       state.couponInput = couponInput.value;
       state.couponMessage = '';
+      refreshCheckoutSteps();
     });
     couponForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -461,6 +599,7 @@ function renderPaymentPage() {
     form.querySelectorAll('#shipping-name, #shipping-surname, #shipping-address, #shipping-city, #shipping-postalCode, #shipping-phonePrefix, #shipping-phone, #shipping-email').forEach((input) => {
       const updateShippingAddress = () => {
         state.shippingAddress[input.name] = input.value;
+        refreshCheckoutSteps();
         const fieldErrors = validateShippingAddress(state.shippingAddress);
         const error = input.id === 'shipping-phonePrefix'
           ? form.querySelector('#shipping-phone-prefix-error')
@@ -532,6 +671,7 @@ function renderPaymentPage() {
 }
 
 function renderProducts() {
+  syncPageBack();
   renderCouponAvailability(calculateCartTotalCents(state.cart).subtotalCents);
 
   if (
@@ -550,6 +690,16 @@ function renderProducts() {
 
   if (isFavoritesPage) {
     renderFavoritesPage();
+    return;
+  }
+
+  if (isReturnsInfoPage) {
+    renderReturnsInfoPage();
+    return;
+  }
+
+  if (isReturnFormPage) {
+    renderReturnFormPage();
     return;
   }
 
@@ -683,7 +833,7 @@ function openProduct(productId) {
 }
 
 function renderProductDetail(product) {
-  pageTitle.textContent = product.name;
+  pageTitle.hidden = true; // §REQ:SCHD-PRDT-MQI-010 — il nome è l'h1 della scheda, nella colonna di destra
   productList.classList.add('product-detail-list');
   toolbar.hidden = true;
   categoryControls.hidden = true;
@@ -726,18 +876,6 @@ function renderProductDetail(product) {
     });
   });
 
-  productList.querySelector('.back-button').addEventListener('click', () => {
-    if (state.selectedProductSource === 'favorites') { // §REQ:PRFR-BSO-060
-      state.selectedProductId = null;
-      state.selectedProductSource = 'catalog';
-      renderProducts();
-      return;
-    }
-
-    Object.assign(state, transitionCatalogView(state, { type: 'back-to-catalog' }));
-    renderProducts();
-  });
-
   productList.querySelector('.favorite-button').addEventListener('click', () => {
     toggleFavorite(product.id);
   });
@@ -748,19 +886,68 @@ function renderProductDetail(product) {
   });
 }
 
+// §REQ:CRRL-RGH-E-QNTT-KWT-100 — la conferma "Aggiunto al carrello" compare solo quando un articolo viene aggiunto
+const cartNotice = createCartNotice({
+  element: document.querySelector('#cart-notice'),
+  textElement: document.querySelector('#cart-notice .cart-notice-text'),
+  liveRegion: document.querySelector('#cart-notice-live')
+});
+
+// §REQ:PRFR-E-CRRL-5VKDD4, §REQ:PRFR-E-CRRL-9CN2TP — "Spostato nei preferiti" con "Annulla", per 5 secondi
+let pendingMove = null;
+const moveNotice = createCartNotice({
+  element: document.querySelector('#move-notice'),
+  liveRegion: document.querySelector('#move-notice-live'),
+  message: 'Spostato nei preferiti',
+  durationMs: 5000,
+  onHide: () => {
+    pendingMove = null;
+  }
+});
+
+function saveCartRowToFavorites(productId) {
+  const result = moveCartItemToFavorites({ cart: state.cart, favoriteIds: state.favoriteIds, productId });
+  if (!result) {
+    return;
+  }
+  pendingMove = result.undo;
+  state.cart = result.cart;
+  persistCart();
+  renderCart();
+  applyFavoriteIds(result.favoriteIds);
+  moveNotice.show();
+  renderCartPage();
+}
+
+function undoMoveToFavoritesAction() {
+  if (!pendingMove) {
+    return;
+  }
+  const restored = undoMoveToFavorites({ cart: state.cart, favoriteIds: state.favoriteIds, undo: pendingMove });
+  pendingMove = null;
+  state.cart = restored.cart;
+  persistCart();
+  renderCart();
+  applyFavoriteIds(restored.favoriteIds);
+  moveNotice.hide();
+  renderCartPage();
+}
+
+document.querySelector('#move-undo').addEventListener('click', undoMoveToFavoritesAction);
+
 function toggleProductInCart(product) {
+  const wasInCart = isItemInCart(state.cart, product.id);
   state.cart = toggleCartProduct(state.cart, product);
   persistCart();
   renderCart();
+  if (!wasInCart) {
+    cartNotice.show();
+  }
 }
 
-// §REQ:CMPR-IL-LOOK-JMT-010, §REQ:CMPR-IL-LOOK-JMT-030 — i punti della scena aprono la scheda dell'articolo
+// §REQ:CMPR-IL-LOOK-JMT-010, §REQ:CMPR-IL-LOOK-JMT-030 — la scena è una sola: il punto mostra il nome, il nome apre la scheda
 lookSceneContainer.innerHTML = renderLookScene();
-lookSceneContainer.querySelectorAll('.look-hotspot').forEach((button) => {
-  button.addEventListener('click', () => {
-    openProduct(Number(button.dataset.productId));
-  });
-});
+initLookScene({ container: lookSceneContainer, onOpenProduct: openProduct });
 
 function renderCart() {
   const itemCount = getCartItemCount(state.cart);
@@ -830,9 +1017,26 @@ function renderCart() {
   });
 }
 
+// §REQ:TSTT-5BGBBG — la ricerca sta nella testata di ogni pagina: nel catalogo i risultati si aggiornano
+// mentre si scrive; dalle pagine interne Invio porta al catalogo con i risultati.
+state.search = readSearchQuery(window.location.search);
+searchInput.value = state.search;
+
 searchInput.addEventListener('input', (event) => {
+  if (!isLandingPage) {
+    return;
+  }
   state.search = event.target.value;
+  state.selectedProductId = null;
   renderProducts();
+});
+
+searchInput.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || isLandingPage) {
+    return;
+  }
+  event.preventDefault();
+  window.location.assign(buildCatalogSearchUrl(searchInput.value));
 });
 
 sortSelect.addEventListener('change', (event) => {

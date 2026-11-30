@@ -1,0 +1,131 @@
+version: 1
+document:
+  sourceFeature: ordini-e-resi.feature
+  updatedAt: '2026-11-30T23:20:12.559Z'
+changes:
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-7XTUR7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-6QV4E2
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-968VR3
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-9Y7VH8
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-8KEDKK
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-3GB9Q7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-9JB59N
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-2XU4Y9
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:07.265Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SRVR-NGZ-ORDN-E-RESI-599GUW
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:20:12.362Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-7XTUR7
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-7XTUR7) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-7XTUR7) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.384Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-6QV4E2
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-6QV4E2) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-6QV4E2) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.403Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-968VR3
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-968VR3) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-968VR3) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.451Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-9Y7VH8
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-9Y7VH8) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-9Y7VH8) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.477Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-8KEDKK
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-8KEDKK) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-8KEDKK) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.497Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-3GB9Q7
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-3GB9Q7) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-3GB9Q7) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.518Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-9JB59N
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-9JB59N) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-9JB59N) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.538Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-2XU4Y9
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-2XU4Y9) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-2XU4Y9) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.559Z'
+    ref: SRVR-NGZ-ORDN-E-RESI-599GUW
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SRVR-NGZ-ORDN-E-RESI-599GUW) @functional @c4-component'
+    after: '  @id(SRVR-NGZ-ORDN-E-RESI-599GUW) @functional @c4-component @wiki(entity-50faddec-e1ab-6f69-4ca9-df027e199ed9)'
+    author: Maria <mcmorgese@codearchitects.com>

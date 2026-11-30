@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRODUCTS } from './catalog-logic.js';
 import { createOrder, OrderInputError } from './orders.js';
+import { createReturn, findOrderForReturn, ReturnInputError, ReturnNotFoundError } from './returns.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,6 +74,34 @@ const server = http.createServer(async (req, res) => {
 
       sendJson(res, 500, { error: 'Non è stato possibile salvare l’ordine.' });
     }
+    return;
+  }
+
+  // §REQ:SRVR-NGZ-ORDN-E-RESI-7XTUR7, §REQ:SRVR-NGZ-ORDN-E-RESI-599GUW — resi simulati: i dati viaggiano solo nel corpo di una POST
+  if ((url.pathname === '/api/returns/lookup' || url.pathname === '/api/returns') && req.method === 'POST') {
+    try {
+      const input = await readJsonBody(req);
+      if (url.pathname === '/api/returns/lookup') {
+        sendJson(res, 200, { order: await findOrderForReturn(input) });
+      } else {
+        sendJson(res, 201, { return: await createReturn(input) });
+      }
+    } catch (error) {
+      if (error instanceof ReturnNotFoundError) {
+        sendJson(res, 404, { error: error.message });
+      } else if (error instanceof ReturnInputError) {
+        sendJson(res, 400, { error: error.message, errors: error.errors });
+      } else if (error instanceof OrderInputError) {
+        sendJson(res, 400, { error: error.message });
+      } else {
+        sendJson(res, 500, { error: 'Non è stato possibile elaborare la richiesta di reso.' });
+      }
+    }
+    return;
+  }
+
+  if (url.pathname.startsWith('/api/returns')) {
+    sendJson(res, 405, { error: 'Metodo non consentito' });
     return;
   }
 

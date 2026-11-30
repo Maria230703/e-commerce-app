@@ -1,12 +1,14 @@
 type: abstract-component
 name: FrameConfiguratorModule
 title: frame-configurator.js
-description: renderFrameConfiguratorMarkup.
+description: >-
+  renderFrameConfiguratorMarkup: pagina del configuratore; l'anteprima è
+  delegata a FramePreviewModule.
 id: 260c2155-3920-ea91-ccbd-607dd9f557bd
 annotations:
   - namespace: c4modeler
     name: position
     value:
       d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b:
-        x: -170.5
-        'y': 0
+        x: 170.5
+        'y': -140

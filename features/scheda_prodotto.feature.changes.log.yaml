@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: scheda_prodotto.feature
-  updatedAt: '2026-11-25T12:22:24.013Z'
+  updatedAt: '2026-11-27T19:58:02.207Z'
 changes:
   - changedAt: '2026-11-24T18:43:17.123Z'
     ref: feature:scheda-prodotto
@@ -269,3 +269,458 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:06:40.307Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il nome compare una sola volta, in alto a sinistra nel titolo della pagina, e non è ripetuto dentro la scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(SCHD-PRDT-9HUQ3S) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: L''immagine grande e le miniature stanno al centro'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono sulla scheda di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo la scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then vedo l''immagine grande al centro'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And vedo le miniature in basso, al centro, subito sotto l''immagine grande'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(SCHD-PRDT-8SKTU5) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Le informazioni stanno sotto le miniature'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono sulla scheda di "Vaso Duna"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo la scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then vedo le informazioni dell''articolo (descrizione, materiali, dimensioni, colore dove c''è, provenienza) sotto le miniature'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(SCHD-PRDT-5WKGS6) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Aggiungi e il cuoricino stanno sotto le informazioni'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono sulla scheda di "Lampada Lume"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo la scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then vedo il pulsante "Aggiungi" (o "Aggiunto") e il cuoricino sotto le informazioni dell''articolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:06:45.205Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:08:01.617Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:08:02.968Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:08:02.968Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:08:02.968Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:11:57.930Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:42:13.483Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SCHD-PRDT-9HUQ3S) @functional @c4-container'
+    after: '  @id(SCHD-PRDT-9HUQ3S) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:42:13.502Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SCHD-PRDT-8SKTU5) @functional @c4-container'
+    after: '  @id(SCHD-PRDT-8SKTU5) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:42:13.520Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SCHD-PRDT-5WKGS6) @functional @c4-container'
+    after: '  @id(SCHD-PRDT-5WKGS6) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:42:13.542Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SCHD-PRDT-8HWQJN) @functional @c4-container'
+    after: '  @id(SCHD-PRDT-8HWQJN) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:45.712Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: Il pulsante Indietro sta sotto il nome dell''articolo'
+    after: '  Scenario: Il pulsante di ritorno sta sopra il titolo e dice dove porta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:45.712Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 4
+    before: '    Then vedo il pulsante "Indietro" subito sotto il nome dell''articolo'
+    after: '    Then vedo il pulsante "← Torna al catalogo" sopra il titolo della pagina'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:45.712Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 5
+    before: '    And il pulsante è allineato a sinistra con il nome, mentre immagini e informazioni restano al centro'
+    after: '    And è l''unico pulsante di ritorno della pagina, in stile secondario'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:45.712Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And la sua posizione è la stessa in tutte le pagine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:46.628Z'
+    ref: SCHD-PRDT-MQI-020
+    constructType: Scenario
+    offset: 3
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:47.678Z'
+    ref: SCHD-PRDT-MQI-030
+    constructType: Scenario
+    offset: 4
+    before: '    When torno indietro'
+    after: '    When tocco "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:48.730Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:46:48.730Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-030
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:46:48.730Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:55:29.299Z'
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 5
+    before: '    And il nome compare una sola volta, in alto a sinistra nel titolo della pagina, e non è ripetuto dentro la scheda'
+    after: '    And il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:33.702Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: L''immagine grande e le miniature stanno al centro'
+    after: '  Scenario: Su schermi larghi la scheda ha due colonne: galleria a sinistra, dettagli a destra'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:33.702Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 2
+    before: '    Given sono sulla scheda di "Lampada Lume"'
+    after: '    Given sono sulla scheda di "Lampada Lume" con una finestra larga almeno 900 pixel'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:33.702Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 4
+    before: '    Then vedo l''immagine grande al centro'
+    after: '    Then la galleria (immagine grande, frecce e miniature) occupa circa il 55% della larghezza, a sinistra'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:33.702Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 5
+    before: '    And vedo le miniature in basso, al centro, subito sotto l''immagine grande'
+    after: '    And a destra vedo il titolo, il prezzo in evidenza, "Aggiungi" e il cuoricino, poi le informazioni'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:33.702Z'
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And con una finestra più stretta la scheda ha una sola colonna, con immagine grande e miniature al centro'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:35.314Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: Le informazioni stanno sotto le miniature'
+    after: '  Scenario: Le informazioni stanno in fondo, sotto Aggiungi'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:35.314Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 4
+    before: '    Then vedo le informazioni dell''articolo (descrizione, materiali, dimensioni, colore dove c''è, provenienza) sotto le miniature'
+    after: '    Then vedo le informazioni dell''articolo (descrizione, materiali, dimensioni, colore dove c''è, provenienza) sotto "Aggiungi" e il cuoricino'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:35.314Z'
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And sono in fondo alla colonna di destra, o in fondo alla scheda su schermi stretti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:36.977Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: Aggiungi e il cuoricino stanno sotto le informazioni'
+    after: '  Scenario: Prezzo in evidenza, poi Aggiungi e il cuoricino, subito sotto il titolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:36.977Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 4
+    before: '    Then vedo il pulsante "Aggiungi" (o "Aggiunto") e il cuoricino sotto le informazioni dell''articolo'
+    after: '    Then vedo il prezzo ben in evidenza subito sotto il titolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:36.977Z'
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And subito sotto il prezzo vedo il pulsante "Aggiungi" (o "Aggiunto") e il cuoricino, prima delle informazioni'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:38.163Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 4
+    before: '    Then vedo il pulsante "← Torna al catalogo" sopra il titolo della pagina'
+    after: '    Then vedo il pulsante "← Torna al catalogo" sopra le due colonne, nella stessa posizione delle altre pagine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:38.163Z'
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 6
+    before: '    And la sua posizione è la stessa in tutte le pagine'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(SCHD-PRDT-47NAJ7) @functional @c4-container'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Titolo, prezzo e Aggiungi si vedono senza scorrere'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given la finestra del browser misura 1440 per 900 pixel'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When apro la scheda di un articolo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then vedo titolo, prezzo e "Aggiungi" senza dover scorrere la pagina'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:39.150Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:55:50.734Z'
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 0
+    before: '  @id(SCHD-PRDT-47NAJ7) @functional @c4-container'
+    after: '  @id(SCHD-PRDT-47NAJ7) @functional @c4-container @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:57:56.452Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-MQI-010
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3
+  - changedAt: '2026-11-27T19:57:57.967Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-9HUQ3S
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:57:57.967Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-8SKTU5
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:57:57.967Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-5WKGS6
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:57:59.187Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-47NAJ7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:58:02.207Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: SCHD-PRDT-8HWQJN
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3

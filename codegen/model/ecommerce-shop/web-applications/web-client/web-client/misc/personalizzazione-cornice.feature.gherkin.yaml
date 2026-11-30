@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: personalizzazione-cornice.feature
-  generatedAt: '2026-11-25T21:40:54.100Z'
+  generatedAt: '2026-11-30T23:20:23.071Z'
   copilotSessionId: e4bcb2951f0d227578e853d68fb767f4
   nextRequirementSeq: 80
 feature:
@@ -25,27 +25,29 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-23T17:22:19.220Z'
-        updatedAt: '2026-11-23T17:22:19.220Z'
-        aiGeneratedAt: '2026-11-23T19:52:28.011Z'
-        aiStartedAt: '2026-11-23T19:51:34.504Z'
-        aiEndedAt: '2026-11-23T19:52:28.011Z'
+        updatedAt: '2026-11-27T19:45:46.737Z'
+        aiGeneratedAt: '2026-11-27T19:46:56.338Z'
+        aiStartedAt: '2026-11-27T19:44:19.280Z'
+        aiEndedAt: '2026-11-27T19:46:56.338Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: che sono sulla pagina Scopri
+          text: sono sulla pagina Scopri
         - keyword: When
           text: tocco "Crea la tua cornice"
         - keyword: Then
           text: vedo la pagina "Crea la tua cornice" con l'anteprima
         - keyword: And
-          text: vedo il pulsante "Indietro"
+          text: il titolo "Crea la tua cornice" compare una sola volta
+        - keyword: And
+          text: vedo il pulsante "← Torna al catalogo"
     - id: PRSN-CRNC-TMM-020
       title: Il collegamento alla cornice appare una volta sotto Scopri
       type: scenario
@@ -163,15 +165,15 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-23T17:22:19.220Z'
-        updatedAt: '2026-11-23T17:22:19.266Z'
-        aiGeneratedAt: '2026-11-23T19:52:28.011Z'
-        aiStartedAt: '2026-11-23T19:51:34.504Z'
-        aiEndedAt: '2026-11-23T19:52:28.011Z'
+        updatedAt: '2026-11-30T23:20:21.336Z'
+        aiGeneratedAt: '2026-11-30T23:29:58.932Z'
+        aiStartedAt: '2026-11-30T23:20:15.337Z'
+        aiEndedAt: '2026-11-30T23:29:58.932Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -183,7 +185,19 @@ feature:
         - keyword: Then
           text: il prezzo è <prezzo> euro
         - keyword: And
-          text: l'anteprima mostra la cornice con profilo "<profilo>"
+          text: l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo
+        - keyword: And
+          text: >-
+            l'immagine si adatta a ogni misura con angoli intatti e lati allungati, con lo spessore calcolato sul lato
+            corto dell'anteprima
+        - keyword: And
+          text: se l'immagine non si carica l'anteprima torna al disegno precedente, senza icone di immagine rotta
+        - keyword: And
+          text: >-
+            l'anteprima ha ruolo immagine e un'etichetta che descrive profilo, passe-partout, misura e presenza della
+            foto, aggiornata a ogni scelta
+        - keyword: And
+          text: 'sotto l''anteprima si legge "Anteprima illustrativa: colori e materiali reali possono variare."'
         - keyword: __raw__
           text: 'Examples:'
         - keyword: __raw__
@@ -201,15 +215,15 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-23T17:22:19.220Z'
-        updatedAt: '2026-11-23T17:22:19.266Z'
-        aiGeneratedAt: '2026-11-23T19:52:28.011Z'
-        aiStartedAt: '2026-11-23T19:51:34.504Z'
-        aiEndedAt: '2026-11-23T19:52:28.011Z'
+        updatedAt: '2026-11-30T23:20:23.082Z'
+        aiGeneratedAt: '2026-11-30T23:29:59.928Z'
+        aiStartedAt: '2026-11-30T23:20:16.038Z'
+        aiEndedAt: '2026-11-30T23:29:59.928Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -221,7 +235,9 @@ feature:
         - keyword: Then
           text: il prezzo è <prezzo> euro
         - keyword: And
-          text: l'anteprima mostra il passe-partout "<passepartout>"
+          text: l'anteprima mostra il passe-partout "<passepartout>" con l'immagine reale, sotto la cornice e sopra la foto
+        - keyword: And
+          text: con "Nessuno" non c'è il livello del passe-partout e la foto riempie direttamente l'apertura della cornice
         - keyword: __raw__
           text: 'Examples:'
         - keyword: __raw__

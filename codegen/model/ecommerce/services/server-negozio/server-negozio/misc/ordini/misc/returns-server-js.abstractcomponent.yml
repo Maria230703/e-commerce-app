@@ -1,0 +1,15 @@
+type: abstract-component
+name: ReturnsServerJs
+title: returns.js
+description: >-
+  Ricerca dell'ordine per numero ed email (senza maiuscole e spazi), richiesta
+  di reso con verifiche ripetute lato server, codice del reso, aggiornamento
+  dell'ordine nel file degli ordini.
+id: 26e99940-46ab-3aa3-bb98-797b0d3d8e72
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      50faddec-e1ab-6f69-4ca9-df027e199ed9:
+        x: 170.5
+        'y': 0

@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: scheda_prodotto.feature
-  generatedAt: '2026-11-25T12:17:35.552Z'
+  generatedAt: '2026-11-27T19:55:50.724Z'
   copilotSessionId: f6226223f59a4ba59d6ebc5b1a866ba1
 feature:
   id: d474b260-1ce3-48b1-885e-33e63b4277c4
@@ -24,15 +24,15 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-24T18:43:17.102Z'
-        updatedAt: '2026-11-24T18:43:17.102Z'
-        aiGeneratedAt: '2026-11-25T12:22:21.107Z'
-        aiStartedAt: '2026-11-25T12:22:04.764Z'
-        aiEndedAt: '2026-11-25T12:22:21.107Z'
+        updatedAt: '2026-11-27T19:55:29.280Z'
+        aiGeneratedAt: '2026-11-27T19:57:56.452Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:57:56.452Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
@@ -42,6 +42,8 @@ feature:
           text: tocco l'articolo "<articolo>"
         - keyword: Then
           text: vedo la scheda con nome "<articolo>", prezzo <prezzo> euro e descrizione "<descrizione>"
+        - keyword: And
+          text: il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda
         - keyword: __raw__
           text: 'Examples:'
         - keyword: __raw__
@@ -67,22 +69,22 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-24T18:43:17.102Z'
-        updatedAt: '2026-11-24T18:43:17.102Z'
-        aiGeneratedAt: '2026-11-25T12:22:22.093Z'
-        aiStartedAt: '2026-11-25T12:22:05.444Z'
-        aiEndedAt: '2026-11-25T12:22:22.093Z'
+        updatedAt: '2026-11-27T19:43:46.595Z'
+        aiGeneratedAt: '2026-11-27T19:46:48.730Z'
+        aiStartedAt: '2026-11-27T19:44:13.907Z'
+        aiEndedAt: '2026-11-27T19:46:48.730Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
         - keyword: Given
           text: sto guardando la scheda di "Lampada Lume"
         - keyword: When
-          text: torno indietro
+          text: tocco "← Torna al catalogo"
         - keyword: Then
           text: mi ritrovo sulla pagina Scopri
     - id: SCHD-PRDT-MQI-030
@@ -94,15 +96,15 @@ feature:
         - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
       metadata:
         createdAt: '2026-11-24T18:43:17.102Z'
-        updatedAt: '2026-11-24T18:43:17.102Z'
-        aiGeneratedAt: '2026-11-25T12:22:23.075Z'
-        aiStartedAt: '2026-11-25T12:22:06.120Z'
-        aiEndedAt: '2026-11-25T12:22:23.075Z'
+        updatedAt: '2026-11-27T19:43:47.654Z'
+        aiGeneratedAt: '2026-11-27T19:46:48.730Z'
+        aiStartedAt: '2026-11-27T19:44:13.907Z'
+        aiEndedAt: '2026-11-27T19:46:48.730Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
@@ -111,7 +113,7 @@ feature:
         - keyword: And
           text: sto guardando la scheda di "Cornice Atelier"
         - keyword: When
-          text: torno indietro
+          text: tocco "← Torna al catalogo"
         - keyword: Then
           text: vedo la pagina Scopri con la categoria "Cornici" selezionata e 1 articolo
     - id: SCHD-PRDT-MQI-040
@@ -183,3 +185,155 @@ feature:
           text: '| Vaso Duna        | Colore      | bianco latte e arancione                                          |'
         - keyword: __raw__
           text: '| Vaso Duna        | Provenienza | Made in Italy                                                     |'
+    - id: SCHD-PRDT-9HUQ3S
+      title: 'Su schermi larghi la scheda ha due colonne: galleria a sinistra, dettagli a destra'
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+      metadata:
+        createdAt: '2026-11-27T19:06:45.140Z'
+        updatedAt: '2026-11-27T19:55:33.688Z'
+        aiGeneratedAt: '2026-11-27T19:57:57.967Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:57:57.967Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 2
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla scheda di "Lampada Lume" con una finestra larga almeno 900 pixel
+        - keyword: When
+          text: guardo la scheda
+        - keyword: Then
+          text: la galleria (immagine grande, frecce e miniature) occupa circa il 55% della larghezza, a sinistra
+        - keyword: And
+          text: a destra vedo il titolo, il prezzo in evidenza, "Aggiungi" e il cuoricino, poi le informazioni
+        - keyword: And
+          text: con una finestra più stretta la scheda ha una sola colonna, con immagine grande e miniature al centro
+    - id: SCHD-PRDT-8SKTU5
+      title: Le informazioni stanno in fondo, sotto Aggiungi
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+      metadata:
+        createdAt: '2026-11-27T19:06:45.140Z'
+        updatedAt: '2026-11-27T19:55:35.298Z'
+        aiGeneratedAt: '2026-11-27T19:57:57.967Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:57:57.967Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 2
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla scheda di "Vaso Duna"
+        - keyword: When
+          text: guardo la scheda
+        - keyword: Then
+          text: >-
+            vedo le informazioni dell'articolo (descrizione, materiali, dimensioni, colore dove c'è, provenienza) sotto
+            "Aggiungi" e il cuoricino
+        - keyword: And
+          text: sono in fondo alla colonna di destra, o in fondo alla scheda su schermi stretti
+    - id: SCHD-PRDT-5WKGS6
+      title: Prezzo in evidenza, poi Aggiungi e il cuoricino, subito sotto il titolo
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+      metadata:
+        createdAt: '2026-11-27T19:06:45.140Z'
+        updatedAt: '2026-11-27T19:55:36.965Z'
+        aiGeneratedAt: '2026-11-27T19:57:57.967Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:57:57.967Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 2
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla scheda di "Lampada Lume"
+        - keyword: When
+          text: guardo la scheda
+        - keyword: Then
+          text: vedo il prezzo ben in evidenza subito sotto il titolo
+        - keyword: And
+          text: subito sotto il prezzo vedo il pulsante "Aggiungi" (o "Aggiunto") e il cuoricino, prima delle informazioni
+    - id: SCHD-PRDT-8HWQJN
+      title: Il pulsante di ritorno sta sopra il titolo e dice dove porta
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+      metadata:
+        createdAt: '2026-11-27T19:11:17.379Z'
+        updatedAt: '2026-11-27T19:55:38.153Z'
+        aiGeneratedAt: '2026-11-27T19:58:02.207Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:58:02.207Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 3
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla scheda di "Vaso Duna"
+        - keyword: When
+          text: guardo la scheda
+        - keyword: Then
+          text: vedo il pulsante "← Torna al catalogo" sopra le due colonne, nella stessa posizione delle altre pagine
+        - keyword: And
+          text: è l'unico pulsante di ritorno della pagina, in stile secondario
+    - id: SCHD-PRDT-47NAJ7
+      title: Titolo, prezzo e Aggiungi si vedono senza scorrere
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
+      metadata:
+        createdAt: '2026-11-27T19:55:39.101Z'
+        updatedAt: '2026-11-27T19:55:39.101Z'
+        aiGeneratedAt: '2026-11-27T19:57:59.187Z'
+        aiStartedAt: '2026-11-27T19:55:45.712Z'
+        aiEndedAt: '2026-11-27T19:57:59.187Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: la finestra del browser misura 1440 per 900 pixel
+        - keyword: When
+          text: apro la scheda di un articolo
+        - keyword: Then
+          text: vedo titolo, prezzo e "Aggiungi" senza dover scorrere la pagina

@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: stampa-della-propria-foto.feature
-  generatedAt: '2026-11-25T12:17:36.624Z'
+  generatedAt: '2026-11-30T23:20:24.592Z'
   copilotSessionId: cfec936fcbb5a8871c2c9268cc35979e
   nextRequirementSeq: 110
 feature:
@@ -57,15 +57,15 @@ feature:
         - wiki(entity-dc487e23-0a3f-05ad-a17e-92db88a7daab)
       metadata:
         createdAt: '2026-11-23T17:22:28.164Z'
-        updatedAt: '2026-11-23T17:22:28.191Z'
-        aiGeneratedAt: '2026-11-23T20:01:02.881Z'
-        aiStartedAt: '2026-11-23T20:00:10.213Z'
-        aiEndedAt: '2026-11-23T20:01:02.881Z'
+        updatedAt: '2026-11-30T23:20:24.603Z'
+        aiGeneratedAt: '2026-11-30T23:30:00.991Z'
+        aiStartedAt: '2026-11-30T23:20:18.669Z'
+        aiEndedAt: '2026-11-30T23:30:00.991Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -76,6 +76,10 @@ feature:
           text: carico il file "<file>"
         - keyword: Then
           text: l'anteprima mostra la mia foto dentro la cornice
+        - keyword: And
+          text: >-
+            la foto riempie l'apertura senza deformarsi e si estende leggermente sotto il bordo interno del
+            passe-partout, senza lasciare fessure
         - keyword: And
           text: il segnaposto "La tua foto" non è più visibile
         - keyword: And

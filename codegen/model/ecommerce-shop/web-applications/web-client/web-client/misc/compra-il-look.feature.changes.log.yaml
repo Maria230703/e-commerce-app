@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: compra-il-look.feature
-  updatedAt: '2026-11-25T21:29:56.588Z'
+  updatedAt: '2026-11-27T21:14:36.655Z'
 changes:
   - changedAt: '2026-11-23T17:21:27.580Z'
     ref: CMPR-IL-LOOK-JMT-030
@@ -111,6 +111,83 @@ changes:
   - changedAt: '2026-11-25T21:29:56.588Z'
     author: AI:anthropic/claude-sonnet-5-5
     ref: CMPR-IL-LOOK-JMT-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario Outline: Aprire un articolo dalla scena'
+    after: '  Scenario Outline: Aprire un articolo dalla scena in due passaggi'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 3
+    before: '    When tocco il punto di "<articolo>" sulla scena'
+    after: '    When tocco, clicco o premo Invio o Spazio sul punto di "<articolo>" sulla scena'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then accanto al punto compare il nome "<articolo>" in un pulsante a pillola con la freccia "›" e il punto passa da "+" a "×"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And la scheda non si è ancora aperta, e il solo passaggio del mouse non apre nulla'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    When tocco il pulsante con il nome'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 9
+    before: '    | articolo | prezzo |'
+    after: '    | articolo        | prezzo |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 10
+    before: '    | Cornice Atelier | 29 |'
+    after: '    | Cornice Atelier | 29     |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 11
+    before: '    | Lampada Lume | 89 |'
+    after: '    | Lampada Lume    | 89     |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 12
+    before: '    | Vaso Duna | 34 |'
+    after: '    | Vaso Duna       | 34     |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:11:59.174Z'
+    ref: CMPR-IL-LOOK-JMT-030
+    constructType: Scenario
+    offset: 13
+    before: '    | Portavaso Trama | 45 |'
+    after: '    | Portavaso Trama | 45     |'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T21:14:36.655Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CMPR-IL-LOOK-JMT-030
     constructType: Scenario
     offset: 0
     before: null

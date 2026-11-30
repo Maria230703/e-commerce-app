@@ -10,26 +10,27 @@ Feature: Scheda prodotto
     Given che sono sulla pagina Scopri
     When tocco l'articolo "<articolo>"
     Then vedo la scheda con nome "<articolo>", prezzo <prezzo> euro e descrizione "<descrizione>"
+    And il nome compare una sola volta, come unico titolo della pagina, in cima alla colonna di destra della scheda
     Examples:
-    | articolo | prezzo | descrizione |
-    | Lampada Lume | 89 | Paralume in lino e base in metallo. Luce calda e diffusa. |
-    | Specchio Orbita | 119 | Specchio tondo con bordo sottile in metallo. |
-    | Portavaso Trama | 45 | Intreccio in rattan naturale con fondo impermeabile. |
-    | Vaso Duna | 34 | Ceramica smaltata a mano con finitura opaca. |
-    | Candela Vaniglia | 22 | Cera vegetale in vasetto di vetro riutilizzabile. |
-    | Cornice Atelier | 29 | Profilo in plastica con vetro antiriflesso. |
+    | articolo        | prezzo | descrizione                                                     |
+    | Lampada Lume    | 89     | Paralume in lino e base in metallo. Luce calda e diffusa.       |
+    | Specchio Orbita | 119    | Specchio tondo con bordo sottile in metallo.                    |
+    | Portavaso Trama | 45     | Intreccio in rattan naturale con fondo impermeabile.            |
+    | Vaso Duna       | 34     | Ceramica smaltata a mano con finitura opaca.                    |
+    | Candela Vaniglia| 22     | Cera vegetale in vasetto di vetro riutilizzabile.               |
+    | Cornice Atelier | 29     | Profilo in plastica con vetro antiriflesso.                        |
 
   @id(SCHD-PRDT-MQI-020) @functional @c4-component @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
   Scenario: Tornare al catalogo
-    Given che sto guardando la scheda di "Lampada Lume"
-    When torno indietro
+    Given sto guardando la scheda di "Lampada Lume"
+    When tocco "← Torna al catalogo"
     Then mi ritrovo sulla pagina Scopri
 
   @id(SCHD-PRDT-MQI-030) @functional @c4-component @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)
   Scenario: Tornare al catalogo mantenendo il filtro
-    Given che ho scelto la categoria "Cornici"
+    Given ho scelto la categoria "Cornici"
     And sto guardando la scheda di "Cornice Atelier"
-    When torno indietro
+    When tocco "← Torna al catalogo"
     Then vedo la pagina Scopri con la categoria "Cornici" selezionata e 1 articolo
 
   @id(SCHD-PRDT-MQI-040) @functional @c4-component @wiki(entity-dd29197b-b9a5-8ffc-6e16-66ad6720d572)

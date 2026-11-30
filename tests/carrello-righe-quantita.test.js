@@ -38,10 +38,10 @@ test('CRRL-RGH-E-QNTT-KWT-020: Scopri nasconde il riepilogo e l’intestazione c
 });
 
 /** §REQ:CRRL-RGH-E-QNTT-KWT-030 — il pulsante Carrello apre la pagina con riepilogo, totale e "Indietro". */
-test('CRRL-RGH-E-QNTT-KWT-030: la pagina del carrello ha riepilogo, totale e pulsante Indietro', () => {
+test('CRRL-RGH-E-QNTT-KWT-030: la pagina del carrello ha riepilogo e totale; il ritorno sta sopra il titolo', () => {
   assert.match(indexHtml, /class="cart-pill cart-link" href="\/carrello"/);
   const markup = renderCartPageMarkup([{ ...VASO, quantity: 1 }]);
-  assert.match(markup, /<a class="back-button" href="\/scopri">Indietro<\/a>/);
+  assert.doesNotMatch(markup, /back-button|Indietro|Torna a/, 'il ritorno è l\'unico pulsante sopra il titolo (page-back), non dentro la pagina');
   assert.match(markup, /Subtotale/);
   assert.match(markup, /Totale/);
 });

@@ -1,0 +1,81 @@
+version: 1
+document:
+  sourceFeature: passi-acquisto.feature
+  generatedAt: '2026-11-27T20:00:33.280Z'
+  copilotSessionId: f258e5c0d970c06237817e9e19286cf3
+feature:
+  id: 0328ebdb-63e1-450b-942f-480d1912bcaa
+  createdAt: '2026-11-27T20:00:27.601Z'
+  updatedAt: '2026-11-27T20:00:27.604Z'
+  title: Passi dell'acquisto
+  description:
+    - As a cliente del negozio
+    - I want capire a che punto sono nel carrello e nel pagamento
+    - So that completare l'acquisto senza perdermi e sapere cosa manca
+  tags:
+    - c4-id:bd43ab9c-56da-6742-9ed3-b1f2db1b2019
+  scenarios:
+    - id: PSS-ACQS-985JD4
+      title: I passi dell'acquisto mostrano a che punto sono
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-bd43ab9c-56da-6742-9ed3-b1f2db1b2019)
+      metadata:
+        createdAt: '2026-11-27T20:00:27.601Z'
+        updatedAt: '2026-11-27T20:00:27.601Z'
+        aiGeneratedAt: null
+        aiStartedAt: '2026-11-27T20:00:31.392Z'
+        aiEndedAt: '2026-11-30T22:40:44.626Z'
+        aiEnabled: true
+        errorMessage: >-
+          <infrastructure>: the AI cycle was interrupted — it stayed open for more than 6h awake (machine sleep
+          excluded) with no producer reporting it. Nothing was verified; the requirement is waiting to be run again.
+        aiErrorCount: 0
+        aiErrorTotal: 1
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla pagina del carrello, del pagamento o dopo la conferma dell'ordine
+        - keyword: When
+          text: guardo la parte alta della pagina
+        - keyword: Then
+          text: vedo "Carrello → Dati e pagamento → Conferma"
+        - keyword: And
+          text: il passo corrente è in grassetto e segnato come passo corrente per gli screen reader, non solo dal colore
+        - keyword: And
+          text: nel carrello il passo corrente è "Carrello", nel pagamento "Dati e pagamento", dopo la conferma "Conferma"
+    - id: PSS-ACQS-9GX4Y7
+      title: Un passo già completato si può toccare solo se si torna senza perdere dati
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-bd43ab9c-56da-6742-9ed3-b1f2db1b2019)
+      metadata:
+        createdAt: '2026-11-27T20:00:27.601Z'
+        updatedAt: '2026-11-27T20:00:27.601Z'
+        aiGeneratedAt: null
+        aiStartedAt: '2026-11-27T20:00:31.392Z'
+        aiEndedAt: '2026-11-30T22:40:44.634Z'
+        aiEnabled: true
+        errorMessage: >-
+          <infrastructure>: the AI cycle was interrupted — it stayed open for more than 6h awake (machine sleep
+          excluded) with no producer reporting it. Nothing was verified; the requirement is waiting to be run again.
+        aiErrorCount: 0
+        aiErrorTotal: 1
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nella pagina del pagamento
+        - keyword: When
+          text: non ho ancora inserito nessun dato né scelto un metodo di pagamento
+        - keyword: Then
+          text: il passo "Carrello" è un collegamento che porta al carrello
+        - keyword: And
+          text: appena inserisco un dato o scelgo un metodo, "Carrello" smette di essere un collegamento
+        - keyword: And
+          text: dopo la conferma dell'ordine nessun passo è un collegamento

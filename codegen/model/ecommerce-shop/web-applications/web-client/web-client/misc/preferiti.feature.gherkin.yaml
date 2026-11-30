@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti.feature
-  generatedAt: '2026-11-25T12:17:36.217Z'
+  generatedAt: '2026-11-27T20:02:16.866Z'
   copilotSessionId: d1d566528ae66ea6e58e849662b7193b
   nextRequirementSeq: 90
 feature:
@@ -117,21 +117,21 @@ feature:
         - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
       metadata:
         createdAt: '2026-11-23T17:21:13.991Z'
-        updatedAt: '2026-11-23T17:21:13.991Z'
-        aiGeneratedAt: '2026-11-23T19:55:27.070Z'
-        aiStartedAt: '2026-11-23T19:54:22.914Z'
-        aiEndedAt: '2026-11-23T19:55:27.070Z'
+        updatedAt: '2026-11-27T20:02:16.874Z'
+        aiGeneratedAt: '2026-11-27T21:11:18.568Z'
+        aiStartedAt: '2026-11-27T20:02:29.771Z'
+        aiEndedAt: '2026-11-27T21:11:18.568Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: che ho tra i preferiti "Vaso Duna" e "Cornice Atelier"
+          text: ho tra i preferiti "Vaso Duna" e "Cornice Atelier"
         - keyword: When
           text: apro la pagina Preferiti
         - keyword: Then
@@ -140,6 +140,12 @@ feature:
           text: vedo "Vaso Duna" a 34 euro e "Cornice Atelier" a 29 euro
         - keyword: And
           text: ogni articolo mostra la propria immagine accanto al nome
+        - keyword: And
+          text: >-
+            ogni articolo ha il pulsante "Aggiungi", lo stesso delle card del catalogo, che diventa "Aggiunto" quando
+            l'articolo è nel carrello
+        - keyword: And
+          text: aggiungendo da qui compare la conferma "Aggiunto al carrello" e resto nella pagina Preferiti
     - id: PRFR-BSO-050
       title: Aprire un articolo dai preferiti
       type: scenario
@@ -177,23 +183,23 @@ feature:
         - wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
       metadata:
         createdAt: '2026-11-23T17:21:13.991Z'
-        updatedAt: '2026-11-23T17:21:13.991Z'
-        aiGeneratedAt: '2026-11-23T19:55:28.981Z'
-        aiStartedAt: '2026-11-23T19:54:24.235Z'
-        aiEndedAt: '2026-11-23T19:55:28.981Z'
+        updatedAt: '2026-11-27T19:43:51.433Z'
+        aiGeneratedAt: '2026-11-27T19:46:52.126Z'
+        aiStartedAt: '2026-11-27T19:44:16.183Z'
+        aiEndedAt: '2026-11-27T19:46:52.126Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: che ho aperto la scheda di "Vaso Duna" dalla pagina Preferiti
+          text: ho aperto la scheda di "Vaso Duna" dalla pagina Preferiti
         - keyword: When
-          text: torno indietro
+          text: tocco "← Torna ai preferiti"
         - keyword: Then
           text: torno alla pagina Preferiti
     - id: PRFR-BSO-070

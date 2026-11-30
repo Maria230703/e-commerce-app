@@ -4,8 +4,8 @@ kind: entity
 title: Lingua
 summary: The C4 component Lingua.
 createdAt: '2026-11-25T20:29:20.866Z'
-updatedAt: '2026-11-25T21:35:46.982Z'
-revision: 2
+updatedAt: '2026-11-27T19:42:13.369Z'
+revision: 3
 sources: []
 requirements:
   - LNG-3Q3RDZ
@@ -31,12 +31,12 @@ Requirements anchored to it:
 - (req LNG-674RJD @2026-11-25T20:29:33.427Z)
 - (req LNG-6A3P6V @2026-11-25T20:29:33.427Z)
 - (req LNG-6AEYMD @2026-11-25T20:29:33.427Z)
-- (req LNG-7T2YSF @2026-11-25T20:55:12.058Z)
+- (req LNG-7T2YSF @2026-11-27T19:24:25.818Z)
 - (req LNG-7WEBWK @2026-11-25T20:29:33.427Z)
 - (req LNG-7ZCWHN @2026-11-25T20:29:33.427Z)
 - (req LNG-9ERFZM @2026-11-25T20:29:33.427Z)
 - (req LNG-9HRNHM @2026-11-25T20:55:13.274Z)
-- (req LNG-9NBEVB @2026-11-25T20:29:33.427Z)
+- (req LNG-9NBEVB @2026-11-27T19:24:24.966Z)
 
 <!-- references:start -->
 ## References

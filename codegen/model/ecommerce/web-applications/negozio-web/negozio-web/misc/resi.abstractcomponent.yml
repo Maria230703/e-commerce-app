@@ -1,0 +1,24 @@
+type: abstract-component
+name: Resi
+title: Resi
+description: >-
+  Reso e recesso simulati: informativa "Resi e recesso" (14 giorni, cornici
+  personalizzate escluse, spese a carico del negozio, rimborso simulato), modulo
+  "Richiedi un reso" in quattro passi (trova l'ordine, scegli gli articoli,
+  riepilogo, conferma), link nel piè di pagina, nel pagamento, nella conferma
+  d'ordine e nelle schede. Nessuna email, rimborso o spedizione reali.
+id: 3cefbedd-3090-8275-b84d-9096dd792b31
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      c01292a7-a13a-2c8a-5335-9de968150c57:
+        x: 120.5
+        'y': 1630.5
+children:
+  - id: 1a709e3e-2169-472e-ae03-3f3e1b202917
+    type: abstract-component
+  - id: 8a7e6acf-a87d-995a-8f4a-0d12d2b6bde9
+    type: abstract-component
+  - id: d59c3fbf-220b-106a-59bb-d21713a85bef
+    type: abstract-component

@@ -13,3 +13,5 @@ annotations:
 children:
   - id: 2c32e260-aad4-321c-b2ce-203ef9385061
     type: abstract-component
+  - id: b971ed81-a01b-0a36-1128-2f0a5cfb8d73
+    type: abstract-component

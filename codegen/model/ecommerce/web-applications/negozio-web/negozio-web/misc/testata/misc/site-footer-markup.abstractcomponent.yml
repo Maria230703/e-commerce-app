@@ -1,0 +1,15 @@
+type: abstract-component
+name: SiteFooterMarkup
+title: index.html (avviso in fondo)
+description: >-
+  Avviso in fondo alla pagina iniziale: sito a scopo formativo e di portfolio
+  personale, immagini generate con Gemini, nessun acquisto reale. Stesso font
+  del sito, tradotto in inglese e spagnolo.
+id: e4fdc4b2-ebed-0a07-68b2-b91dbff7f739
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      b73eb991-9966-db35-cc3d-4d91af013e6e:
+        x: 341
+        'y': -140

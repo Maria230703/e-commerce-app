@@ -1,5 +1,7 @@
 import { formatCurrencyCents, getFreeShippingProgress } from '../catalog-logic.js';
 import { calculateDiscountedCartTotals } from './coupon-logic.js';
+import { getCheckoutSteps, renderCheckoutStepsMarkup } from './checkout-steps.js';
+import { FRAME_NOT_RETURNABLE_NOTE } from './returns-ui.js';
 import { EUROPEAN_PHONE_PREFIXES, PAYMENT_METHODS } from './payment-logic.js';
 
 function escapeHtml(value) {
@@ -91,24 +93,23 @@ export function renderPaymentPageMarkup({
   address = {},
   couponCode = '',
   couponInput = '',
-  couponError = ''
+  couponError = '',
+  hasEnteredData = false
 }) {
+  // §REQ:PSS-ACQS-985JD4, §REQ:PSS-ACQS-9GX4Y7 — i passi dell'acquisto in cima alla pagina
+  const steps = renderCheckoutStepsMarkup(getCheckoutSteps({ current: stage === 'confirmation' ? 'confirmation' : 'payment', hasEnteredData }));
   if (!items.length && stage !== 'confirmation') {
     return `
-      <section class="payment-page" aria-labelledby="payment-page-title">
-        <a class="back-button" href="/carrello">Torna al carrello</a>
-        <a class="back-button" href="/scopri">Torna a Scopri</a>
-        <h2 id="payment-page-title">Pagamento</h2>
+      <section class="payment-page" aria-labelledby="page-title">
+        ${steps}
         <p class="empty-cart">Il carrello è vuoto.</p>
       </section>
     `;
   }
 
   return `
-    <section class="payment-page" aria-labelledby="payment-page-title">
-      <a class="back-button" href="/carrello">Torna al carrello</a>
-      <a class="back-button" href="/scopri">Torna a Scopri</a>
-      <h2 id="payment-page-title">Pagamento</h2>
+    <section class="payment-page" aria-labelledby="page-title">
+      ${steps}
       ${stage === 'confirmation' ? '' : renderOrderSummary(items, couponCode)}
       ${stage === 'form' ? `
         <section class="payment-section payment-coupon" aria-labelledby="coupon-title">
@@ -151,6 +152,7 @@ export function renderPaymentPageMarkup({
           ${selectedMethod === 'bank-transfer' ? `
             <p>Bonifico bancario simulato. L'ordine sarà in attesa di pagamento.</p>
           ` : ''}
+          <p class="returns-link-row"><a class="returns-link" href="/resi">Resi e recesso</a></p>
           <button class="checkout-button" type="submit">Conferma ordine</button>
           <p class="payment-request-error" role="alert"${errors.request ? '' : ' hidden'}>${escapeHtml(errors.request ?? '')}</p>
         </form>
@@ -177,20 +179,32 @@ export function renderPaymentPageMarkup({
             <p>IBAN di prova (fittizio): <strong>IT00 X000 0000 0000 0000 0000 000</strong></p>
             <p>Causale: <strong>${escapeHtml(errors.orderNumber)}</strong></p>
           ` : ''}
-          <a class="back-button" href="/scopri">Torna a Scopri</a>
+          <p class="returns-link-row"><a class="returns-link" href="/resi">Resi e recesso</a> <a class="returns-link" href="/reso" data-return-order="${escapeHtml(errors.orderNumber)}">Richiedi un reso</a></p>
         </section>
       ` : ''}
     </section>
   `;
 }
 
+// §REQ:PRFR-E-CRRL-5VKDD4, §REQ:PRFR-E-CRRL-2WMCS3, §REQ:PRFR-E-CRRL-4JQ6CN — "Salva nei preferiti" solo per gli articoli del catalogo
+function renderSaveToFavoritesMarkup(item, favoriteIds) {
+  if (typeof item.id !== 'number') {
+    return '';
+  }
+  const name = escapeHtml(item.name);
+  return favoriteIds.includes(item.id)
+    ? `<button class="cart-save-button" type="button" disabled aria-label="${name} è già nei preferiti">Già nei preferiti</button>`
+    : `<button class="cart-save-button" type="button" data-cart-action="save" data-product-id="${item.id}" aria-label="Salva ${name} nei preferiti">Salva nei preferiti</button>`;
+}
+
 // §REQ:CRRL-RGH-E-QNTT-KWT-010, §REQ:CRRL-RGH-E-QNTT-KWT-030, §REQ:CRRL-RGH-E-QNTT-KWT-060, §REQ:CRRL-RGH-E-QNTT-KWT-070, §REQ:CRRL-RGH-E-QNTT-KWT-080, §REQ:PGMN-DATI-DI-SPDZ-ICN-010, §REQ:PGMN-DATI-DI-SPDZ-ICN-020
-export function renderCartPageMarkup(items, couponCode = '') {
+export function renderCartPageMarkup(items, couponCode = '', favoriteIds = []) {
+  const steps = renderCheckoutStepsMarkup(getCheckoutSteps({ current: 'cart' })); // §REQ:PSS-ACQS-985JD4
   if (!items.length) {
     return `
       <section class="cart-page">
+        ${steps}
         <p class="empty-cart">Il carrello è vuoto.</p>
-        <a class="back-button" href="/scopri">Indietro</a>
       </section>
     `;
   }
@@ -198,7 +212,7 @@ export function renderCartPageMarkup(items, couponCode = '') {
   const totals = calculateDiscountedCartTotals(items, couponCode);
   return `
     <section class="cart-page">
-      <a class="back-button" href="/scopri">Indietro</a>
+      ${steps}
       <div class="cart-items">
         ${items.map((item) => `
           <div class="cart-item">
@@ -206,11 +220,13 @@ export function renderCartPageMarkup(items, couponCode = '') {
               <strong>${escapeHtml(item.name)}</strong>
               ${item.frameDescription ? `<span>${escapeHtml(item.frameDescription)}</span>` : ''}
               <span>Qtà: ${item.quantity}</span>
+              ${typeof item.id === 'string' ? `<span class="cart-item-note">${FRAME_NOT_RETURNABLE_NOTE}</span>` : ''}
             </div>
             <div class="cart-item-price">
               <strong>${formatCurrencyCents(Math.round(item.price * 100) * item.quantity)}</strong>
               <button class="cart-quantity-button" type="button" data-cart-action="increase" data-product-id="${item.id}" aria-label="Aumenta ${escapeHtml(item.name)}">+</button>
               <button class="cart-quantity-button" type="button" data-cart-action="decrease" data-product-id="${item.id}" aria-label="Diminuisci ${escapeHtml(item.name)}">−</button>
+              ${renderSaveToFavoritesMarkup(item, favoriteIds)}
               <button class="cart-remove-button" type="button" data-cart-action="remove" data-product-id="${item.id}">Rimuovi</button>
             </div>
           </div>

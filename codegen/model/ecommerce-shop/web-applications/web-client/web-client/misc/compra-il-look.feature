@@ -21,16 +21,19 @@ Feature: Compra il look
     And la ricerca sta nella testata fissa in alto, non più sotto il titolo
 
   @id(CMPR-IL-LOOK-JMT-030) @functional @c4-component @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
-  Scenario Outline: Aprire un articolo dalla scena
+  Scenario Outline: Aprire un articolo dalla scena in due passaggi
     Given che sono sulla pagina Scopri
-    When tocco il punto di "<articolo>" sulla scena
+    When tocco, clicco o premo Invio o Spazio sul punto di "<articolo>" sulla scena
+    Then accanto al punto compare il nome "<articolo>" in un pulsante a pillola con la freccia "›" e il punto passa da "+" a "×"
+    And la scheda non si è ancora aperta, e il solo passaggio del mouse non apre nulla
+    When tocco il pulsante con il nome
     Then vedo la scheda con nome "<articolo>" e prezzo <prezzo> euro
     Examples:
-    | articolo | prezzo |
-    | Cornice Atelier | 29 |
-    | Lampada Lume | 89 |
-    | Vaso Duna | 34 |
-    | Portavaso Trama | 45 |
+    | articolo        | prezzo |
+    | Cornice Atelier | 29     |
+    | Lampada Lume    | 89     |
+    | Vaso Duna       | 34     |
+    | Portavaso Trama | 45     |
 
   @id(CMPR-IL-LOOK-JMT-040) @functional @c4-component @wiki(entity-98f295c7-ba88-5b12-290b-815a8c0ac139)
   Scenario: Tornare alla scena dalla scheda

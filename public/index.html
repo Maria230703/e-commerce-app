@@ -34,6 +34,8 @@
       </div>
       <p id="coupon-live" class="visually-hidden" role="status" aria-live="polite"></p>
     </div>
+    <p id="cart-notice-live" class="visually-hidden" role="status" aria-live="polite"></p>
+    <p id="move-notice-live" class="visually-hidden" role="status" aria-live="polite"></p>
 
     <!-- §REQ:TSTT-5YBZQW — testata (seconda riga), fissa in alto -->
     <header class="site-header" id="site-header">
@@ -45,6 +47,11 @@
         <input id="search-input" type="search" placeholder="Es. lampada, vaso..." aria-label="Cerca prodotto" />
       </div>
       <div class="header-actions">
+        <!-- §REQ:CRRL-RGH-E-QNTT-KWT-100 — conferma dopo "Aggiungi": in linea nella testata, vicino al carrello, per 3 secondi -->
+        <div id="cart-notice" class="cart-notice" hidden>
+          <span class="cart-notice-text">Aggiunto al carrello</span>
+          <a class="cart-notice-link" href="/carrello" aria-label="Vedi carrello">Vedi carrello</a>
+        </div>
         <a id="favorites-link" class="icon-button favorites-link" href="/preferiti" aria-label="Preferiti">
           <svg class="header-icon header-icon-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
           <span id="favorites-count" class="count-badge" hidden>0</span>
@@ -60,6 +67,8 @@
     <main class="layout">
       <section class="catalog-panel">
         <div id="look-scene-container"></div>
+        <!-- §REQ:TSTT-9WNNH7 — l'unico pulsante di ritorno della pagina, sopra il titolo; testo e destinazione li sceglie page-back.js -->
+        <a id="page-back" class="back-button page-back" href="/scopri" hidden><span aria-hidden="true">←</span> <span id="page-back-text">Torna al catalogo</span></a>
         <h1 id="page-title" class="catalog-title">Scopri</h1>
         <div class="toolbar">
           <div class="select-box">
@@ -77,6 +86,11 @@
           <div id="category-filters" class="category-filters" aria-label="Filtri categoria"></div>
           <!-- §REQ:PRSN-CRNC-TMM-010, §REQ:PRSN-CRNC-TMM-020 — un solo collegamento al configuratore, sotto il titolo Scopri -->
           <a id="frame-configurator-link" class="frame-configurator-link" href="/configuratore-cornice" hidden>Crea la tua cornice</a>
+        </div>
+        <!-- §REQ:PRFR-E-CRRL-5VKDD4 — conferma dello spostamento nei preferiti, con "Annulla", per 5 secondi: nel contenuto, non nella testata -->
+        <div id="move-notice" class="cart-notice move-notice" hidden>
+          <span class="cart-notice-text">Spostato nei preferiti</span>
+          <button id="move-undo" class="cart-notice-link" type="button">Annulla</button>
         </div>
         <div id="product-list" class="product-list" aria-live="polite"></div>
       </section>
@@ -108,6 +122,16 @@
         <a id="cart-checkout-button" class="checkout-button" href="/pagamento" hidden>Vai al pagamento</a>
       </aside>
     </main>
+
+    <!-- §REQ:TSTT-4AK6BP — avviso in fondo alla pagina iniziale: scopo formativo, immagini di Gemini, nessun acquisto reale -->
+    <footer class="site-footer" id="site-footer">
+      <!-- §REQ:RESI-E-RCSS-4N49KU — il collegamento ai resi sta in fondo a tutte le pagine -->
+      <nav class="site-footer-links" aria-label="Informazioni">
+        <a class="site-footer-link" href="/resi">Resi e recesso</a>
+        <a class="site-footer-link" href="/reso">Richiedi un reso</a>
+      </nav>
+      <p class="site-footer-text">Il sito è stato realizzato a scopo formativo e di creazione di un portfolio personale. Ogni articolo è stato creato tramite generazione di immagini con Gemini. Nessun acquisto reale può essere effettuato.</p>
+    </footer>
 
     <script type="module" src="/app.js?v=20261026-cart-quantity-order-1"></script>
   </body>

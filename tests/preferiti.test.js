@@ -103,12 +103,12 @@ test('PRFR-050: toccare un articolo nei Preferiti apre la sua scheda', () => {
 });
 
 /** §REQ:PRFR-BSO-060 */
-test('PRFR-060: "Indietro" dalla scheda aperta dai Preferiti riporta alla pagina Preferiti', () => {
+test('PRFR-060: "← Torna ai preferiti" dalla scheda aperta dai Preferiti riporta alla pagina Preferiti', () => {
   assert.match(
     appJs,
     /if \(state\.selectedProductSource === 'favorites'\) \{[^\n]*\s*state\.selectedProductId = null;\s*state\.selectedProductSource = 'catalog';\s*renderProducts\(\);\s*return;/
   );
-  assert.match(renderProductDetailMarkup(byName('Vaso Duna')), /class="back-button" type="button">Indietro</);
+  assert.doesNotMatch(renderProductDetailMarkup(byName('Vaso Duna')), /back-button/, 'il ritorno sta nel pulsante unico sopra il titolo');
   assert.match(appJs, /if \(isFavoritesPage\) \{\s*renderFavoritesPage\(\);/);
 });
 

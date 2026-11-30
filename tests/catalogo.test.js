@@ -59,7 +59,7 @@ test('la scena Compra il look compare prima del catalogo con quattro pulsanti ac
   assert.equal((markup.match(/class="look-hotspot look-hotspot-/g) ?? []).length, 4);
   assert.ok(
     LOOK_SCENE_PRODUCTS.every(({ id, name }) =>
-      markup.includes(`data-product-id="${id}"`) && markup.includes(`aria-label="Scopri ${name}"`)
+      markup.includes(`data-product-id="${id}"`) && markup.includes(`aria-label="Mostra ${name}"`)
     )
   );
 });
@@ -119,7 +119,7 @@ test('la scheda contiene nome, prezzo e descrizione del prodotto', () => {
   const product = PRODUCTS.find(({ id }) => id === 4);
   const markup = renderProductDetailMarkup(product);
 
-  assert.match(markup, /<button class="back-button" type="button">Indietro<\/button>/);
+  assert.doesNotMatch(markup, /back-button|Indietro|Torna a/, 'il ritorno è l\'unico pulsante sopra il titolo (page-back), non dentro la pagina');
   assert.doesNotMatch(markup, /<h2/, 'il nome sta nel titolo della pagina, non ripetuto nella scheda');
   assert.ok(markup.includes(`<p class="price">${formatCurrency(product.price)}</p>`));
   assert.match(markup, /<p class="product-detail-information-row"><strong>Descrizione:<\/strong> Ceramica smaltata a mano con finitura opaca\.<\/p>/);

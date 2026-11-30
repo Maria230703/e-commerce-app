@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: personalizzazione-cornice.feature
-  updatedAt: '2026-11-25T21:41:48.479Z'
+  updatedAt: '2026-11-30T23:29:59.928Z'
 changes:
   - changedAt: '2026-11-23T17:22:19.343Z'
     ref: PRSN-CRNC-TMM-040
@@ -146,6 +146,97 @@ changes:
   - changedAt: '2026-11-25T21:41:48.479Z'
     author: AI:anthropic/claude-sonnet-5-5
     ref: PRSN-CRNC-TMM-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:44:01.970Z'
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 2
+    before: '    Given che sono sulla pagina Scopri'
+    after: '    Given sono sulla pagina Scopri'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:44:01.970Z'
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 5
+    before: '    And vedo il pulsante "Indietro"'
+    after: '    And vedo il pulsante "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:45:46.747Z'
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il titolo "Crea la tua cornice" compare una sola volta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:56.338Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-30T23:20:21.344Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 5
+    before: '    And l''anteprima mostra la cornice con profilo "<profilo>"'
+    after: '    And l''anteprima mostra la cornice con profilo "<profilo>" disegnata con l''immagine reale del profilo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:21.344Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And l''immagine si adatta a ogni misura con angoli intatti e lati allungati, con lo spessore calcolato sul lato corto dell''anteprima'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:21.344Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And se l''immagine non si carica l''anteprima torna al disegno precedente, senza icone di immagine rotta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:21.344Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: '    And l''anteprima ha ruolo immagine e un''etichetta che descrive profilo, passe-partout, misura e presenza della foto, aggiornata a ogni scelta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:21.344Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 9
+    before: null
+    after: '    And sotto l''anteprima si legge "Anteprima illustrativa: colori e materiali reali possono variare."'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:23.092Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 5
+    before: '    And l''anteprima mostra il passe-partout "<passepartout>"'
+    after: '    And l''anteprima mostra il passe-partout "<passepartout>" con l''immagine reale, sotto la cornice e sopra la foto'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:23.092Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And con "Nessuno" non c''è il livello del passe-partout e la foto riempie direttamente l''apertura della cornice'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:29:58.932Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-30T23:29:59.928Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-060
     constructType: Scenario
     offset: 0
     before: null

@@ -1,4 +1,5 @@
 import { formatCurrency } from '../catalog-logic.js';
+import { RETURN_FREE_NOTE } from './returns-ui.js';
 import { renderFavoriteButtonMarkup } from './favorites.js?v=20261026-favorites-list-images-1';
 
 export const PRODUCT_GALLERY_IMAGES = {
@@ -81,24 +82,18 @@ function renderProductGallery(product, activeImageIndex) {
 }
 
 /**
- * §REQ:SCHD-PRDT-MQI-010, §REQ:SCHD-PRDT-MQI-040, §REQ:SCHD-PRDT-9HUQ3S, §REQ:SCHD-PRDT-8SKTU5, §REQ:SCHD-PRDT-5WKGS6
- * Il nome dell'articolo sta solo nel titolo della pagina (in alto a sinistra): la scheda non lo ripete.
- * Dall'alto: immagine grande e miniature al centro, prezzo, informazioni, poi Aggiungi/Aggiunto e il cuoricino.
+ * §REQ:SCHD-PRDT-MQI-010, §REQ:SCHD-PRDT-MQI-040, §REQ:SCHD-PRDT-9HUQ3S, §REQ:SCHD-PRDT-8SKTU5, §REQ:SCHD-PRDT-5WKGS6, §REQ:SCHD-PRDT-47NAJ7
+ * Il nome è l'unico titolo (h1) della pagina. Su schermi larghi la galleria sta a sinistra e a destra
+ * vengono titolo, prezzo in evidenza, Aggiungi/Aggiunto con il cuoricino e infine le informazioni.
  */
 export function renderProductDetailMarkup(product, isFavorite = false, isAddedToCart = false, activeImageIndex = 0) {
   return `
-    <section class="product-detail" aria-labelledby="page-title">
-      <button class="back-button" type="button">Indietro</button>
+    <section class="product-detail" aria-labelledby="product-detail-title">
       ${renderProductGallery(product, activeImageIndex)}
+      <h1 id="product-detail-title" class="catalog-title product-detail-title">${product.name}</h1>
       <div class="product-detail-price-row">
         <p class="price">${formatCurrency(product.price)}</p>
-      </div>
-      <div class="product-detail-information" aria-label="Informazioni prodotto">
-        <p class="product-detail-information-row"><strong>Descrizione:</strong> ${product.description}</p>
-        <p class="product-detail-information-row"><strong>Materiali:</strong> ${PRODUCT_MATERIALS[product.id]}</p>
-        <p class="product-detail-information-row"><strong>Dimensioni:</strong> ${PRODUCT_DIMENSIONS[product.id]}</p>
-        ${PRODUCT_COLORS[product.id] ? `<p class="product-detail-information-row"><strong>Colore:</strong> ${PRODUCT_COLORS[product.id]}</p>` : ''}
-        <p class="product-detail-information-row"><strong>Provenienza:</strong> Made in Italy</p>
+        <a class="product-detail-return" href="/resi">${RETURN_FREE_NOTE}</a>
       </div>
       <div class="product-detail-actions">
         <button
@@ -111,6 +106,13 @@ export function renderProductDetailMarkup(product, isFavorite = false, isAddedTo
           ? '<svg class="add-button-check" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="m3 8 3.2 3.2L13 4.5"/></svg><span>Aggiunto</span>'
           : 'Aggiungi'}</button>
         ${renderFavoriteButtonMarkup(product, isFavorite)}
+      </div>
+      <div class="product-detail-information" aria-label="Informazioni prodotto">
+        <p class="product-detail-information-row"><strong>Descrizione:</strong> ${product.description}</p>
+        <p class="product-detail-information-row"><strong>Materiali:</strong> ${PRODUCT_MATERIALS[product.id]}</p>
+        <p class="product-detail-information-row"><strong>Dimensioni:</strong> ${PRODUCT_DIMENSIONS[product.id]}</p>
+        ${PRODUCT_COLORS[product.id] ? `<p class="product-detail-information-row"><strong>Colore:</strong> ${PRODUCT_COLORS[product.id]}</p>` : ''}
+        <p class="product-detail-information-row"><strong>Provenienza:</strong> Made in Italy</p>
       </div>
     </section>
   `;

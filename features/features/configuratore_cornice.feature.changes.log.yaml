@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: configuratore_cornice.feature
-  updatedAt: '2026-11-25T21:41:47.331Z'
+  updatedAt: '2026-11-27T19:46:55.445Z'
 changes:
   - changedAt: '2026-11-24T18:43:21.166Z'
     ref: feature:personalizzazione-della-cornice
@@ -244,6 +244,27 @@ changes:
   - changedAt: '2026-11-25T21:41:47.331Z'
     author: AI:anthropic/claude-sonnet-5-5
     ref: PRSN-CRNC-TMM-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:44:00.930Z'
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 5
+    before: '    And vedo il pulsante "Indietro"'
+    after: '    And vedo il pulsante "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:45:46.678Z'
+    ref: PRSN-CRNC-TMM-010
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il titolo "Crea la tua cornice" compare una sola volta'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:55.445Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-010
     constructType: Scenario
     offset: 0
     before: null

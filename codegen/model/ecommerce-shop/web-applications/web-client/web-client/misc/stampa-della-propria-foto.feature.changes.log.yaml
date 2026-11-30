@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: stampa-della-propria-foto.feature
-  updatedAt: '2026-11-25T12:17:36.632Z'
+  updatedAt: '2026-11-30T23:30:00.991Z'
 changes:
   - changedAt: '2026-11-23T17:22:28.235Z'
     ref: STMP-DLL-PRPR-FOTO-JUL-020
@@ -150,3 +150,17 @@ changes:
     before: '  @id(STMP-DLL-PRPR-FOTO-JUL-100) @functional @c4-component'
     after: '  @id(STMP-DLL-PRPR-FOTO-JUL-100) @functional @c4-component @wiki(entity-dc487e23-0a3f-05ad-a17e-92db88a7daab)'
     author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:24.611Z'
+    ref: STMP-DLL-PRPR-FOTO-JUL-020
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And la foto riempie l''apertura senza deformarsi e si estende leggermente sotto il bordo interno del passe-partout, senza lasciare fessure'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:30:00.991Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: STMP-DLL-PRPR-FOTO-JUL-020
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2

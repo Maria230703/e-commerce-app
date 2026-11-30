@@ -1,0 +1,16 @@
+type: abstract-component
+name: ReturnsNoticesModule
+title: returns-notices.js
+description: >-
+  Testi e collegamenti sui resi nelle altre pagine: "Reso gratuito entro 14
+  giorni" nelle schede, "Le cornici personalizzate non sono rendibili" in
+  configuratore e carrello, collegamento "Resi e recesso" nel pagamento e nella
+  conferma.
+id: d59c3fbf-220b-106a-59bb-d21713a85bef
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      3cefbedd-3090-8275-b84d-9096dd792b31:
+        x: 170.5
+        'y': -140

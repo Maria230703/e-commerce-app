@@ -106,3 +106,7 @@ test-output*/
 *.trx
 .caep/driver-transcripts/
 .claude/worktrees/
+
+# File sorgente delle immagini del configuratore (non committare): cartella indicata dal brief e posizione attuale
+assets-sorgente/
+codegen/model/asset-sorgente/

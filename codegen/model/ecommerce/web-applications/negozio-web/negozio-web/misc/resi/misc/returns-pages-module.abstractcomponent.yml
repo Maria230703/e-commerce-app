@@ -1,0 +1,14 @@
+type: abstract-component
+name: ReturnsPagesModule
+title: returns-ui.js
+description: >-
+  Markup dell'informativa "Resi e recesso" e dei quattro passi del modulo
+  "Richiedi un reso", con errori collegati ai campi e indicatore dei passi.
+id: 8a7e6acf-a87d-995a-8f4a-0d12d2b6bde9
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      3cefbedd-3090-8275-b84d-9096dd792b31:
+        x: 0
+        'y': 140

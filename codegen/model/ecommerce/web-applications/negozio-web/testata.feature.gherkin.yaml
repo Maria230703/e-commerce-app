@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: testata.feature
-  generatedAt: '2026-11-25T21:41:53.978Z'
+  generatedAt: '2026-11-30T22:52:50.582Z'
   copilotSessionId: ac5cf7b707f45e5fa76524ead403647d
 feature:
   id: 5752be1f-757d-4059-82f8-92c5761ca2ab
@@ -55,25 +55,25 @@ feature:
         - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
       metadata:
         createdAt: '2026-11-25T20:55:45.356Z'
-        updatedAt: '2026-11-25T20:55:45.356Z'
-        aiGeneratedAt: '2026-11-25T21:29:45.936Z'
-        aiStartedAt: '2026-11-25T20:56:02.462Z'
-        aiEndedAt: '2026-11-25T21:29:45.936Z'
+        updatedAt: '2026-11-27T19:41:56.706Z'
+        aiGeneratedAt: '2026-11-27T19:46:46.537Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:46.537Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono sulla pagina iniziale
+          text: sono su una pagina qualsiasi del sito
         - keyword: When
           text: scorro la pagina verso il basso
         - keyword: Then
-          text: la barra superiore scorre via
+          text: la barra superiore con il messaggio sullo sconto scorre via
         - keyword: And
           text: la testata della seconda riga resta fissa in alto
     - id: TSTT-4JJJG3
@@ -85,29 +85,33 @@ feature:
         - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
       metadata:
         createdAt: '2026-11-25T20:55:45.356Z'
-        updatedAt: '2026-11-25T20:55:45.356Z'
-        aiGeneratedAt: '2026-11-25T21:29:45.936Z'
-        aiStartedAt: '2026-11-25T20:56:02.462Z'
-        aiEndedAt: '2026-11-25T21:29:45.936Z'
+        updatedAt: '2026-11-27T19:41:57.948Z'
+        aiGeneratedAt: '2026-11-27T19:46:46.537Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:46.537Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono su una pagina del sito
+          text: sono su una pagina qualsiasi del sito
         - keyword: When
           text: guardo la testata
         - keyword: Then
           text: a sinistra vedo il logo "E" con la scritta "Shop"
         - keyword: And
           text: toccandolo vado alla home
+        - keyword: And
+          text: >-
+            logo, ricerca, preferiti e carrello hanno in ogni pagina la stessa disposizione, allineata ai margini del
+            contenuto sotto
     - id: TSTT-5BGBBG
-      title: La ricerca sta al centro e occupa tutto lo spazio libero
+      title: La ricerca sta al centro della testata, in ogni pagina, e porta al catalogo
       type: scenario
       tags:
         - functional
@@ -115,27 +119,33 @@ feature:
         - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
       metadata:
         createdAt: '2026-11-25T20:55:45.356Z'
-        updatedAt: '2026-11-25T20:55:45.356Z'
-        aiGeneratedAt: '2026-11-25T21:29:45.936Z'
-        aiStartedAt: '2026-11-25T20:56:02.462Z'
-        aiEndedAt: '2026-11-25T21:29:45.936Z'
+        updatedAt: '2026-11-27T19:41:55.746Z'
+        aiGeneratedAt: '2026-11-27T19:46:46.537Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:46.537Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono sulla pagina iniziale
+          text: >-
+            sono su una pagina qualsiasi del sito: Scopri, scheda articolo, personalizzazione, carrello, preferiti o
+            pagamento
         - keyword: When
           text: guardo la testata
         - keyword: Then
-          text: la barra di ricerca sta al centro
+          text: la barra di ricerca sta al centro e occupa tutto lo spazio libero tra il logo e i pulsanti a destra
         - keyword: And
-          text: occupa tutto lo spazio libero tra il logo e i pulsanti a destra
+          text: >-
+            dalle pagine interne, scrivendo una ricerca e premendo Invio, arrivo al catalogo con i risultati di quella
+            ricerca
+        - keyword: And
+          text: nella pagina iniziale i risultati si aggiornano mentre scrivo
     - id: TSTT-25XBT9
       title: Preferiti è un pulsante tondo con cuore e pallino del numero
       type: scenario
@@ -145,23 +155,23 @@ feature:
         - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
       metadata:
         createdAt: '2026-11-25T20:55:45.356Z'
-        updatedAt: '2026-11-25T20:55:45.356Z'
-        aiGeneratedAt: '2026-11-25T21:29:45.936Z'
-        aiStartedAt: '2026-11-25T20:56:02.462Z'
-        aiEndedAt: '2026-11-25T21:29:45.936Z'
+        updatedAt: '2026-11-27T19:41:59.034Z'
+        aiGeneratedAt: '2026-11-27T19:46:46.537Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:46.537Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono sulla pagina iniziale
+          text: sono su una pagina qualsiasi del sito
         - keyword: When
-          text: guardo la testata a destra
+          text: guardo la testata sul bordo destro
         - keyword: Then
           text: vedo "Preferiti" come pulsante tondo con l'icona di un cuore
         - keyword: And
@@ -175,23 +185,23 @@ feature:
         - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
       metadata:
         createdAt: '2026-11-25T20:55:45.356Z'
-        updatedAt: '2026-11-25T20:55:45.356Z'
-        aiGeneratedAt: '2026-11-25T21:29:45.936Z'
-        aiStartedAt: '2026-11-25T20:56:02.462Z'
-        aiEndedAt: '2026-11-25T21:29:45.936Z'
+        updatedAt: '2026-11-27T19:41:59.856Z'
+        aiGeneratedAt: '2026-11-27T19:46:46.537Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:46.537Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
-          text: sono sulla pagina iniziale
+          text: sono su una pagina qualsiasi del sito
         - keyword: When
-          text: guardo la testata a destra
+          text: guardo la testata sul bordo destro
         - keyword: Then
           text: vedo "Carrello" come pulsante a pillola con icona, testo e un pallino con il numero degli articoli
     - id: TSTT-8VJC9V
@@ -252,3 +262,108 @@ feature:
           text: guardo la barra superiore, la testata e la scena
         - keyword: Then
           text: ogni nuovo testo è nella lingua scelta
+    - id: TSTT-9WNNH7
+      title: Ogni pagina ha un solo pulsante di ritorno, sopra il titolo, con la destinazione nel testo
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
+      metadata:
+        createdAt: '2026-11-27T19:44:04.020Z'
+        updatedAt: '2026-11-27T19:44:04.020Z'
+        aiGeneratedAt: '2026-11-27T19:46:47.567Z'
+        aiStartedAt: '2026-11-27T19:44:19.785Z'
+        aiEndedAt: '2026-11-27T19:46:47.567Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: 'sono su una pagina interna: scheda articolo, personalizzazione, carrello, preferiti o pagamento'
+        - keyword: When
+          text: guardo la parte alta della pagina
+        - keyword: Then
+          text: >-
+            vedo un solo pulsante di ritorno, in stile secondario, sopra il titolo e nella stessa posizione in tutte le
+            pagine
+        - keyword: And
+          text: >-
+            il testo dice dove porta: "← Torna al catalogo" (scheda articolo, personalizzazione, carrello e preferiti),
+            "← Torna ai preferiti" (scheda aperta dai preferiti), "← Torna al carrello" (pagamento)
+        - keyword: And
+          text: nel pagamento non c'è un secondo pulsante di ritorno
+        - keyword: And
+          text: tornando al catalogo dalla scheda il filtro scelto resta selezionato
+    - id: TSTT-5KTDDD
+      title: Ogni pagina ha un solo titolo principale
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
+      metadata:
+        createdAt: '2026-11-27T19:45:46.756Z'
+        updatedAt: '2026-11-27T19:45:46.756Z'
+        aiGeneratedAt: '2026-11-27T19:46:47.567Z'
+        aiStartedAt: '2026-11-27T19:45:50.540Z'
+        aiEndedAt: '2026-11-27T19:46:47.567Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: 'sono su una pagina qualsiasi del sito: scheda articolo, personalizzazione, carrello, pagamento o preferiti'
+        - keyword: When
+          text: guardo il titolo della pagina
+        - keyword: Then
+          text: c'è un solo titolo principale
+        - keyword: And
+          text: lo stesso testo non è ripetuto in un secondo titolo dentro la pagina
+    - id: TSTT-4AK6BP
+      title: In fondo alla pagina iniziale c'è l'avviso sullo scopo del sito
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-b73eb991-9966-db35-cc3d-4d91af013e6e)
+      metadata:
+        createdAt: '2026-11-30T22:41:16.499Z'
+        updatedAt: '2026-11-30T22:52:50.590Z'
+        aiGeneratedAt: '2026-11-30T22:54:47.364Z'
+        aiStartedAt: '2026-11-30T22:52:51.192Z'
+        aiEndedAt: '2026-11-30T22:54:47.364Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 2
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla pagina iniziale
+        - keyword: When
+          text: scorro fino in fondo
+        - keyword: Then
+          text: >-
+            leggo, al termine della pagina: "Il sito è stato realizzato a scopo formativo e di creazione di un portfolio
+            personale. Ogni articolo è stato creato tramite generazione di immagini con Gemini. Nessun acquisto reale
+            può essere effettuato."
+        - keyword: And
+          text: il testo usa lo stesso font del resto del sito
+        - keyword: And
+          text: lo stesso testo, tradotto, compare in inglese e in spagnolo quando scelgo quelle lingue
+        - keyword: And
+          text: la frase non compare nelle altre pagine, dove il piè di pagina mostra solo il collegamento "Resi e recesso"

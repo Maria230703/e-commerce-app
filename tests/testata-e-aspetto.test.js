@@ -57,7 +57,7 @@ test('TSTT-5BGBBG: la ricerca sta al centro e occupa tutto lo spazio libero', ()
   assert.match(header, /<input id="search-input" type="search"[^>]*aria-label="Cerca prodotto"/);
   assert.match(rule('.site-header'), /display: flex/);
   assert.match(rule('.header-search'), /flex: 1/);
-  assert.match(appJs, /headerSearch\.hidden = value/, 'la ricerca si nasconde dove prima si nascondeva la barra degli strumenti');
+  assert.doesNotMatch(header, /id="header-search"[^>]*hidden/, 'la ricerca è visibile in ogni pagina');
 });
 
 /** §REQ:TSTT-25XBT9 */

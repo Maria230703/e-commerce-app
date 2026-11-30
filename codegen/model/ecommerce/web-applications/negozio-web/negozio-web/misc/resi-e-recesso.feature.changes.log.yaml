@@ -1,0 +1,600 @@
+version: 1
+document:
+  sourceFeature: resi-e-recesso.feature
+  updatedAt: '2026-11-30T23:20:12.871Z'
+changes:
+  - changedAt: '2026-11-30T22:54:46.456Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-4AZRKU
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T22:54:46.456Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-4N49KU
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T22:54:46.456Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-98NW3A
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T22:54:46.456Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-8BKJZ7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T22:54:46.456Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-8WN4V9
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-2EQ783) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: La pagina Richiedi un reso ha un solo titolo ed è raggiungibile da più punti'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono nel sito'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When cerco dove richiedere un reso'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then la pagina "Richiedi un reso" ha un solo titolo principale'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And la raggiungo dal piè di pagina, dall''informativa "Resi e recesso" e dalla conferma d''ordine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And dalla conferma d''ordine il numero d''ordine è già scritto e l''email va comunque inserita'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-8M69QQ) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Passo 1: trovare l''ordine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono al passo "Trova l''ordine"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When scrivo "Numero d''ordine" ed "Email" e cerco'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then i dati viaggiano nel corpo di una richiesta POST e mai nell''indirizzo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And l''email vale anche se scritta in maiuscolo o con spazi attorno'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And se non c''è corrispondenza leggo "Non troviamo un ordine con questi dati." senza sapere quale dei due è sbagliato'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And dopo la ricerca leggo "Ordine N° … · Stato: …" con lo stato aggiornato'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-72DMB3) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Passo 2: scegliere gli articoli e il motivo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given ho trovato il mio ordine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo le righe dell''ordine'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then ogni riga mostra la quantità acquistata e, se rendibile, una casella di selezione e la quantità da 1 alla residua'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And le righe non rendibili restano visibili e disattivate con il motivo "Cornice personalizzata: non rendibile" oppure "Già reso"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And devo scegliere un motivo tra "Non corrisponde a ciò che mi aspettavo", "Difettoso o danneggiato", "Ho cambiato idea" e "Altro"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And posso scrivere una nota facoltativa di massimo 300 caratteri'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-55KASH) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Passo 3: riepilogo e conferma del reso'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given ho scelto articoli, quantità e motivo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When guardo il riepilogo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then vedo articoli e quantità, il rimborso stimato con due decimali e la virgola, "Spedizione di reso: gratuita (etichetta simulata)" e l''avviso del prototipo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And toccando "Conferma reso" il pulsante diventa "Invio in corso…" e si disattiva finché il server risponde'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-847Q83) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Passo 4: conferma con il codice del reso'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given il server ha accettato il reso'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When vedo la conferma'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then leggo il codice del reso generato dal server nel formato RES-AAAAMMGG-NNN e lo stato "Richiesto"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And leggo le istruzioni simulate "Imballa gli articoli, applica l''etichetta e consegna il pacco"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And leggo "Nel prototipo non viene inviata nessuna email: conserva il codice"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And trovo il pulsante "Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-9V365F) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Gli errori sono collegati ai campi e annunciati'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given compilo il modulo in modo sbagliato'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When invio'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then leggo "Seleziona almeno un articolo.", "Scegli un motivo.", "Il termine di 14 giorni per il reso è scaduto." oppure "Questo ordine non risulta ancora pagato: non è possibile richiedere un reso."'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And ogni errore è collegato al suo campo con aria-describedby e annunciato con role="alert"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(RESI-E-RCSS-4JZN3W) @functional @c4-component'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: L''indicatore dei passi dice a che punto sono e il focus segue'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given sono nel modulo di reso'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When cambio passo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then l''indicatore mostra il passo corrente in grassetto con aria-current="step"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And il focus va al titolo del nuovo passo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T22:55:02.721Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-4AZRKU
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-4N49KU
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-98NW3A
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-8BKJZ7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-8WN4V9
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:06:06.465Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-30T23:20:12.583Z'
+    ref: RESI-E-RCSS-4AZRKU
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-4AZRKU) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-4AZRKU) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.604Z'
+    ref: RESI-E-RCSS-4N49KU
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-4N49KU) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-4N49KU) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.668Z'
+    ref: RESI-E-RCSS-98NW3A
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-98NW3A) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-98NW3A) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.694Z'
+    ref: RESI-E-RCSS-8BKJZ7
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-8BKJZ7) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-8BKJZ7) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.714Z'
+    ref: RESI-E-RCSS-8WN4V9
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-8WN4V9) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-8WN4V9) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.737Z'
+    ref: RESI-E-RCSS-2EQ783
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-2EQ783) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-2EQ783) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.758Z'
+    ref: RESI-E-RCSS-8M69QQ
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-8M69QQ) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-8M69QQ) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.779Z'
+    ref: RESI-E-RCSS-72DMB3
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-72DMB3) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-72DMB3) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.800Z'
+    ref: RESI-E-RCSS-55KASH
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-55KASH) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-55KASH) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.822Z'
+    ref: RESI-E-RCSS-847Q83
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-847Q83) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-847Q83) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.846Z'
+    ref: RESI-E-RCSS-9V365F
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-9V365F) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-9V365F) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-30T23:20:12.871Z'
+    ref: RESI-E-RCSS-4JZN3W
+    constructType: Scenario
+    offset: 0
+    before: '  @id(RESI-E-RCSS-4JZN3W) @functional @c4-component'
+    after: '  @id(RESI-E-RCSS-4JZN3W) @functional @c4-component @wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)'
+    author: Maria <mcmorgese@codearchitects.com>

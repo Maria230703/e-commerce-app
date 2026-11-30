@@ -34,6 +34,8 @@ Feature: Preferiti
     Then vedo 2 articoli
     And vedo "Vaso Duna" a 34 euro e "Cornice Atelier" a 29 euro
     And ogni articolo mostra la propria immagine accanto al nome
+    And ogni articolo ha il pulsante "Aggiungi", lo stesso delle card del catalogo, che diventa "Aggiunto" quando l'articolo è nel carrello
+    And aggiungendo da qui compare la conferma "Aggiunto al carrello" e resto nella pagina Preferiti
 
   @id(PRFR-BSO-050) @functional @c4-container @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
   Scenario: Aprire un articolo dai preferiti
@@ -44,7 +46,7 @@ Feature: Preferiti
   @id(PRFR-BSO-060) @functional @c4-container @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)
   Scenario: Tornare ai preferiti dalla scheda di un articolo
     Given ho aperto la scheda di "Vaso Duna" dalla pagina Preferiti
-    When torno indietro
+    When tocco "← Torna ai preferiti"
     Then torno alla pagina Preferiti
 
   @id(PRFR-BSO-070) @functional @c4-container @wiki(entity-7d40d91f-0bed-f5f3-4479-83b4d838c2ee)

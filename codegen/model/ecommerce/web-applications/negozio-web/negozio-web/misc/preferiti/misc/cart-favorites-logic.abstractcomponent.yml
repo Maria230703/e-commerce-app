@@ -1,0 +1,15 @@
+type: abstract-component
+name: CartFavoritesLogic
+title: cart-favorites-logic.js
+description: >-
+  Spostamento di una riga dal carrello ai preferiti con annullamento (quantità e
+  posizione precedenti), "Aggiungi tutti al carrello" dei preferiti e testo del
+  messaggio "N articoli aggiunti al carrello".
+id: 2a35dc3b-182d-1543-0be5-e4bca85526c2
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      7d40d91f-0bed-f5f3-4479-83b4d838c2ee:
+        x: -170.5
+        'y': 0

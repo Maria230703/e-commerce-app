@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: carrello.feature
-  generatedAt: '2026-11-25T21:27:28.622Z'
+  generatedAt: '2026-11-27T19:58:34.070Z'
   copilotSessionId: 1a7e30a006c29a489655e53f767471db
 feature:
   id: c34b6493-d9b9-4d8d-b687-6edf891dd136
@@ -84,15 +84,15 @@ feature:
         - wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
       metadata:
         createdAt: '2026-11-24T18:43:18.876Z'
-        updatedAt: '2026-11-24T18:43:18.876Z'
-        aiGeneratedAt: '2026-11-25T12:24:30.683Z'
-        aiStartedAt: '2026-11-25T12:24:18.954Z'
-        aiEndedAt: '2026-11-25T12:24:30.683Z'
+        updatedAt: '2026-11-27T19:43:58.672Z'
+        aiGeneratedAt: '2026-11-27T19:46:53.302Z'
+        aiStartedAt: '2026-11-27T19:44:16.876Z'
+        aiEndedAt: '2026-11-27T19:46:53.302Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
@@ -105,7 +105,7 @@ feature:
         - keyword: And
           text: posso vedere il riepilogo e il totale
         - keyword: And
-          text: vedo il pulsante "Indietro"
+          text: vedo il pulsante "← Torna al catalogo"
     - id: CRRL-RGH-E-QNTT-KWT-040
       title: Aggiungere un articolo dalla scheda
       type: scenario
@@ -474,15 +474,15 @@ feature:
         - wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
       metadata:
         createdAt: '2026-11-24T18:43:18.876Z'
-        updatedAt: '2026-11-25T21:27:28.629Z'
-        aiGeneratedAt: '2026-11-25T21:29:53.470Z'
-        aiStartedAt: '2026-11-25T21:27:38.875Z'
-        aiEndedAt: '2026-11-25T21:29:53.470Z'
+        updatedAt: '2026-11-27T19:58:34.085Z'
+        aiGeneratedAt: '2026-11-27T19:59:59.565Z'
+        aiStartedAt: '2026-11-27T19:58:42.636Z'
+        aiEndedAt: '2026-11-27T19:59:59.565Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 3
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
       steps:
@@ -492,6 +492,14 @@ feature:
           text: tocco "Aggiungi" su "Lampada Lume"
         - keyword: Then
           text: il pulsante di "Lampada Lume" diventa panna e mostra "Aggiunto"
+        - keyword: And
+          text: >-
+            per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi
+            carrello"
+        - keyword: And
+          text: il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo
+        - keyword: And
+          text: la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione
         - keyword: And
           text: il pulsante resta nella stessa posizione
         - keyword: And
@@ -552,3 +560,35 @@ feature:
           text: tolgo "Lampada Lume" dal carrello
         - keyword: Then
           text: il pulsante di "Lampada Lume" torna "Aggiungi"
+    - id: CRRL-7NPEW3
+      title: Il pulsante della cornice dice "Aggiungi al carrello" e poi "Aggiunto al carrello"
+      type: scenario
+      tags:
+        - functional
+        - c4-container
+        - wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)
+      metadata:
+        createdAt: '2026-11-27T19:24:23.247Z'
+        updatedAt: '2026-11-27T19:24:23.247Z'
+        aiGeneratedAt: '2026-11-27T19:25:23.777Z'
+        aiStartedAt: '2026-11-27T19:24:27.836Z'
+        aiEndedAt: '2026-11-27T19:25:23.777Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sto configurando una cornice nella pagina "Crea la tua cornice"
+        - keyword: When
+          text: guardo il pulsante sotto l'anteprima
+        - keyword: Then
+          text: il pulsante mostra "Aggiungi al carrello"
+        - keyword: And
+          text: dopo averlo toccato mostra "Aggiunto al carrello"
+        - keyword: And
+          text: il testo per intero si legge dentro il pulsante, anche tradotto in inglese e spagnolo

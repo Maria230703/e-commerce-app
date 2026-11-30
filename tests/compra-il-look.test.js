@@ -58,7 +58,7 @@ test('ogni punto della scena apre la scheda con nome e prezzo corretti', () => {
     assert.doesNotMatch(detail, /<h2/, 'il nome sta nel titolo della pagina, non ripetuto nella scheda');
     assert.ok(detail.includes(formatCurrency(price)));
   }
-  assert.match(appJs, /\.look-hotspot[\s\S]{0,200}openProduct\(Number\(button\.dataset\.productId\)\)/);
+  assert.match(appJs, /initLookScene\(\{ container: lookSceneContainer, onOpenProduct: openProduct \}\)/, 'il nome del punto apre la scheda tramite openProduct');
 });
 
 /** §REQ:CMPR-IL-LOOK-JMT-040 — tornando indietro dalla scheda si rivede Scopri con la scena */

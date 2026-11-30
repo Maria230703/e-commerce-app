@@ -1,0 +1,411 @@
+version: 1
+document:
+  sourceFeature: resi-e-recesso.feature
+  generatedAt: '2026-11-30T23:20:12.866Z'
+  copilotSessionId: b7422945775ff39ad940829ffb58e0c9
+feature:
+  id: 4139d6cc-d788-42e9-b9bf-d12b2eec75bf
+  createdAt: '2026-11-30T22:52:27.782Z'
+  updatedAt: '2026-11-30T22:52:27.785Z'
+  title: Resi e recesso (simulati)
+  description:
+    - As a cliente del negozio
+    - I want sapere come si rende un articolo e richiedere il reso entro 14 giorni
+    - So that comprare con serenità, sapendo che il reso è chiaro e gratuito, in un prototipo senza resi reali
+  tags:
+    - c4-id:3cefbedd-3090-8275-b84d-9096dd792b31
+  scenarios:
+    - id: RESI-E-RCSS-4AZRKU
+      title: La pagina Resi e recesso spiega le regole
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:52:27.782Z'
+        updatedAt: '2026-11-30T22:52:27.782Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nella pagina "Resi e recesso"
+        - keyword: When
+          text: la leggo
+        - keyword: Then
+          text: >-
+            trovo il termine di 14 giorni dalla data dell'ordine confermato, con la nota che nel prototipo la consegna è
+            simulata mentre la legge conta dalla consegna
+        - keyword: And
+          text: trovo come richiedere il reso, con il pulsante "Richiedi un reso"
+        - keyword: And
+          text: >-
+            trovo che le cornici personalizzate non si rendono, con il motivo "Le cornici personalizzate non possono
+            essere rese perché realizzate su misura (art. 59 del Codice del consumo)."
+        - keyword: And
+          text: trovo che le spese di restituzione sono a carico del negozio, con etichetta di reso gratuita simulata
+        - keyword: And
+          text: trovo che il rimborso arriva entro 14 giorni dalla comunicazione, in modo simulato
+        - keyword: And
+          text: 'vedo l''avviso "Prototipo di tirocinio: nessun reso reale"'
+    - id: RESI-E-RCSS-4N49KU
+      title: Il collegamento Resi e recesso sta in fondo a tutte le pagine
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:52:27.782Z'
+        updatedAt: '2026-11-30T22:52:27.782Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono su una pagina qualsiasi del sito
+        - keyword: When
+          text: scorro in fondo
+        - keyword: Then
+          text: vedo il collegamento "Resi e recesso" nel piè di pagina, nello stile del sito
+        - keyword: And
+          text: l'avviso sullo scopo formativo resta solo nella pagina iniziale
+    - id: RESI-E-RCSS-98NW3A
+      title: Il collegamento sta anche nel pagamento e nella conferma d'ordine
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:52:27.782Z'
+        updatedAt: '2026-11-30T22:52:27.782Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nella pagina del pagamento
+        - keyword: When
+          text: guardo sopra il pulsante "Conferma ordine"
+        - keyword: Then
+          text: vedo il collegamento "Resi e recesso"
+        - keyword: And
+          text: lo stesso collegamento compare nella conferma d'ordine, insieme a "Richiedi un reso"
+    - id: RESI-E-RCSS-8BKJZ7
+      title: Le schede degli articoli annunciano il reso gratuito
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:52:27.782Z'
+        updatedAt: '2026-11-30T22:52:27.782Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono sulla scheda di un articolo del catalogo
+        - keyword: When
+          text: guardo sotto il prezzo
+        - keyword: Then
+          text: leggo "Reso gratuito entro 14 giorni" con il collegamento alla pagina "Resi e recesso"
+    - id: RESI-E-RCSS-8WN4V9
+      title: Le cornici personalizzate sono segnalate come non rendibili
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:52:27.782Z'
+        updatedAt: '2026-11-30T22:52:27.782Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nel configuratore della cornice o ho una cornice personalizzata nel carrello
+        - keyword: When
+          text: guardo la pagina
+        - keyword: Then
+          text: leggo "Le cornici personalizzate non sono rendibili"
+    - id: RESI-E-RCSS-2EQ783
+      title: La pagina Richiedi un reso ha un solo titolo ed è raggiungibile da più punti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nel sito
+        - keyword: When
+          text: cerco dove richiedere un reso
+        - keyword: Then
+          text: la pagina "Richiedi un reso" ha un solo titolo principale
+        - keyword: And
+          text: la raggiungo dal piè di pagina, dall'informativa "Resi e recesso" e dalla conferma d'ordine
+        - keyword: And
+          text: dalla conferma d'ordine il numero d'ordine è già scritto e l'email va comunque inserita
+    - id: RESI-E-RCSS-8M69QQ
+      title: 'Passo 1: trovare l''ordine'
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono al passo "Trova l'ordine"
+        - keyword: When
+          text: scrivo "Numero d'ordine" ed "Email" e cerco
+        - keyword: Then
+          text: i dati viaggiano nel corpo di una richiesta POST e mai nell'indirizzo
+        - keyword: And
+          text: l'email vale anche se scritta in maiuscolo o con spazi attorno
+        - keyword: And
+          text: >-
+            se non c'è corrispondenza leggo "Non troviamo un ordine con questi dati." senza sapere quale dei due è
+            sbagliato
+        - keyword: And
+          text: 'dopo la ricerca leggo "Ordine N° … · Stato: …" con lo stato aggiornato'
+    - id: RESI-E-RCSS-72DMB3
+      title: 'Passo 2: scegliere gli articoli e il motivo'
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: ho trovato il mio ordine
+        - keyword: When
+          text: guardo le righe dell'ordine
+        - keyword: Then
+          text: >-
+            ogni riga mostra la quantità acquistata e, se rendibile, una casella di selezione e la quantità da 1 alla
+            residua
+        - keyword: And
+          text: >-
+            le righe non rendibili restano visibili e disattivate con il motivo "Cornice personalizzata: non rendibile"
+            oppure "Già reso"
+        - keyword: And
+          text: >-
+            devo scegliere un motivo tra "Non corrisponde a ciò che mi aspettavo", "Difettoso o danneggiato", "Ho
+            cambiato idea" e "Altro"
+        - keyword: And
+          text: posso scrivere una nota facoltativa di massimo 300 caratteri
+    - id: RESI-E-RCSS-55KASH
+      title: 'Passo 3: riepilogo e conferma del reso'
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: ho scelto articoli, quantità e motivo
+        - keyword: When
+          text: guardo il riepilogo
+        - keyword: Then
+          text: >-
+            vedo articoli e quantità, il rimborso stimato con due decimali e la virgola, "Spedizione di reso: gratuita
+            (etichetta simulata)" e l'avviso del prototipo
+        - keyword: And
+          text: toccando "Conferma reso" il pulsante diventa "Invio in corso…" e si disattiva finché il server risponde
+    - id: RESI-E-RCSS-847Q83
+      title: 'Passo 4: conferma con il codice del reso'
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: il server ha accettato il reso
+        - keyword: When
+          text: vedo la conferma
+        - keyword: Then
+          text: leggo il codice del reso generato dal server nel formato RES-AAAAMMGG-NNN e lo stato "Richiesto"
+        - keyword: And
+          text: leggo le istruzioni simulate "Imballa gli articoli, applica l'etichetta e consegna il pacco"
+        - keyword: And
+          text: 'leggo "Nel prototipo non viene inviata nessuna email: conserva il codice"'
+        - keyword: And
+          text: trovo il pulsante "Torna al catalogo"
+    - id: RESI-E-RCSS-9V365F
+      title: Gli errori sono collegati ai campi e annunciati
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: compilo il modulo in modo sbagliato
+        - keyword: When
+          text: invio
+        - keyword: Then
+          text: >-
+            leggo "Seleziona almeno un articolo.", "Scegli un motivo.", "Il termine di 14 giorni per il reso è scaduto."
+            oppure "Questo ordine non risulta ancora pagato: non è possibile richiedere un reso."
+        - keyword: And
+          text: ogni errore è collegato al suo campo con aria-describedby e annunciato con role="alert"
+    - id: RESI-E-RCSS-4JZN3W
+      title: L'indicatore dei passi dice a che punto sono e il focus segue
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - wiki(entity-3cefbedd-3090-8275-b84d-9096dd792b31)
+      metadata:
+        createdAt: '2026-11-30T22:55:02.656Z'
+        updatedAt: '2026-11-30T22:55:02.656Z'
+        aiGeneratedAt: '2026-11-30T23:06:06.465Z'
+        aiStartedAt: '2026-11-30T22:59:40.916Z'
+        aiEndedAt: '2026-11-30T23:06:06.465Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
+      steps:
+        - keyword: Given
+          text: sono nel modulo di reso
+        - keyword: When
+          text: cambio passo
+        - keyword: Then
+          text: l'indicatore mostra il passo corrente in grassetto con aria-current="step"
+        - keyword: And
+          text: il focus va al titolo del nuovo passo

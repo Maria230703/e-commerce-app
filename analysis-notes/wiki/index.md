@@ -6,6 +6,7 @@ Every page of the wiki, by kind. Generated from the pages: do not edit.
 
 - [Carrello](pages/entity-32be3296-6b21-5964-8815-ef0bf817c0ab.md) — The C4 component Carrello.
 - [GalleriaImmagini](pages/entity-37f816a0-7bf6-7916-6560-d364f7a06cd1.md) — The C4 component GalleriaImmagini.
+- [Resi](pages/entity-3cefbedd-3090-8275-b84d-9096dd792b31.md) — The C4 component Resi.
 - [ServerHttp](pages/entity-470b505d-e72a-5b64-3653-cb650af96d41.md) — The C4 component ServerHttp.
 - [Tema](pages/entity-4aacdf16-f4ed-6ac7-42f7-d78fb318ffdb.md) — The C4 component Tema.
 - [Ordini](pages/entity-50faddec-e1ab-6f69-4ca9-df027e199ed9.md) — The C4 component Ordini.

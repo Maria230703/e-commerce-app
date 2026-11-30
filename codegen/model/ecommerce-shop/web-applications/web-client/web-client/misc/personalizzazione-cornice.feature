@@ -7,10 +7,11 @@ Feature: Personalizzazione della cornice
 
   @id(PRSN-CRNC-TMM-010) @functional @c4-component @wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
   Scenario: Aprire il configuratore dalla pagina Scopri
-    Given che sono sulla pagina Scopri
+    Given sono sulla pagina Scopri
     When tocco "Crea la tua cornice"
     Then vedo la pagina "Crea la tua cornice" con l'anteprima
-    And vedo il pulsante "Indietro"
+    And il titolo "Crea la tua cornice" compare una sola volta
+    And vedo il pulsante "← Torna al catalogo"
 
   @id(PRSN-CRNC-TMM-020) @functional @c4-component @wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
   Scenario: Il collegamento alla cornice appare una volta sotto Scopri
@@ -46,7 +47,11 @@ Feature: Personalizzazione della cornice
     Given che sto configurando una cornice 13x18 con passe-partout "Bianco"
     When scelgo il profilo "<profilo>"
     Then il prezzo è <prezzo> euro
-    And l'anteprima mostra la cornice con profilo "<profilo>"
+    And l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo
+    And l'immagine si adatta a ogni misura con angoli intatti e lati allungati, con lo spessore calcolato sul lato corto dell'anteprima
+    And se l'immagine non si carica l'anteprima torna al disegno precedente, senza icone di immagine rotta
+    And l'anteprima ha ruolo immagine e un'etichetta che descrive profilo, passe-partout, misura e presenza della foto, aggiornata a ogni scelta
+    And sotto l'anteprima si legge "Anteprima illustrativa: colori e materiali reali possono variare."
     Examples:
     | profilo | prezzo |
     | Classico | 30,90 |
@@ -57,7 +62,8 @@ Feature: Personalizzazione della cornice
     Given che sto configurando una cornice 13x18 con profilo "Classico"
     When scelgo il passe-partout "<passepartout>"
     Then il prezzo è <prezzo> euro
-    And l'anteprima mostra il passe-partout "<passepartout>"
+    And l'anteprima mostra il passe-partout "<passepartout>" con l'immagine reale, sotto la cornice e sopra la foto
+    And con "Nessuno" non c'è il livello del passe-partout e la foto riempie direttamente l'apertura della cornice
     Examples:
     | passepartout | prezzo |
     | Nessuno | 25,00 |

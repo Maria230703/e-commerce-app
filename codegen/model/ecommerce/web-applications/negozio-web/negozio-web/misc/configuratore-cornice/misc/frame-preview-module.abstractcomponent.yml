@@ -1,0 +1,16 @@
+type: abstract-component
+name: FramePreviewModule
+title: frame-preview.js
+description: >-
+  renderFramePreviewMarkup: impila foto, passe-partout e cornice con
+  border-image a nove settori, spessore calcolato sul lato corto, etichetta
+  role=img della scelta attuale, ripiego sul disegno CSS se un'immagine non si
+  carica.
+id: 887e075f-e107-3286-acbd-0c6b59aaa67a
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b:
+        x: 341
+        'y': 140

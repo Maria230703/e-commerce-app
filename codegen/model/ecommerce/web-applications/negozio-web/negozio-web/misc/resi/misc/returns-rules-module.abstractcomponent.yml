@@ -1,0 +1,17 @@
+type: abstract-component
+name: ReturnsRulesModule
+title: returns-logic.js
+description: >-
+  Regole dei resi condivise da browser e server: termine di 14 giorni (data
+  corrente passata come parametro), righe rendibili e non rendibili, quantità
+  residua, rimborso stimato in centesimi (sconto coupon proporzionale,
+  spedizione solo se tutto è reso), stato dell'ordine, codice RES-AAAAMMGG-NNN,
+  confronto dell'email.
+id: 1a709e3e-2169-472e-ae03-3f3e1b202917
+annotations:
+  - namespace: c4modeler
+    name: position
+    value:
+      3cefbedd-3090-8275-b84d-9096dd792b31:
+        x: -170.5
+        'y': -140

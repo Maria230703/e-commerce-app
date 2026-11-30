@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: carrello.feature
-  updatedAt: '2026-11-25T21:29:53.470Z'
+  updatedAt: '2026-11-27T19:59:59.565Z'
 changes:
   - changedAt: '2026-11-24T18:43:18.894Z'
     ref: feature:carrello
@@ -346,3 +346,59 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:25:23.777Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CRRL-7NPEW3
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-11-27T19:42:13.434Z'
+    ref: CRRL-7NPEW3
+    constructType: Scenario
+    offset: 0
+    before: '  @id(CRRL-7NPEW3) @functional @c4-container'
+    after: '  @id(CRRL-7NPEW3) @functional @c4-container @wiki(entity-32be3296-6b21-5964-8815-ef0bf817c0ab)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:43:58.718Z'
+    ref: CRRL-RGH-E-QNTT-KWT-030
+    constructType: Scenario
+    offset: 6
+    before: '    And vedo il pulsante "Indietro"'
+    after: '    And vedo il pulsante "← Torna al catalogo"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:46:53.302Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CRRL-RGH-E-QNTT-KWT-030
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-11-27T19:58:34.110Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And per 3 secondi compare vicino al carrello il messaggio "Aggiunto al carrello" con il collegamento "Vedi carrello"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:58:34.110Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And il messaggio è annunciato a chi usa uno screen reader e non copre nessun altro controllo'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:58:34.110Z'
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And la stessa conferma compare aggiungendo dalla scheda, dai preferiti o dalla personalizzazione'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-11-27T19:59:59.565Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: CRRL-RGH-E-QNTT-KWT-100
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3
