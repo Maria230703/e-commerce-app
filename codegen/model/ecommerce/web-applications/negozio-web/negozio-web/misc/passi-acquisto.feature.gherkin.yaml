@@ -25,17 +25,17 @@ feature:
       metadata:
         createdAt: '2026-11-27T20:00:27.601Z'
         updatedAt: '2026-11-27T20:00:27.601Z'
-        aiGeneratedAt: null
-        aiStartedAt: '2026-11-27T20:00:31.392Z'
-        aiEndedAt: '2026-11-30T22:40:44.626Z'
+        aiGeneratedAt: '2026-12-01T11:05:33.130Z'
+        aiStartedAt: '2026-12-01T11:05:16.765Z'
+        aiEndedAt: '2026-12-01T11:05:33.130Z'
         aiEnabled: true
-        errorMessage: >-
-          <infrastructure>: the AI cycle was interrupted — it stayed open for more than 6h awake (machine sleep
-          excluded) with no producer reporting it. Nothing was verified; the requirement is waiting to be run again.
+        errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 1
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
       steps:
         - keyword: Given
           text: sono sulla pagina del carrello, del pagamento o dopo la conferma dell'ordine
@@ -57,17 +57,17 @@ feature:
       metadata:
         createdAt: '2026-11-27T20:00:27.601Z'
         updatedAt: '2026-11-27T20:00:27.601Z'
-        aiGeneratedAt: null
-        aiStartedAt: '2026-11-27T20:00:31.392Z'
-        aiEndedAt: '2026-11-30T22:40:44.634Z'
+        aiGeneratedAt: '2026-12-01T11:05:34.300Z'
+        aiStartedAt: '2026-12-01T11:05:17.465Z'
+        aiEndedAt: '2026-12-01T11:05:34.300Z'
         aiEnabled: true
-        errorMessage: >-
-          <infrastructure>: the AI cycle was interrupted — it stayed open for more than 6h awake (machine sleep
-          excluded) with no producer reporting it. Nothing was verified; the requirement is waiting to be run again.
+        errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 1
-        aiRevisionCount: 1
+        aiRevisionCount: 2
         author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
       steps:
         - keyword: Given
           text: sono nella pagina del pagamento

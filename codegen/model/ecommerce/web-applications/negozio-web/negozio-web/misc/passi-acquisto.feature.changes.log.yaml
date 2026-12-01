@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: passi-acquisto.feature
-  updatedAt: '2026-11-27T20:00:33.288Z'
+  updatedAt: '2026-12-01T11:05:34.300Z'
 changes:
   - changedAt: '2026-11-27T20:00:33.266Z'
     ref: PSS-ACQS-985JD4
@@ -17,3 +17,17 @@ changes:
     before: '  @id(PSS-ACQS-9GX4Y7) @functional @c4-component'
     after: '  @id(PSS-ACQS-9GX4Y7) @functional @c4-component @wiki(entity-bd43ab9c-56da-6742-9ed3-b1f2db1b2019)'
     author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T11:05:33.130Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PSS-ACQS-985JD4
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-12-01T11:05:34.300Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PSS-ACQS-9GX4Y7
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2

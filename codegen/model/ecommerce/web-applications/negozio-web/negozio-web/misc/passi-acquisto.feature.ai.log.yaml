@@ -1,0 +1,62 @@
+runs:
+  - claimId: '2026-12-01T11:05:01.248Z'
+    origine: req-loop
+    host: Mac
+    pid: 1527
+    esito: ok
+    dettaglio: >-
+      Re-verification by suite, not re-observed (no RED possible: code and cited tests already existed). web-client
+      build exit 0; node --test tests/ full: 282 pass, 0 fail. Both requirements closed green; verified: full.
+    documento: misc/passi-acquisto
+    tentativo: 2
+    requisiti:
+      - PSS-ACQS-985JD4
+      - PSS-ACQS-9GX4Y7
+    tokenIn: 935684
+    tokenOut: 833
+    tokenGrado: estimated
+    tracciaSessione: 20261201T110501Z-claude-code-a1ef0eb4
+    conversazione: conv-mx4lbio6-an8b
+    traccia: passi-acquisto.feature.ai.trace.jsonl
+    piano:
+      - passo: preflight
+      - passo: intake
+      - passo: context
+        opzionale: true
+      - passo: open-stamp
+      - passo: implement
+      - passo: verify
+      - passo: repair
+        opzionale: true
+      - passo: close-stamp
+      - passo: blocked
+        opzionale: true
+    passi:
+      - passo: launch
+        at: '2026-12-01T11:05:01.248Z'
+        esito: avviato
+      - passo: launch
+        at: '2026-12-01T11:05:05.403Z'
+        esito: ok
+        dettaglio: >-
+          handed to the AI Assistant on claude-cli:sonnet (tier ladder skipped) — waiting for the driver — driver
+          observed at work
+        tokenIn: 75469
+        tokenOut: 109
+        tokenGrado: estimated
+        chiamateNonPrezzate: 1
+        durataSec: 4
+      - passo: driver
+        at: '2026-12-01T11:05:05.403Z'
+        esito: avviato
+      - passo: driver
+        at: '2026-12-01T11:05:13.280Z'
+        esito: ok
+        dettaglio: working — the driver has not declared its stages — driver connected
+        eventi: 20
+        tokenIn: 176021
+        tokenOut: 153
+        tokenGrado: estimated
+        costoListinoUsd: 0.0349997
+        chiamateNonPrezzate: 1
+        durataSec: 8
