@@ -3,8 +3,10 @@
 import { FRAME_OPTIONS } from './frame-logic.js';
 import { FRAME_ASSETS } from './frame-assets.js';
 
-// Di quanto il passe-partout entra sotto la cornice e la foto sotto il passe-partout (in cqmin: 1% del lato corto)
-const FRAME_OVERLAP = 0.8;
+// §REQ:PRSN-CRNC-TMM-060 — il passe-partout è più grande dell'apertura della cornice di almeno questo margine (in cqmin: 1% del
+// lato corto dell'anteprima) su ogni lato; l'eccedenza resta nascosta sotto la cornice, che sta sempre sopra
+export const MAT_MARGIN = 4;
+// Di quanto la foto entra sotto il bordo interno del passe-partout (in cqmin)
 const PHOTO_OVERLAP = 0.8;
 
 const round = (value) => Math.round(value * 1000) / 1000;
@@ -24,11 +26,6 @@ function widthsOnShortSide(asset) {
 
 /** Distanza dell'apertura dal bordo dell'anteprima, per lato (alto, destra, basso, sinistra). */
 function frameInset(asset) {
-  if (asset.fit === 'whole') {
-    const [top, right, bottom, left] = asset.opening;
-    return [`${round((top / asset.height) * 100)}cqh`, `${round((right / asset.width) * 100)}cqw`,
-      `${round((bottom / asset.height) * 100)}cqh`, `${round((left / asset.width) * 100)}cqw`];
-  }
   return widthsOnShortSide(asset);
 }
 
@@ -36,26 +33,32 @@ function frameInset(asset) {
 export function getFramePreviewLayout(selection) {
   const frameAsset = FRAME_ASSETS.profile[selection.profile];
   const matAsset = FRAME_ASSETS.mat[selection.mat] ?? null;
-  const frame = { asset: frameAsset, inset: frameInset(frameAsset) };
-  if (frameAsset.fit === 'nine-slice') {
-    frame.widths = widthsOnShortSide(frameAsset);
-  }
+  const frame = { asset: frameAsset, inset: frameInset(frameAsset), widths: widthsOnShortSide(frameAsset) };
 
   if (!matAsset) {
     return {
       frame,
       mat: null,
-      photoInset: frame.inset.map((inset) => `calc(${inset} - ${PHOTO_OVERLAP}cqmin)`)
+      photoInset: frame.inset.map((inset) => `calc(${inset} - ${MAT_MARGIN}cqmin)`)
     };
   }
 
+  // `widths`: quanto si vede del passe-partout dall'apertura alla finestra; `layerWidths`: quanto ne disegna il livello, che
+  // parte MAT_MARGIN più fuori dell'apertura
   const widths = widthsOnShortSide(matAsset);
   return {
     frame,
-    mat: { asset: matAsset, widths, inset: frame.inset.map((inset) => `calc(${inset} - ${FRAME_OVERLAP}cqmin)`) },
-    photoInset: frame.inset.map((inset, index) => `calc(${inset} + ${widths[index]} - ${round(FRAME_OVERLAP + PHOTO_OVERLAP)}cqmin)`)
+    mat: {
+      asset: matAsset,
+      widths,
+      layerWidths: widths.map((width) => `calc(${width} + ${MAT_MARGIN}cqmin)`),
+      inset: frame.inset.map((inset) => `calc(${inset} - ${MAT_MARGIN}cqmin)`)
+    },
+    photoInset: frame.inset.map((inset, index) => `calc(${inset} + ${widths[index]} - ${PHOTO_OVERLAP}cqmin)`)
   };
 }
+
+// ---- Markup --------------------------------------------------------------------------------------------------------------
 
 const FALLBACK = `onerror="this.closest('.frame-preview').dataset.preview = 'drawing'"`;
 
@@ -67,11 +70,7 @@ function renderNineSliceLayer(kind, asset, widths, inset) {
 }
 
 function renderFrameLayer(layout) {
-  const { asset, widths } = layout.frame;
-  if (asset.fit === 'whole') {
-    return `<img class="frame-layer frame-layer-frame" data-fit="whole" src="${asset.src}" width="${asset.width}" height="${asset.height}" alt="" loading="lazy" decoding="async" ${FALLBACK}>`;
-  }
-  return renderNineSliceLayer('frame', asset, widths);
+  return renderNineSliceLayer('frame', layout.frame.asset, layout.frame.widths);
 }
 
 /** §REQ:PRSN-CRNC-TMM-050, §REQ:PRSN-CRNC-TMM-060 — etichetta dell'anteprima: profilo, passe-partout, misura, con o senza foto */
@@ -91,13 +90,12 @@ export function renderFramePreviewMarkup(selection, photo = null) {
   const photoMarkup = photo
     ? `<div class="frame-photo"><img src="${escapeHtml(photo.url)}" alt="La tua foto nella cornice"></div>`
     : '<div class="frame-photo"><span>La tua foto</span></div>';
-  // il disegno di prima: ripiego se un'immagine non si carica
+  // foto e passe-partout nello stesso riquadro ; il disegno di prima resta
+  // come ripiego se un'immagine non si carica
+  const matLayer = layout.mat ? `\n        ${renderNineSliceLayer('mat', layout.mat.asset, layout.mat.layerWidths, layout.mat.inset)}` : '';
   const drawing = mat.color
-    ? `<div class="frame-mat" style="--mat-color: ${mat.color}">${photoMarkup}</div>`
+    ? `<div class="frame-mat" style="--mat-color: ${mat.color}">${photoMarkup}${matLayer}</div>`
     : photoMarkup;
-  const matLayer = layout.mat
-    ? `${renderNineSliceLayer('mat', layout.mat.asset, layout.mat.widths, layout.mat.inset)}\n        `
-    : '';
   const variables = [
     '--frame-color: #6B4A32',
     `--frame-border-width: ${profile.borderWidth}px`,
@@ -112,6 +110,6 @@ export function renderFramePreviewMarkup(selection, photo = null) {
             data-preview="images"
             style="${variables}"
           >${drawing}<div class="frame-layers" aria-hidden="true">
-        ${matLayer}${renderFrameLayer(layout)}
+        ${renderFrameLayer(layout)}
       </div></div>`;
 }

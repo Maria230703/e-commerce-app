@@ -2,10 +2,11 @@ type: abstract-component
 name: FramePreviewModule
 title: frame-preview.js
 description: >-
-  renderFramePreviewMarkup: impila foto, passe-partout e cornice con
-  border-image a nove settori, spessore calcolato sul lato corto, etichetta
-  role=img della scelta attuale, ripiego sul disegno CSS se un'immagine non si
-  carica.
+  renderFramePreviewMarkup: impila foto, passe-partout e cornice (sempre in
+  alto) con border-image a nove settori per ogni profilo, spessore calcolato sul
+  lato corto, etichetta role=img della scelta attuale, ripiego sul disegno CSS
+  se un'immagine non si carica. Il passe-partout è più grande dell'apertura di
+  MAT_MARGIN (4% del lato corto) per lato, nascosto sotto la cornice.
 id: 887e075f-e107-3286-acbd-0c6b59aaa67a
 annotations:
   - namespace: c4modeler

@@ -3,11 +3,11 @@
 //
 // width, height : dimensioni in pixel del file
 // slice         : spessori (alto, destra, basso, sinistra) in pixel, misurati sul file: i quattro valori di border-image-slice
-// opening       : distanza (alto, destra, basso, sinistra) in pixel dell'apertura più stretta: il passe-partout e la foto
-//                 arrivano fin qui e passano sotto il bordo interno, così non restano fessure
+// opening       : riquadro che contiene tutta l'apertura, ricavato una volta dal canale alpha del file: distanza (alto, destra,
+//                 basso, sinistra) in pixel del punto più esterno di ogni lato, anche se l'apertura è obliqua. Il passe-partout lo
+//                 copre più un margine (MAT_MARGIN in frame-preview.js) e la foto arriva fin qui: l'eccedenza resta sotto la cornice
 // share         : spessore medio del bordo come frazione del lato corto dell'anteprima (per fit "nine-slice")
-// fit           : "nine-slice" = border-image a nove settori; "whole" = immagine intera scalata (forma angolare che i nove
-//                 settori rovinerebbero)
+// fit           : "nine-slice" = border-image a nove settori (angoli intatti, lati allungati)
 export const FRAME_ASSETS_PATH = '/images/configuratore/';
 
 export const MAX_FRAME_ASSET_BYTES = 200 * 1024;
@@ -24,11 +24,11 @@ export const FRAME_ASSETS = {
     },
     contemporaneo: {
       src: `${FRAME_ASSETS_PATH}profilo-contemporaneo.webp`,
-      width: 680, height: 1000,
-      slice: [83, 99, 99, 86],
-      opening: [81, 98, 84, 86],
-      share: 0.07,
-      fit: 'whole'
+      width: 642, height: 1000,
+      slice: [44, 45, 44, 45],
+      opening: [44, 45, 44, 44],
+      share: 0.05,
+      fit: 'nine-slice'
     }
   },
   mat: {

@@ -47,8 +47,9 @@ Feature: Personalizzazione della cornice
     Given che sto configurando una cornice 13x18 con passe-partout "Bianco"
     When scelgo il profilo "<profilo>"
     Then il prezzo è <prezzo> euro
-    And l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo
+    And l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo: "Classico" in legno scuro modanato, "Contemporaneo" sottile, scuro e lineare
     And l'immagine si adatta a ogni misura con angoli intatti e lati allungati, con lo spessore calcolato sul lato corto dell'anteprima
+    And l'apertura dell'immagine del profilo è trasparente fino al bordo, senza pixel chiari residui del vetro o dello sfondo originale
     And se l'immagine non si carica l'anteprima torna al disegno precedente, senza icone di immagine rotta
     And l'anteprima ha ruolo immagine e un'etichetta che descrive profilo, passe-partout, misura e presenza della foto, aggiornata a ogni scelta
     And sotto l'anteprima si legge "Anteprima illustrativa: colori e materiali reali possono variare."
@@ -64,6 +65,9 @@ Feature: Personalizzazione della cornice
     Then il prezzo è <prezzo> euro
     And l'anteprima mostra il passe-partout "<passepartout>" con l'immagine reale, sotto la cornice e sopra la foto
     And con "Nessuno" non c'è il livello del passe-partout e la foto riempie direttamente l'apertura della cornice
+    And con ogni profilo il bordo esterno del passe-partout coincide con il bordo interno della cornice, senza fessure e senza lati fuori allineamento
+    And tra la cornice e il passe-partout non si vede nessun pixel di sfondo, con ogni profilo, passe-partout e misura
+    And il passe-partout è più grande dell'apertura di almeno il 4% del lato corto dell'anteprima su ogni lato e l'eccedenza resta nascosta sotto la cornice
     Examples:
     | passepartout | prezzo |
     | Nessuno | 25,00 |

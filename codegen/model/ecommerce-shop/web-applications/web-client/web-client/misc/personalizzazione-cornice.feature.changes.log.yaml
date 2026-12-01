@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: personalizzazione-cornice.feature
-  updatedAt: '2026-11-30T23:29:59.928Z'
+  updatedAt: '2026-12-01T10:15:09.732Z'
 changes:
   - changedAt: '2026-11-23T17:22:19.343Z'
     ref: PRSN-CRNC-TMM-040
@@ -241,3 +241,80 @@ changes:
     offset: 0
     before: null
     after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 2
+  - changedAt: '2026-12-01T08:41:27.393Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And con il profilo "Contemporaneo" il bordo esterno del passe-partout coincide con il bordo interno inclinato della cornice, senza fessure e senza lati fuori allineamento'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T08:44:49.203Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3
+  - changedAt: '2026-12-01T08:47:36.113Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: '    And tra la cornice e il passe-partout non si vede nessun pixel di sfondo, con ogni profilo, passe-partout e misura'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T08:47:36.113Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 9
+    before: null
+    after: '    And il passe-partout è più grande dell''apertura di almeno il 4% del lato corto dell''anteprima su ogni lato e l''eccedenza resta nascosta sotto la cornice'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T08:47:38.926Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And l''apertura dell''immagine del profilo è trasparente fino al bordo, senza pixel chiari residui del vetro o dello sfondo originale'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T08:52:53.505Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 4
+  - changedAt: '2026-12-01T08:52:54.408Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 3
+  - changedAt: '2026-12-01T10:12:13.846Z'
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 7
+    before: '    And con il profilo "Contemporaneo" il bordo esterno del passe-partout coincide con il bordo interno inclinato della cornice, senza fessure e senza lati fuori allineamento'
+    after: '    And con ogni profilo il bordo esterno del passe-partout coincide con il bordo interno della cornice, senza fessure e senza lati fuori allineamento'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T10:12:16.813Z'
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 5
+    before: '    And l''anteprima mostra la cornice con profilo "<profilo>" disegnata con l''immagine reale del profilo'
+    after: '    And l''anteprima mostra la cornice con profilo "<profilo>" disegnata con l''immagine reale del profilo: "Classico" in legno scuro modanato, "Contemporaneo" sottile, scuro e lineare'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-01T10:15:08.851Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-060
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 5
+  - changedAt: '2026-12-01T10:15:09.732Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRSN-CRNC-TMM-050
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 4

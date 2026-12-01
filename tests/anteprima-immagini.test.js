@@ -4,7 +4,7 @@ import { readFileSync, statSync, existsSync } from 'node:fs';
 
 import { FRAME_OPTIONS, INITIAL_FRAME_SELECTION } from '../public/frame-logic.js';
 import { FRAME_ASSETS, FRAME_PREVIEW_DISCLAIMER, MAX_FRAME_ASSET_BYTES } from '../public/frame-assets.js';
-import { getFramePreviewLayout, renderFramePreviewMarkup } from '../public/frame-preview.js';
+import { getFramePreviewLayout, MAT_MARGIN, renderFramePreviewMarkup } from '../public/frame-preview.js';
 import { renderFrameConfiguratorMarkup } from '../public/frame-configurator.js';
 import { hasTranslation, translateText } from '../public/language.js';
 
@@ -75,10 +75,11 @@ test('PRSN-CRNC-TMM-050/060: gli spessori (slice) e le aperture sono quattro num
       assert.ok(left + right < asset.width && top + bottom < asset.height, `${group}/${value}.${field}: lascia un'apertura`);
     }
     assert.ok(Number.isFinite(asset.share) && asset.share > 0 && asset.share < 0.4, `${group}/${value}.share`);
-    assert.ok(['nine-slice', 'whole'].includes(asset.fit), `${group}/${value}.fit`);
+    assert.equal(asset.fit, 'nine-slice', `${group}/${value}.fit`);
   }
-  assert.equal(FRAME_ASSETS.profile.contemporaneo.fit, 'whole', 'la forma angolare del Contemporaneo non si divide in nove settori');
+  assert.equal(FRAME_ASSETS.profile.contemporaneo.fit, 'nine-slice', 'il Contemporaneo è rettangolare: si adatta con i nove settori');
   assert.equal(FRAME_ASSETS.profile.classico.fit, 'nine-slice');
+  assert.ok(FRAME_ASSETS.profile.contemporaneo.share < FRAME_ASSETS.profile.classico.share, 'il Contemporaneo è più sottile del Classico');
 });
 
 /** §REQ:PRSN-CRNC-TMM-050, §REQ:PRSN-CRNC-TMM-060 — impilatura, border-image a nove settori, spessore sul lato corto */
@@ -115,11 +116,14 @@ test('PRSN-CRNC-TMM-050: il Classico usa border-image a nove settori con gli spe
   assert.match(markup, /data-fit="nine-slice"/);
 });
 
-test('PRSN-CRNC-TMM-050: il Contemporaneo usa l\'immagine intera scalata (img lazy, con dimensioni e alt vuoto)', () => {
+test('PRSN-CRNC-TMM-050: anche il Contemporaneo usa border-image a nove settori con i suoi spessori misurati', () => {
   const markup = renderFramePreviewMarkup(selection({ profile: 'contemporaneo' }), null);
-  const { width, height } = FRAME_ASSETS.profile.contemporaneo;
-  assert.match(markup, new RegExp(`<img class="frame-layer frame-layer-frame" data-fit="whole" src="/images/configuratore/profilo-contemporaneo\\.webp" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"`));
-  assert.match(css, /\.frame-layer-frame\[data-fit="whole"\] \{[^}]*object-fit: fill/);
+  const { slice, src, width, height } = FRAME_ASSETS.profile.contemporaneo;
+  assert.equal(src, '/images/configuratore/profilo-contemporaneo.webp');
+  assert.match(markup, new RegExp(`--layer-slice: ${slice.join(' ')}`));
+  assert.match(markup, /data-fit="nine-slice"/);
+  assert.match(markup, new RegExp(`<img class="frame-probe" src="${src.replace(/\./g, '\\.')}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async"`));
+  assert.doesNotMatch(markup, /data-fit="whole"/);
 });
 
 /** §REQ:STMP-DLL-PRPR-FOTO-JUL-020 — la foto riempie l'apertura e va sotto il bordo interno */
@@ -151,7 +155,7 @@ test('PRSN-CRNC-TMM-050: se un\'immagine non si carica l\'anteprima torna al dis
   assert.match(css, /\.frame-preview\[data-preview="drawing"\] \.frame-layers \{[^}]*display: none/);
   assert.match(css, /\.frame-probe \{[^}]*opacity: 0/);
   const contemporary = renderFramePreviewMarkup(selection({ profile: 'contemporaneo' }), null);
-  assert.match(contemporary, /<img class="frame-layer frame-layer-frame"[^>]*onerror=/);
+  assert.match(contemporary, /<img class="frame-probe" src="\/images\/configuratore\/profilo-contemporaneo\.webp"[^>]*onerror=/);
 });
 
 /** §REQ:PRSN-CRNC-TMM-050, §REQ:PRSN-CRNC-TMM-060 — accessibilità */
@@ -203,4 +207,38 @@ test('PRSN-CRNC-TMM-050: le cartelle dei file sorgente delle immagini sono ignor
   const ignore = read('.gitignore');
   assert.match(ignore, /^assets-sorgente\/$/m);
   assert.match(ignore, /^codegen\/model\/asset-sorgente\/$/m);
+});
+
+/** §REQ:PRSN-CRNC-TMM-060 — nessun pixel di sfondo tra cornice e passe-partout: il passe-partout eccede l'apertura di almeno il 4% */
+test('PRSN-CRNC-TMM-060: il passe-partout è più grande dell\'apertura di almeno il 4% del lato corto, per ogni profilo, passe-partout e misura', () => {
+  assert.ok(MAT_MARGIN >= 4, 'margine di almeno il 4%');
+  for (const profile of ['classico', 'contemporaneo']) {
+    for (const mat of ['bianco', 'rosso-carminio', 'verde-smeraldo']) {
+      for (const { value: measure } of FRAME_OPTIONS.measure) {
+        const layout = getFramePreviewLayout(selection({ profile, mat, measure }));
+        // la finestra del passe-partout resta dov'era: quanto si vede è `widths`, il livello ne disegna MAT_MARGIN in più verso fuori
+        layout.mat.layerWidths.forEach((width, i) => assert.equal(width, `calc(${layout.mat.widths[i]} + ${MAT_MARGIN}cqmin)`));
+        layout.mat.inset.forEach((inset, i) => assert.equal(inset, `calc(${layout.frame.inset[i]} - ${MAT_MARGIN}cqmin)`, 'il livello parte 4% più fuori dell\'apertura'));
+        const markup = renderFramePreviewMarkup(selection({ profile, mat, measure }), photo);
+        assert.ok(markup.includes(`--layer-width: ${layout.mat.layerWidths.join(' ')}`), 'il livello disegna la larghezza maggiorata');
+      }
+    }
+  }
+  // con "Nessuno" la foto riempie l'apertura e passa sotto la cornice dello stesso margine
+  for (const profile of ['classico', 'contemporaneo']) {
+    const layout = getFramePreviewLayout(selection({ profile, mat: 'nessuno' }));
+    layout.photoInset.forEach((inset, i) => assert.equal(inset, `calc(${layout.frame.inset[i]} - ${MAT_MARGIN}cqmin)`));
+  }
+  // il margine non esce dalla cornice: è meno dello spessore più sottile del bordo, in cqmin
+  for (const profile of ['classico', 'contemporaneo']) {
+    const thinnest = Math.min(...getFramePreviewLayout(selection({ profile })).frame.widths.map((w) => parseFloat(w)));
+    assert.ok(MAT_MARGIN < thinnest, `${profile}: il margine resta nascosto sotto la cornice`);
+  }
+});
+
+/** §REQ:PRSN-CRNC-TMM-050, §REQ:PRSN-CRNC-TMM-060 — il riquadro dell'apertura è il punto più esterno di ogni lato */
+test('PRSN-CRNC-TMM-060: il riquadro dell\'apertura (opening) non supera mai lo spessore mediano (slice): è il punto più esterno di ogni lato', () => {
+  for (const { group, value, asset } of allAssets()) {
+    asset.opening.forEach((outermost, i) => assert.ok(outermost <= asset.slice[i], `${group}/${value} lato ${i}: ${outermost} <= ${asset.slice[i]}`));
+  }
 });

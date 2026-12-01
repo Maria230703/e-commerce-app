@@ -1951,6 +1951,10 @@ body.landing-page .site-footer-text {
   display: none;
 }
 
+.frame-preview[data-preview="drawing"] .frame-layer {
+  display: none;
+}
+
 .frame-layers {
   display: contents;
 }
@@ -1979,12 +1983,6 @@ body.landing-page .site-footer-text {
   border-image-slice: var(--layer-slice);
   border-image-width: var(--layer-width);
   border-image-repeat: stretch;
-}
-
-.frame-layer-frame[data-fit="whole"] {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
 }
 
 .frame-probe {

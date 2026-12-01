@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: personalizzazione-cornice.feature
-  generatedAt: '2026-11-30T23:20:23.071Z'
+  generatedAt: '2026-12-01T10:12:16.780Z'
   copilotSessionId: e4bcb2951f0d227578e853d68fb767f4
   nextRequirementSeq: 80
 feature:
@@ -165,15 +165,15 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-23T17:22:19.220Z'
-        updatedAt: '2026-11-30T23:20:21.336Z'
-        aiGeneratedAt: '2026-11-30T23:29:58.932Z'
-        aiStartedAt: '2026-11-30T23:20:15.337Z'
-        aiEndedAt: '2026-11-30T23:29:58.932Z'
+        updatedAt: '2026-12-01T10:12:16.795Z'
+        aiGeneratedAt: '2026-12-01T10:15:09.732Z'
+        aiStartedAt: '2026-12-01T10:12:03.957Z'
+        aiEndedAt: '2026-12-01T10:15:09.732Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 4
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -185,11 +185,17 @@ feature:
         - keyword: Then
           text: il prezzo è <prezzo> euro
         - keyword: And
-          text: l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo
+          text: >-
+            l'anteprima mostra la cornice con profilo "<profilo>" disegnata con l'immagine reale del profilo: "Classico"
+            in legno scuro modanato, "Contemporaneo" sottile, scuro e lineare
         - keyword: And
           text: >-
             l'immagine si adatta a ogni misura con angoli intatti e lati allungati, con lo spessore calcolato sul lato
             corto dell'anteprima
+        - keyword: And
+          text: >-
+            l'apertura dell'immagine del profilo è trasparente fino al bordo, senza pixel chiari residui del vetro o
+            dello sfondo originale
         - keyword: And
           text: se l'immagine non si carica l'anteprima torna al disegno precedente, senza icone di immagine rotta
         - keyword: And
@@ -215,15 +221,15 @@ feature:
         - wiki(entity-d4ed3df2-88bc-7f7e-6fdd-a185fc8ff39b)
       metadata:
         createdAt: '2026-11-23T17:22:19.220Z'
-        updatedAt: '2026-11-30T23:20:23.082Z'
-        aiGeneratedAt: '2026-11-30T23:29:59.928Z'
-        aiStartedAt: '2026-11-30T23:20:16.038Z'
-        aiEndedAt: '2026-11-30T23:29:59.928Z'
+        updatedAt: '2026-12-01T10:12:13.836Z'
+        aiGeneratedAt: '2026-12-01T10:15:08.851Z'
+        aiStartedAt: '2026-12-01T10:12:03.409Z'
+        aiEndedAt: '2026-12-01T10:15:08.851Z'
         aiEnabled: true
         errorMessage: null
         aiErrorCount: 0
         aiErrorTotal: 0
-        aiRevisionCount: 2
+        aiRevisionCount: 5
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
         author: Maria <mcmorgese@codearchitects.com>
@@ -238,6 +244,18 @@ feature:
           text: l'anteprima mostra il passe-partout "<passepartout>" con l'immagine reale, sotto la cornice e sopra la foto
         - keyword: And
           text: con "Nessuno" non c'è il livello del passe-partout e la foto riempie direttamente l'apertura della cornice
+        - keyword: And
+          text: >-
+            con ogni profilo il bordo esterno del passe-partout coincide con il bordo interno della cornice, senza
+            fessure e senza lati fuori allineamento
+        - keyword: And
+          text: >-
+            tra la cornice e il passe-partout non si vede nessun pixel di sfondo, con ogni profilo, passe-partout e
+            misura
+        - keyword: And
+          text: >-
+            il passe-partout è più grande dell'apertura di almeno il 4% del lato corto dell'anteprima su ogni lato e
+            l'eccedenza resta nascosta sotto la cornice
         - keyword: __raw__
           text: 'Examples:'
         - keyword: __raw__
