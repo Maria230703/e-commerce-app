@@ -43,7 +43,7 @@ import {
   renderFavoritesMarkup,
   renderFavoritesToolbarMarkup,
   toggleFavoriteId
-} from '/favorites.js?v=20261026-favorites-list-images-1';
+} from '/favorites.js?v=20261026-favorites-remove-1';
 import { getCheckoutSteps, hasEnteredCheckoutData, renderCheckoutStepsMarkup } from '/checkout-steps.js';
 import {
   addAllFavoritesToCart,
@@ -181,6 +181,14 @@ function renderFavoritesPage() {
         return;
       }
       toggleProductInCart(product);
+      renderFavoritesPage();
+    });
+  });
+
+  // §REQ:PRFR-E-CRRL-9ME85P — "Rimuovi" toglie subito l'articolo dai preferiti, senza conferma e senza toccare il carrello
+  productList.querySelectorAll('.favorite-remove-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      toggleFavorite(Number(button.dataset.removeFavoriteId));
       renderFavoritesPage();
     });
   });

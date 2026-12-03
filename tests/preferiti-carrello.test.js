@@ -162,3 +162,15 @@ test('PRFR-62BSED: i nuovi testi sono tradotti in inglese e spagnolo', () => {
   assert.equal(translateText('Salva Vaso Duna nei preferiti', 'esp'), 'Guardar Vaso Duna en favoritos');
   assert.equal(translateText('Annulla', 'eng'), 'Undo');
 });
+
+/** §REQ:PRFR-E-CRRL-9ME85P — "Rimuovi" sotto "Aggiungi" in ogni preferito, e toglie l'articolo subito */
+test('PRFR-9ME85P: ogni preferito ha "Rimuovi" sotto "Aggiungi", con etichetta completa; il clic toglie l\'articolo senza conferma', () => {
+  const html = renderFavoritesMarkup([VASO, LAMPADA], {}, (id) => id === VASO.id);
+  assert.equal((html.match(/class="favorite-remove-button"/g) ?? []).length, 2, 'un Rimuovi per articolo');
+  assert.match(html, /aria-label="Rimuovi Vaso Duna dai preferiti"/);
+  assert.match(html, /aria-label="Rimuovi Lampada Lume dai preferiti"/);
+  assert.match(html, /<div class="favorite-actions">\s*<button\s+class="add-button[^"]*"[\s\S]*?<\/button>\s*<button\s+class="favorite-remove-button"[^>]*data-remove-favorite-id="\d+"[^>]*>Rimuovi<\/button>\s*<\/div>/, 'Rimuovi viene dopo Aggiungi, nello stesso contenitore');
+  assert.match(rule('.favorite-actions'), /flex-direction: column/, 'uno sotto l\'altro');
+  assert.match(appJs, /querySelectorAll\('\.favorite-remove-button'\)[\s\S]{0,400}toggleFavorite\(Number\(button\.dataset\.removeFavoriteId\)\);\s*renderFavoritesPage\(\);/);
+  assert.ok(hasTranslation('Rimuovi'), '"Rimuovi" tradotto');
+});

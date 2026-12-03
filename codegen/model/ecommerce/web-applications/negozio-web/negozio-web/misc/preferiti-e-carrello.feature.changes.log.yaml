@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti-e-carrello.feature
-  updatedAt: '2026-11-27T21:11:17.570Z'
+  updatedAt: '2026-12-03T12:57:49.031Z'
 changes:
   - changedAt: '2026-11-27T21:08:54.875Z'
     ref: PRFR-E-CRRL-365ZZ2
@@ -111,6 +111,13 @@ changes:
   - changedAt: '2026-11-27T21:11:17.570Z'
     author: AI:anthropic/claude-sonnet-5-5
     ref: PRFR-E-CRRL-62BSED
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-12-03T12:57:49.031Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-9ME85P
     constructType: Scenario
     offset: 0
     before: null

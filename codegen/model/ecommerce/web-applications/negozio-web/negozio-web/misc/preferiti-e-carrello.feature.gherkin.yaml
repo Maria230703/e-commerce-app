@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti-e-carrello.feature
-  generatedAt: '2026-11-27T21:08:55.038Z'
+  generatedAt: '2026-12-03T12:57:21.658Z'
   copilotSessionId: a7bca4957e89e9357a2537d4966da690
 feature:
   id: cc9be5a2-adef-4b27-a80b-020a369e7c70
@@ -33,9 +33,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: '"Vaso Duna" è tra i preferiti e non è nel carrello'
@@ -67,9 +67,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: ho tra i preferiti "Vaso Duna", "Lampada Lume" e "Cornice Atelier" e nel carrello c'è "Vaso Duna"
@@ -99,9 +99,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: tutti gli articoli dei preferiti sono già nel carrello
@@ -127,9 +127,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: nel carrello c'è 2 volte "Vaso Duna" e non è tra i preferiti
@@ -159,9 +159,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: ho appena spostato nei preferiti la riga "Vaso Duna" che aveva quantità 2
@@ -189,9 +189,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: nel carrello c'è "Vaso Duna" ed è già tra i preferiti
@@ -219,9 +219,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: nel carrello c'è una cornice personalizzata
@@ -247,9 +247,9 @@ feature:
         aiErrorCount: 0
         aiErrorTotal: 0
         aiRevisionCount: 1
-        author: Maria <mcmorgese@codearchitects.com>
         aiProvider: anthropic
         aiModel: claude-sonnet-5-5
+        author: Maria <mcmorgese@codearchitects.com>
       steps:
         - keyword: Given
           text: sono su una pagina qualsiasi
@@ -261,3 +261,39 @@ feature:
           text: i messaggi sono annunciati agli screen reader
         - keyword: And
           text: i pulsanti hanno etichette complete, per esempio "Aggiungi Vaso Duna al carrello"
+    - id: PRFR-E-CRRL-9ME85P
+      title: Rimuovere un articolo direttamente dall'elenco dei preferiti
+      type: scenario
+      tags:
+        - functional
+        - c4-component
+        - traces(PRFR-BSO-030)
+      metadata:
+        createdAt: '2026-12-03T12:57:21.604Z'
+        updatedAt: '2026-12-03T12:57:21.604Z'
+        aiGeneratedAt: '2026-12-03T12:57:49.031Z'
+        aiStartedAt: '2026-12-03T12:57:47.224Z'
+        aiEndedAt: '2026-12-03T12:57:49.031Z'
+        aiEnabled: true
+        errorMessage: null
+        aiErrorCount: 0
+        aiErrorTotal: 0
+        aiRevisionCount: 1
+        author: Maria <mcmorgese@codearchitects.com>
+        aiProvider: anthropic
+        aiModel: claude-sonnet-5-5
+      steps:
+        - keyword: Given
+          text: '"Vaso Duna" è tra i preferiti e sono nella pagina Preferiti'
+        - keyword: When
+          text: tocco "Rimuovi" su "Vaso Duna"
+        - keyword: Then
+          text: >-
+            "Rimuovi" sta sotto il pulsante "Aggiungi" di ogni articolo, con l'etichetta completa "Rimuovi Vaso Duna dai
+            preferiti"
+        - keyword: And
+          text: '"Vaso Duna" sparisce subito dall''elenco e dai preferiti, senza chiedere conferma'
+        - keyword: And
+          text: il conteggio nella testata si aggiorna subito e il carrello non cambia
+        - keyword: And
+          text: se era l'ultimo articolo compare il messaggio di nessun preferito
