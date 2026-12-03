@@ -62,7 +62,7 @@ export function renderFavoriteButtonMarkup(product, isFavorite) {
 /**
  * Elenco dei preferiti. §REQ:PRFR-BSO-040, §REQ:PRFR-E-CRRL-365ZZ2 — ogni articolo ha il pulsante Aggiungi/Aggiunto
  * delle card del catalogo, accanto (non dentro) al pulsante che apre la scheda.
- * §REQ:PRFR-E-CRRL-9ME85P — sotto "Aggiungi" c'è "Rimuovi", che toglie l'articolo dai preferiti.
+ * §REQ:PRFR-E-CRRL-5R2BYC — accanto al nome c'è il cuore nero, che toglie l'articolo dai preferiti.
  */
 export function renderFavoritesMarkup(products, productImages = {}, isInCart = () => false) {
   if (!products.length) {
@@ -85,15 +85,8 @@ export function renderFavoritesMarkup(products, productImages = {}, isInCart = (
           <span class="price">${formatCurrency(product.price)}</span>
         </span>
       </button>
-      <div class="favorite-actions">
-        ${renderAddToCartButton(product, isInCart(product.id))}
-        <button
-          class="favorite-remove-button"
-          type="button"
-          data-remove-favorite-id="${product.id}"
-          aria-label="Rimuovi ${product.name} dai preferiti"
-        >Rimuovi</button>
-      </div>
+      ${renderFavoriteButtonMarkup(product, true)}
+      ${renderAddToCartButton(product, isInCart(product.id))}
     </div>
   `).join('');
 }

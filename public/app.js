@@ -43,7 +43,7 @@ import {
   renderFavoritesMarkup,
   renderFavoritesToolbarMarkup,
   toggleFavoriteId
-} from '/favorites.js?v=20261026-favorites-remove-1';
+} from '/favorites.js?v=20261026-favorites-heart-1';
 import { getCheckoutSteps, hasEnteredCheckoutData, renderCheckoutStepsMarkup } from '/checkout-steps.js';
 import {
   addAllFavoritesToCart,
@@ -185,11 +185,20 @@ function renderFavoritesPage() {
     });
   });
 
-  // §REQ:PRFR-E-CRRL-9ME85P — "Rimuovi" toglie subito l'articolo dai preferiti, senza conferma e senza toccare il carrello
-  productList.querySelectorAll('.favorite-remove-button').forEach((button) => {
+  // §REQ:PRFR-E-CRRL-5R2BYC — il cuore diventa trasparente, poi la riga sparisce e l'articolo esce dai preferiti (il carrello non cambia)
+  productList.querySelectorAll('.favorite-row .favorite-button').forEach((button) => {
     button.addEventListener('click', () => {
-      toggleFavorite(Number(button.dataset.removeFavoriteId));
-      renderFavoritesPage();
+      const product = state.products.find((item) => item.id === Number(button.dataset.favoriteProductId));
+      const row = button.closest('.favorite-row');
+      if (!product || !row || row.classList.contains('is-removing')) {
+        return;
+      }
+      button.outerHTML = renderFavoriteButtonMarkup(product, false);
+      row.classList.add('is-removing');
+      window.setTimeout(() => {
+        toggleFavorite(product.id);
+        renderFavoritesPage();
+      }, 350);
     });
   });
 

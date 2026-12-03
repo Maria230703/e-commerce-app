@@ -1,6 +1,6 @@
 import { formatCurrency } from '../catalog-logic.js';
 import { RETURN_FREE_NOTE } from './returns-ui.js';
-import { renderFavoriteButtonMarkup } from './favorites.js?v=20261026-favorites-remove-1';
+import { renderFavoriteButtonMarkup } from './favorites.js?v=20261026-favorites-heart-1';
 
 export const PRODUCT_GALLERY_IMAGES = {
   1: [

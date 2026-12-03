@@ -163,14 +163,13 @@ test('PRFR-62BSED: i nuovi testi sono tradotti in inglese e spagnolo', () => {
   assert.equal(translateText('Annulla', 'eng'), 'Undo');
 });
 
-/** §REQ:PRFR-E-CRRL-9ME85P — "Rimuovi" sotto "Aggiungi" in ogni preferito, e toglie l'articolo subito */
-test('PRFR-9ME85P: ogni preferito ha "Rimuovi" sotto "Aggiungi", con etichetta completa; il clic toglie l\'articolo senza conferma', () => {
-  const html = renderFavoritesMarkup([VASO, LAMPADA], {}, (id) => id === VASO.id);
-  assert.equal((html.match(/class="favorite-remove-button"/g) ?? []).length, 2, 'un Rimuovi per articolo');
-  assert.match(html, /aria-label="Rimuovi Vaso Duna dai preferiti"/);
-  assert.match(html, /aria-label="Rimuovi Lampada Lume dai preferiti"/);
-  assert.match(html, /<div class="favorite-actions">\s*<button\s+class="add-button[^"]*"[\s\S]*?<\/button>\s*<button\s+class="favorite-remove-button"[^>]*data-remove-favorite-id="\d+"[^>]*>Rimuovi<\/button>\s*<\/div>/, 'Rimuovi viene dopo Aggiungi, nello stesso contenitore');
-  assert.match(rule('.favorite-actions'), /flex-direction: column/, 'uno sotto l\'altro');
-  assert.match(appJs, /querySelectorAll\('\.favorite-remove-button'\)[\s\S]{0,400}toggleFavorite\(Number\(button\.dataset\.removeFavoriteId\)\);\s*renderFavoritesPage\(\);/);
-  assert.ok(hasTranslation('Rimuovi'), '"Rimuovi" tradotto');
+/** §REQ:PRFR-E-CRRL-5R2BYC — nell'elenco dei preferiti il cuore nero toglie l'articolo: prima diventa trasparente, poi sparisce */
+test('PRFR-5R2BYC: ogni preferito ha il cuore nero e un solo Aggiungi; toccare il cuore lo rende trasparente e poi toglie l\'articolo', () => {
+  const html = renderFavoritesMarkup([VASO, LAMPADA], {}, () => false);
+  assert.equal((html.match(/class="favorite-button is-favorite"/g) ?? []).length, 2, 'un cuore nero per articolo');
+  assert.equal((html.match(/class="add-button/g) ?? []).length, 2, 'un solo Aggiungi per articolo');
+  assert.doesNotMatch(html, /Rimuovi<\/button>|favorite-remove-button/, 'nessun pulsante Rimuovi');
+  assert.match(html, /<span class="favorite-item-name">Vaso Duna<\/span>[\s\S]*?<\/button>\s*<button\s+class="favorite-button is-favorite"[^>]*aria-label="Rimuovi Vaso Duna dai preferiti"/, 'il cuore sta accanto al nome');
+  assert.match(appJs, /querySelectorAll\('\.favorite-row \.favorite-button'\)[\s\S]{0,900}renderFavoriteButtonMarkup\(product, false\)[\s\S]{0,900}setTimeout\([\s\S]{0,300}toggleFavorite\(product\.id\);\s*renderFavoritesPage\(\);/);
+  assert.match(rule('.favorite-row.is-removing'), /opacity: 0/, 'poi la riga sparisce');
 });

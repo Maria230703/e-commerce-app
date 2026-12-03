@@ -801,27 +801,14 @@ button.add-button.is-added:hover {
   gap: 12px;
 }
 
-/* §REQ:PRFR-E-CRRL-9ME85P — Aggiungi e, sotto, Rimuovi */
-.favorite-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
+/* §REQ:PRFR-E-CRRL-5R2BYC — dopo il tocco sul cuore la riga svanisce prima di sparire */
+.favorite-row {
+  transition: opacity 0.3s ease;
 }
 
-.favorite-remove-button {
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.favorite-remove-button:hover {
-  border-color: var(--button-border);
-  background: var(--panel-alt);
+.favorite-row.is-removing {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .favorite-item {

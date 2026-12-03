@@ -64,11 +64,11 @@ Feature: Preferiti e carrello collegati
     And i messaggi sono annunciati agli screen reader
     And i pulsanti hanno etichette complete, per esempio "Aggiungi Vaso Duna al carrello"
 
-  @id(PRFR-E-CRRL-9ME85P) @functional @c4-component @traces(PRFR-BSO-030)
-  Scenario: Rimuovere un articolo direttamente dall'elenco dei preferiti
-    Given "Vaso Duna" è tra i preferiti e sono nella pagina Preferiti
-    When tocco "Rimuovi" su "Vaso Duna"
-    Then "Rimuovi" sta sotto il pulsante "Aggiungi" di ogni articolo, con l'etichetta completa "Rimuovi Vaso Duna dai preferiti"
-    And "Vaso Duna" sparisce subito dall'elenco e dai preferiti, senza chiedere conferma
-    And il conteggio nella testata si aggiorna subito e il carrello non cambia
+  @id(PRFR-E-CRRL-5R2BYC) @functional @c4-component @traces(PRFR-BSO-030)
+  Scenario: Togliere un articolo dall'elenco dei preferiti toccando il cuore
+    Given "Vaso Duna" è tra i preferiti e sono nella pagina Preferiti, dove accanto al nome c'è il cuore nero e di fianco c'è un solo pulsante "Aggiungi"
+    When tocco il cuore di "Vaso Duna"
+    Then il cuore diventa trasparente
+    And subito dopo "Vaso Duna" sparisce dall'elenco e dai preferiti, senza chiedere conferma
+    And il conteggio nella testata si aggiorna e il carrello non cambia
     And se era l'ultimo articolo compare il messaggio di nessun preferito

@@ -1,7 +1,7 @@
 version: 1
 document:
   sourceFeature: preferiti-e-carrello.feature
-  updatedAt: '2026-12-03T12:57:49.031Z'
+  updatedAt: '2026-12-03T13:40:15.217Z'
 changes:
   - changedAt: '2026-11-27T21:08:54.875Z'
     ref: PRFR-E-CRRL-365ZZ2
@@ -118,6 +118,139 @@ changes:
   - changedAt: '2026-12-03T12:57:49.031Z'
     author: AI:anthropic/claude-sonnet-5-5
     ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: AI elaboration green · provider anthropic · model claude-sonnet-5-5 · revision 1
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 0
+    before: '  @id(PRFR-E-CRRL-9ME85P) @functional @c4-component @traces(PRFR-BSO-030)'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 1
+    before: '  Scenario: Rimuovere un articolo direttamente dall''elenco dei preferiti'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 2
+    before: '    Given "Vaso Duna" è tra i preferiti e sono nella pagina Preferiti'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 3
+    before: '    When tocco "Rimuovi" su "Vaso Duna"'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 4
+    before: '    Then "Rimuovi" sta sotto il pulsante "Aggiungi" di ogni articolo, con l''etichetta completa "Rimuovi Vaso Duna dai preferiti"'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 5
+    before: '    And "Vaso Duna" sparisce subito dall''elenco e dai preferiti, senza chiedere conferma'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 6
+    before: '    And il conteggio nella testata si aggiorna subito e il carrello non cambia'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 7
+    before: '    And se era l''ultimo articolo compare il messaggio di nessun preferito'
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:11.242Z'
+    ref: PRFR-E-CRRL-9ME85P
+    constructType: Scenario
+    offset: 8
+    before: ''
+    after: null
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 0
+    before: null
+    after: '  @id(PRFR-E-CRRL-5R2BYC) @functional @c4-component @traces(PRFR-BSO-030)'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 1
+    before: null
+    after: '  Scenario: Togliere un articolo dall''elenco dei preferiti toccando il cuore'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 2
+    before: null
+    after: '    Given "Vaso Duna" è tra i preferiti e sono nella pagina Preferiti, dove accanto al nome c''è il cuore nero e di fianco c''è un solo pulsante "Aggiungi"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 3
+    before: null
+    after: '    When tocco il cuore di "Vaso Duna"'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 4
+    before: null
+    after: '    Then il cuore diventa trasparente'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 5
+    before: null
+    after: '    And subito dopo "Vaso Duna" sparisce dall''elenco e dai preferiti, senza chiedere conferma'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 6
+    before: null
+    after: '    And il conteggio nella testata si aggiorna e il carrello non cambia'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 7
+    before: null
+    after: '    And se era l''ultimo articolo compare il messaggio di nessun preferito'
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:03:13.053Z'
+    ref: PRFR-E-CRRL-5R2BYC
+    constructType: Scenario
+    offset: 8
+    before: null
+    after: ''
+    author: Maria <mcmorgese@codearchitects.com>
+  - changedAt: '2026-12-03T13:40:15.217Z'
+    author: AI:anthropic/claude-sonnet-5-5
+    ref: PRFR-E-CRRL-5R2BYC
     constructType: Scenario
     offset: 0
     before: null
